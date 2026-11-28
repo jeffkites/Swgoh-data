@@ -8,6 +8,7 @@ Jeff clarified that this build is for his own characters: readable equipped stat
 
 | Active task | Status | Owner / branch / files | Acceptance check |
 | --- | --- | --- | --- |
+| M6. Equipped-stat audit and freshness validation | In progress | Codex / codex/stat-audit-freshness / scripts/modding/, related tests and CI, handoff documents | Repeatable audit of all displayed stat families, provenance checks and last-good preservation regression. Antigravity retains UI and saved speed targets. |
 | M4. Personal roster stats and speed tuning | Complete; published | Codex / main / scripts/modding/, modding/, data/modding.json and roster refresh workflow | Live page verified with 234 personal characters and the fresh 28 November roster. |
 | M5. Publish pages and repair roster refresh | Complete; verified live | Codex / main / scripts/refresh.py, focused validation tests and workflows, publication handoff | Four Python and 16 JavaScript tests, desktop/phone checks and dashboard checks passed. PR #2 merged; fresh roster/stats saved together; Pages deployment succeeded. |
 
