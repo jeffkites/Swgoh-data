@@ -12266,6 +12266,10 @@
           "slot": 2
         },
         {
+          "equipmentId": "098",
+          "slot": 3
+        },
+        {
           "equipmentId": "110",
           "slot": 4
         }
@@ -29130,19 +29134,21 @@
           "secondaryStat": [
             {
               "roll": [
-                "0.16689"
+                "0.16689",
+                "0.15346"
               ],
               "unscaledRollValue": [
-                "500670"
+                "500670",
+                "460380"
               ],
               "stat": {
                 "unitStatId": 5,
-                "statValueDecimal": "50000",
-                "unscaledDecimalValue": "500000000",
+                "statValueDecimal": "90000",
+                "unscaledDecimalValue": "900000000",
                 "uiDisplayOverrideValue": "-1",
                 "scalar": "0"
               },
-              "statRolls": 1,
+              "statRolls": 2,
               "statRollerBoundsMin": "300000",
               "statRollerBoundsMax": "600000"
             },
@@ -29203,11 +29209,11 @@
           ],
           "id": "aYF5eRTvQBO2EWyocp-yKg",
           "definitionId": "451",
-          "level": 12,
-          "tier": 1,
+          "level": 15,
+          "tier": 2,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -29221,8 +29227,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 48,
-              "statValueDecimal": "475",
-              "unscaledDecimalValue": "4750000",
+              "statValueDecimal": "588",
+              "unscaledDecimalValue": "5880000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -29230,10 +29236,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -29298,30 +29304,32 @@
             },
             {
               "roll": [
-                "0.17819"
+                "0.17819",
+                "0.16808"
               ],
               "unscaledRollValue": [
-                "2005"
+                "2005",
+                "1891"
               ],
               "stat": {
                 "unitStatId": 18,
-                "statValueDecimal": "200",
-                "unscaledDecimalValue": "2005000",
+                "statValueDecimal": "389",
+                "unscaledDecimalValue": "3896000",
                 "uiDisplayOverrideValue": "-1",
                 "scalar": "0"
               },
-              "statRolls": 1,
+              "statRolls": 2,
               "statRollerBoundsMin": "1125",
               "statRollerBoundsMax": "2250"
             }
           ],
           "id": "qbcg-FO2QkuZ1JxjEaVTqA",
           "definitionId": "452",
-          "level": 9,
+          "level": 15,
           "tier": 2,
           "sellValue": {
             "currency": 1,
-            "quantity": "14900",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -29335,8 +29343,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 5,
-              "statValueDecimal": "190000",
-              "unscaledDecimalValue": "1900000000",
+              "statValueDecimal": "300000",
+              "unscaledDecimalValue": "3000000000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -29344,10 +29352,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 74250,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -29414,30 +29422,32 @@
             },
             {
               "roll": [
-                "0.16723"
+                "0.16723",
+                "0.17886"
               ],
               "unscaledRollValue": [
-                "1881"
+                "1881",
+                "2012"
               ],
               "stat": {
                 "unitStatId": 53,
-                "statValueDecimal": "188",
-                "unscaledDecimalValue": "1881000",
+                "statValueDecimal": "389",
+                "unscaledDecimalValue": "3894000",
                 "uiDisplayOverrideValue": "-1",
                 "scalar": "0"
               },
-              "statRolls": 1,
+              "statRolls": 2,
               "statRollerBoundsMin": "1125",
               "statRollerBoundsMax": "2250"
             }
           ],
           "id": "msgSEAVYS7q-e0ROQHcm0w",
           "definitionId": "453",
-          "level": 9,
+          "level": 15,
           "tier": 3,
           "sellValue": {
             "currency": 1,
-            "quantity": "14900",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -29451,8 +29461,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 49,
-              "statValueDecimal": "725",
-              "unscaledDecimalValue": "7250000",
+              "statValueDecimal": "1175",
+              "unscaledDecimalValue": "11750000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -29460,10 +29470,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 74250,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -29494,19 +29504,21 @@
             },
             {
               "roll": [
-                "0.10614"
+                "0.10614",
+                "0.17008"
               ],
               "unscaledRollValue": [
-                "1194"
+                "1194",
+                "1913"
               ],
               "stat": {
                 "unitStatId": 56,
-                "statValueDecimal": "119",
-                "unscaledDecimalValue": "1194000",
+                "statValueDecimal": "310",
+                "unscaledDecimalValue": "3107000",
                 "uiDisplayOverrideValue": "-1",
                 "scalar": "0"
               },
-              "statRolls": 1,
+              "statRolls": 2,
               "statRollerBoundsMin": "1125",
               "statRollerBoundsMax": "2250"
             },
@@ -29551,11 +29563,11 @@
           ],
           "id": "QKQNVmi3SjSZBtTCDK0E3Q",
           "definitionId": "854",
-          "level": 9,
+          "level": 15,
           "tier": 4,
           "sellValue": {
             "currency": 1,
-            "quantity": "14900",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -29569,8 +29581,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 16,
-              "statValueDecimal": "2250",
-              "unscaledDecimalValue": "22500000",
+              "statValueDecimal": "3600",
+              "unscaledDecimalValue": "36000000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -29578,10 +29590,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 74250,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -52062,19 +52074,21 @@
             },
             {
               "roll": [
-                "0.12358"
+                "0.12358",
+                "0.10323"
               ],
               "unscaledRollValue": [
-                "2817624"
+                "2817624",
+                "2353644"
               ],
               "stat": {
                 "unitStatId": 41,
-                "statValueDecimal": "290000",
-                "unscaledDecimalValue": "2900000000",
+                "statValueDecimal": "520000",
+                "unscaledDecimalValue": "5200000000",
                 "uiDisplayOverrideValue": "-1",
                 "scalar": "0"
               },
-              "statRolls": 1,
+              "statRolls": 2,
               "statRollerBoundsMin": "2280000",
               "statRollerBoundsMax": "4560000"
             },
@@ -52099,11 +52113,11 @@
           ],
           "id": "nt_jPrhNRweWmteTDlM3mQ",
           "definitionId": "453",
-          "level": 12,
-          "tier": 1,
+          "level": 15,
+          "tier": 2,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -52117,8 +52131,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 49,
-              "statValueDecimal": "950",
-              "unscaledDecimalValue": "9500000",
+              "statValueDecimal": "1175",
+              "unscaledDecimalValue": "11750000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -52126,10 +52140,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -52314,19 +52328,21 @@
             },
             {
               "roll": [
-                "0.13938"
+                "0.13938",
+                "0.13353"
               ],
               "unscaledRollValue": [
-                "418140"
+                "418140",
+                "400590"
               ],
               "stat": {
                 "unitStatId": 5,
-                "statValueDecimal": "40000",
-                "unscaledDecimalValue": "400000000",
+                "statValueDecimal": "80000",
+                "unscaledDecimalValue": "800000000",
                 "uiDisplayOverrideValue": "-1",
                 "scalar": "0"
               },
-              "statRolls": 1,
+              "statRolls": 2,
               "statRollerBoundsMin": "300000",
               "statRollerBoundsMax": "600000"
             }
@@ -52334,7 +52350,7 @@
           "id": "ILmP4UxjSwSy9XEsl_jjWQ",
           "definitionId": "455",
           "level": 15,
-          "tier": 1,
+          "tier": 2,
           "sellValue": {
             "currency": 1,
             "quantity": "97200",
@@ -52428,30 +52444,32 @@
             },
             {
               "roll": [
-                "0.14933"
+                "0.14933",
+                "0.12234"
               ],
               "unscaledRollValue": [
-                "32001419"
+                "32001419",
+                "26217462"
               ],
               "stat": {
                 "unitStatId": 1,
-                "statValueDecimal": "3200000",
-                "unscaledDecimalValue": "32000000000",
+                "statValueDecimal": "5820000",
+                "unscaledDecimalValue": "58200000000",
                 "uiDisplayOverrideValue": "-1",
                 "scalar": "0"
               },
-              "statRolls": 1,
+              "statRolls": 2,
               "statRollerBoundsMin": "21430000",
               "statRollerBoundsMax": "42860000"
             }
           ],
           "id": "PqnHAdwqTyGz7KQq-U81lQ",
           "definitionId": "456",
-          "level": 9,
+          "level": 15,
           "tier": 2,
           "sellValue": {
             "currency": 1,
-            "quantity": "14900",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -52465,8 +52483,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 48,
-              "statValueDecimal": "363",
-              "unscaledDecimalValue": "3630000",
+              "statValueDecimal": "588",
+              "unscaledDecimalValue": "5880000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -52474,10 +52492,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 74250,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -71445,24 +71463,7 @@
           "tier": 5
         }
       ],
-      "equipment": [
-        {
-          "equipmentId": "111",
-          "slot": 0
-        },
-        {
-          "equipmentId": "117",
-          "slot": 1
-        },
-        {
-          "equipmentId": "114",
-          "slot": 2
-        },
-        {
-          "equipmentId": "095",
-          "slot": 3
-        }
-      ],
+      "equipment": [],
       "equippedStatModOld": [],
       "equippedStatMod": [
         {
@@ -72054,7 +72055,7 @@
       "currentXp": 883025,
       "promotionRecipeReference": "",
       "unitStat": null,
-      "currentTier": 8,
+      "currentTier": 9,
       "relic": {
         "currentTier": 1
       }
@@ -78786,18 +78787,39 @@
         },
         {
           "id": "uniqueskill_EDRIOTWOTUBES01",
+          "tier": 1
+        },
+        {
+          "id": "uniqueskill_EDRIOTWOTUBES02",
           "tier": 0
         }
       ],
-      "equipment": [],
+      "equipment": [
+        {
+          "equipmentId": "051",
+          "slot": 0
+        },
+        {
+          "equipmentId": "038",
+          "slot": 1
+        },
+        {
+          "equipmentId": "069",
+          "slot": 2
+        },
+        {
+          "equipmentId": "073",
+          "slot": 3
+        }
+      ],
       "equippedStatModOld": [],
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "OxIiiAo6QJSH8kjwS710-A",
       "definitionId": "EDRIOTWOTUBES:FIVE_STAR",
       "currentRarity": 5,
-      "currentLevel": 25,
-      "currentXp": 4825,
+      "currentLevel": 31,
+      "currentXp": 7135,
       "promotionRecipeReference": "",
       "unitStat": null,
       "currentTier": 5,
@@ -120906,114 +120928,6 @@
   ],
   "profileStat": [
     {
-      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "6976",
-      "index": 8
-    },
-    {
-      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "7137996",
-      "index": 1
-    },
-    {
-      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
-      "versionKey": "NULL",
-      "value": "89",
-      "index": 14
-    },
-    {
-      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "4204557",
-      "index": 2
-    },
-    {
-      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
-      "versionKey": "NULL",
-      "value": "13242",
-      "index": 7
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "45867",
-      "index": 11
-    },
-    {
-      "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 20
-    },
-    {
-      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
-      "versionKey": "NULL",
-      "value": "12",
-      "index": 17
-    },
-    {
-      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "14",
-      "index": 10
-    },
-    {
-      "nameKey": "STAT_SEASON_BEST_RANK_NAME",
-      "versionKey": "NULL",
-      "value": "22076131902883",
-      "index": 21
-    },
-    {
-      "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "1520",
-      "index": 9
-    },
-    {
-      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "14",
-      "index": 4
-    },
-    {
-      "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "2933439",
-      "index": 3
-    },
-    {
-      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 13
-    },
-    {
-      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
-      "versionKey": "NULL",
-      "value": "89",
-      "index": 19
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
-      "versionKey": "NULL",
-      "value": "9",
-      "index": 12
-    },
-    {
-      "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
-      "versionKey": "NULL",
-      "value": "4",
-      "index": 18
-    },
-    {
-      "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "66",
-      "index": 5
-    },
-    {
       "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
       "versionKey": "NULL",
       "value": "32",
@@ -121026,10 +120940,118 @@
       "index": 106
     },
     {
+      "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
+      "versionKey": "NULL",
+      "value": "9",
+      "index": 12
+    },
+    {
+      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "14",
+      "index": 10
+    },
+    {
+      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
+      "versionKey": "NULL",
+      "value": "17",
+      "index": 4
+    },
+    {
+      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
+      "versionKey": "NULL",
+      "value": "12",
+      "index": 17
+    },
+    {
+      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "7140790",
+      "index": 1
+    },
+    {
+      "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "1544",
+      "index": 9
+    },
+    {
+      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 13
+    },
+    {
+      "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 20
+    },
+    {
+      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
+      "versionKey": "NULL",
+      "value": "13372",
+      "index": 7
+    },
+    {
       "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
       "versionKey": "NULL",
       "value": "19750",
       "index": 16
+    },
+    {
+      "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
+      "versionKey": "NULL",
+      "value": "4",
+      "index": 18
+    },
+    {
+      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
+      "versionKey": "NULL",
+      "value": "89",
+      "index": 14
+    },
+    {
+      "nameKey": "STAT_SEASON_BEST_RANK_NAME",
+      "versionKey": "NULL",
+      "value": "22076131902883",
+      "index": 21
+    },
+    {
+      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "7047",
+      "index": 8
+    },
+    {
+      "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "2935121",
+      "index": 3
+    },
+    {
+      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "46636",
+      "index": 11
+    },
+    {
+      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "4205669",
+      "index": 2
+    },
+    {
+      "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
+      "versionKey": "NULL",
+      "value": "67",
+      "index": 5
+    },
+    {
+      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
+      "versionKey": "NULL",
+      "value": "89",
+      "index": 19
     }
   ],
   "pvpProfile": [
@@ -121040,8 +121062,8 @@
         "cell": [
           {
             "crewBattleStat": [],
-            "unitId": "v2Ts19MXS32c4cc8zsEj6g",
-            "unitDefId": "CAPITALNEGOTIATOR:SEVEN_STAR",
+            "unitId": "XBkAUMQuRMWkC_8FDdkwXQ",
+            "unitDefId": "CAPITALMONCALAMARICRUISER:SEVEN_STAR",
             "cellIndex": 0,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -121055,8 +121077,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "AYwGq5KbTLaLtCfnOC9LsQ",
-            "unitDefId": "JEDISTARFIGHTERAHSOKATANO:SEVEN_STAR",
+            "unitId": "SXHe3GrAQcuKfrKYDX2kvw",
+            "unitDefId": "UWINGSCARIF:SEVEN_STAR",
             "cellIndex": 1,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -121070,8 +121092,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "8uM-CAF1RXWsMsUIqiF2Eg",
-            "unitDefId": "JEDISTARFIGHTERANAKIN:SEVEN_STAR",
+            "unitId": "geAqGwPoSeSwv82y_cRHeQ",
+            "unitDefId": "GHOST:SEVEN_STAR",
             "cellIndex": 2,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -121085,8 +121107,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "BWUU_Gm-R62okqTT_tI_Dw",
-            "unitDefId": "HOUNDSTOOTH:SEVEN_STAR",
+            "unitId": "5nY3B4UHQuuZCAN0vcdGpA",
+            "unitDefId": "RAVENSCLAW:SEVEN_STAR",
             "cellIndex": 3,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -121100,8 +121122,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "Ap39DFF2RmeHiGXd87RVyQ",
-            "unitDefId": "UMBARANSTARFIGHTER:SEVEN_STAR",
+            "unitId": "IRlNzMbYRjSOYxu2yjT-sg",
+            "unitDefId": "BWINGREBEL:SEVEN_STAR",
             "cellIndex": 4,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -121115,8 +121137,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "Tjec9uTuTQKGOT-VO-KXPw",
-            "unitDefId": "BLADEOFDORIN:SEVEN_STAR",
+            "unitId": "Qy8yq9z0Q5uh7rWPyZ1LKA",
+            "unitDefId": "UWINGROGUEONE:SEVEN_STAR",
             "cellIndex": 5,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -121130,8 +121152,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "i8VinTjkSVq_XfN3TNBRwA",
-            "unitDefId": "ARC170CLONESERGEANT:SEVEN_STAR",
+            "unitId": "zC2cobQhSaacqIP0zigB_A",
+            "unitDefId": "MILLENNIUMFALCONEP7:SEVEN_STAR",
             "cellIndex": 6,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -121145,8 +121167,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "D9L74gFqQ0usqHLBCgVmbA",
-            "unitDefId": "YWINGREBEL:FIVE_STAR",
+            "unitId": "GDvW1vkBQhKXmLo1DHbWdQ",
+            "unitDefId": "SLAVE1:SEVEN_STAR",
             "cellIndex": 7,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -121163,7 +121185,7 @@
         "squadType": 5,
         "targetingSetId": "",
         "expireTime": "0",
-        "lastSaveTime": "1795484727000",
+        "lastSaveTime": "1795982573000",
         "supportInheritFromDefinitionId": "",
         "datacron": null
       },
@@ -121171,7 +121193,7 @@
     },
     {
       "tab": 4,
-      "rank": 167,
+      "rank": 58,
       "squad": {
         "cell": [
           {
@@ -121332,6 +121354,9 @@
       "id": "PLAYERTITLE_DISCIPLINEDHUNTER"
     },
     {
+      "id": "PLAYERTITLE_FULCRUMAGENT"
+    },
+    {
       "id": "PLAYERTITLE_GRANDARENA_INTRO"
     },
     {
@@ -121437,6 +121462,9 @@
     },
     {
       "id": "PLAYERPORTRAIT_XWING"
+    },
+    {
+      "id": "PLAYERPORTRAIT_FULCRUM"
     },
     {
       "id": "PLAYERPORTRAIT_GRANDARENA_INTRO"
@@ -121682,11 +121710,11 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 11
+          "level": 12
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
-          "level": 0
+          "level": 1
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
@@ -121694,7 +121722,7 @@
         }
       ],
       "unitBaseId": "EDRIOTWOTUBES",
-      "eraLevel": 33,
+      "eraLevel": 39,
       "appliedOverchargePoints": 0
     }
   ],
@@ -121711,7 +121739,7 @@
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_negate_percent_speed_stat_group_01",
@@ -121729,7 +121757,7 @@
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_negate_percent_speed_stat_group_01",
@@ -121743,7 +121771,7 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
@@ -121761,7 +121789,7 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
@@ -121783,7 +121811,7 @@
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 3
+          "level": 4
         }
       ],
       "unitBaseId": "THIRDSISTER",
@@ -121797,7 +121825,7 @@
         },
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
@@ -121811,7 +121839,7 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
@@ -121828,8 +121856,12 @@
     {
       "statGroupStatus": [
         {
+          "id": "tenacity_speed_stat_group_01",
+          "level": 4
+        },
+        {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 11
+          "level": 9
         },
         {
           "id": "potency_speed_stat_group_01",
@@ -121851,7 +121883,7 @@
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_negate_percent_speed_stat_group_01",
@@ -121865,7 +121897,7 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
@@ -121891,7 +121923,7 @@
         },
         {
           "id": "potency_speed_stat_group_01",
-          "level": 7
+          "level": 9
         }
       ],
       "unitBaseId": "GRANDMOFFTARKIN",
@@ -121901,15 +121933,15 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 0
+          "level": 4
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 3
+          "level": 4
         },
         {
           "id": "potency_speed_stat_group_01",
-          "level": 12
+          "level": 8
         }
       ],
       "unitBaseId": "JYNERSO",
@@ -121923,7 +121955,7 @@
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_negate_percent_speed_stat_group_01",
@@ -121945,7 +121977,7 @@
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "potency_speed_stat_group_01",
@@ -121959,7 +121991,7 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
@@ -121981,7 +122013,7 @@
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_negate_percent_speed_stat_group_01",
@@ -121995,7 +122027,7 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
@@ -122017,7 +122049,7 @@
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
-          "level": 7
+          "level": 9
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
@@ -122042,7 +122074,7 @@
   },
   "guildTypeId": "NORMAL",
   "localTimeZoneOffsetMinutes": 600,
-  "lastActivityTime": "1795903744000",
+  "lastActivityTime": "1795992348000",
   "selectedPlayerPortrait": {
     "id": "PLAYERPORTRAIT_CANTINAKEEPER"
   },
@@ -122057,18 +122089,35 @@
     }
   },
   "nucleusId": "1000703366225",
-  "loanedUnitEraLevel": 38,
+  "loanedUnitEraLevel": 40,
   "eraArenaProfile": {
-    "previousDayRank": 110,
+    "previousDayRank": 88,
     "previousDaySquad": {
       "cell": [
         {
           "crewBattleStat": [],
-          "unitId": "wQpZfsTcQ2eXYhwoea4a9w",
+          "unitId": "wVp9XpeSRBOfWrJDxhq1mA",
           "unitDefId": "SAWGERRERA:LOANED",
           "cellIndex": 0,
           "unitBattleStat": {
-            "equipment": [],
+            "equipment": [
+              {
+                "equipmentId": "043",
+                "slot": 0
+              },
+              {
+                "equipmentId": "043",
+                "slot": 1
+              },
+              {
+                "equipmentId": "075",
+                "slot": 2
+              },
+              {
+                "equipmentId": "051",
+                "slot": 3
+              }
+            ],
             "skill": [
               {
                 "id": "specialskill_SAWGERRERA01",
@@ -122076,7 +122125,7 @@
               },
               {
                 "id": "uniqueskill_SAWGERRERA01",
-                "tier": 0
+                "tier": 1
               },
               {
                 "id": "basicskill_SAWGERRERA",
@@ -122084,7 +122133,7 @@
               },
               {
                 "id": "leaderskill_SAWGERRERA",
-                "tier": 0
+                "tier": 1
               }
             ],
             "statMod": [],
@@ -122177,17 +122226,17 @@
                 }
               ]
             },
-            "level": 25,
+            "level": 29,
             "tier": 5,
             "unitDefId": "SAWGERRERA:LOANED",
-            "unitId": "wQpZfsTcQ2eXYhwoea4a9w",
+            "unitId": "wVp9XpeSRBOfWrJDxhq1mA",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 33
+            "eraLevel": 38
           },
           "messageReticle": "",
           "progressItem": true,
@@ -122200,11 +122249,28 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "IbpRsV-MRLqxqhsFlHEIyw",
+          "unitId": "PlgZeJaQTu-0SVOy2JZF7A",
           "unitDefId": "CASSIANANDOR:LOANED",
           "cellIndex": 1,
           "unitBattleStat": {
-            "equipment": [],
+            "equipment": [
+              {
+                "equipmentId": "089",
+                "slot": 0
+              },
+              {
+                "equipmentId": "089",
+                "slot": 1
+              },
+              {
+                "equipmentId": "064",
+                "slot": 2
+              },
+              {
+                "equipmentId": "074",
+                "slot": 3
+              }
+            ],
             "skill": [
               {
                 "id": "basicskill_CASSIANANDOR",
@@ -122212,7 +122278,7 @@
               },
               {
                 "id": "uniqueskill_CASSIANANDOR01",
-                "tier": 0
+                "tier": 1
               },
               {
                 "id": "specialskill_CASSIANANDOR01",
@@ -122330,17 +122396,17 @@
                 }
               ]
             },
-            "level": 25,
+            "level": 29,
             "tier": 5,
             "unitDefId": "CASSIANANDOR:LOANED",
-            "unitId": "IbpRsV-MRLqxqhsFlHEIyw",
+            "unitId": "PlgZeJaQTu-0SVOy2JZF7A",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 33
+            "eraLevel": 38
           },
           "messageReticle": "",
           "progressItem": true,
@@ -122353,11 +122419,28 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "j6UabjjiSgSSeE7bfm7Eig",
+          "unitId": "N-15Eym5SjuNCwu736XDZw",
           "unitDefId": "K2SO:LOANED",
           "cellIndex": 2,
           "unitBattleStat": {
-            "equipment": [],
+            "equipment": [
+              {
+                "equipmentId": "080",
+                "slot": 0
+              },
+              {
+                "equipmentId": "075",
+                "slot": 1
+              },
+              {
+                "equipmentId": "081",
+                "slot": 2
+              },
+              {
+                "equipmentId": "024",
+                "slot": 3
+              }
+            ],
             "skill": [
               {
                 "id": "basicskill_K2SO",
@@ -122369,11 +122452,11 @@
               },
               {
                 "id": "uniqueskill_K2SO01",
-                "tier": 0
+                "tier": 1
               },
               {
                 "id": "uniqueskill_K2SO02",
-                "tier": 0
+                "tier": 1
               }
             ],
             "statMod": [],
@@ -122501,17 +122584,17 @@
                 }
               ]
             },
-            "level": 25,
+            "level": 29,
             "tier": 5,
             "unitDefId": "K2SO:LOANED",
-            "unitId": "j6UabjjiSgSSeE7bfm7Eig",
+            "unitId": "N-15Eym5SjuNCwu736XDZw",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 33
+            "eraLevel": 38
           },
           "messageReticle": "",
           "progressItem": true,
@@ -122530,20 +122613,12 @@
           "unitBattleStat": {
             "equipment": [
               {
-                "equipmentId": "028",
+                "equipmentId": "051",
                 "slot": 0
               },
               {
-                "equipmentId": "014",
+                "equipmentId": "038",
                 "slot": 1
-              },
-              {
-                "equipmentId": "024",
-                "slot": 2
-              },
-              {
-                "equipmentId": "028",
-                "slot": 3
               }
             ],
             "skill": [
@@ -122561,6 +122636,10 @@
               },
               {
                 "id": "uniqueskill_EDRIOTWOTUBES01",
+                "tier": 1
+              },
+              {
+                "id": "uniqueskill_EDRIOTWOTUBES02",
                 "tier": 0
               }
             ],
@@ -122587,29 +122666,29 @@
               "stat": [
                 {
                   "unitStatId": 2,
-                  "statValueDecimal": "470000",
-                  "unscaledDecimalValue": "4700000000",
+                  "statValueDecimal": "580000",
+                  "unscaledDecimalValue": "5800000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 3,
-                  "statValueDecimal": "410000",
-                  "unscaledDecimalValue": "4100000000",
+                  "statValueDecimal": "520000",
+                  "unscaledDecimalValue": "5200000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 4,
-                  "statValueDecimal": "570000",
-                  "unscaledDecimalValue": "5700000000",
+                  "statValueDecimal": "710000",
+                  "unscaledDecimalValue": "7100000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 5,
-                  "statValueDecimal": "1180000",
-                  "unscaledDecimalValue": "11800000000",
+                  "statValueDecimal": "1250000",
+                  "unscaledDecimalValue": "12500000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
@@ -122622,8 +122701,8 @@
                 },
                 {
                   "unitStatId": 6,
-                  "statValueDecimal": "210000",
-                  "unscaledDecimalValue": "2100000000",
+                  "statValueDecimal": "610000",
+                  "unscaledDecimalValue": "6100000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
@@ -122643,22 +122722,22 @@
                 },
                 {
                   "unitStatId": 18,
-                  "statValueDecimal": "500",
-                  "unscaledDecimalValue": "5000000",
+                  "statValueDecimal": "800",
+                  "unscaledDecimalValue": "8000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 9,
-                  "statValueDecimal": "120000",
-                  "unscaledDecimalValue": "1200000000",
+                  "statValueDecimal": "170000",
+                  "unscaledDecimalValue": "1700000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 7,
-                  "statValueDecimal": "180000",
-                  "unscaledDecimalValue": "1800000000",
+                  "statValueDecimal": "210000",
+                  "unscaledDecimalValue": "2100000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
@@ -122675,11 +122754,18 @@
                   "unscaledDecimalValue": "3000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
+                },
+                {
+                  "unitStatId": 14,
+                  "statValueDecimal": "150000",
+                  "unscaledDecimalValue": "1500000000",
+                  "uiDisplayOverrideValue": "-1",
+                  "scalar": "0"
                 }
               ]
             },
-            "level": 21,
-            "tier": 4,
+            "level": 27,
+            "tier": 5,
             "unitDefId": "EDRIOTWOTUBES:FIVE_STAR",
             "unitId": "OxIiiAo6QJSH8kjwS710-A",
             "unitRelicTier": 1,
@@ -122688,7 +122774,7 @@
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 30
+            "eraLevel": 36
           },
           "messageReticle": "",
           "progressItem": true,
@@ -122701,15 +122787,32 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "pFef2VAnTua2Iy_UaHZbZA",
+          "unitId": "jIaTWMf_QnK-_WJHioDl7w",
           "unitDefId": "CHIRRUTIMWE:LOANED",
           "cellIndex": 4,
           "unitBattleStat": {
-            "equipment": [],
+            "equipment": [
+              {
+                "equipmentId": "086",
+                "slot": 0
+              },
+              {
+                "equipmentId": "060",
+                "slot": 1
+              },
+              {
+                "equipmentId": "064",
+                "slot": 2
+              },
+              {
+                "equipmentId": "081",
+                "slot": 3
+              }
+            ],
             "skill": [
               {
                 "id": "uniqueskill_CHIRRUTIMWE02",
-                "tier": 0
+                "tier": 1
               },
               {
                 "id": "specialskill_CHIRRUTIMWE01",
@@ -122725,7 +122828,7 @@
               },
               {
                 "id": "uniqueskill_CHIRRUTIMWE01",
-                "tier": 0
+                "tier": 1
               }
             ],
             "statMod": [],
@@ -122835,17 +122938,17 @@
                 }
               ]
             },
-            "level": 25,
+            "level": 29,
             "tier": 5,
             "unitDefId": "CHIRRUTIMWE:LOANED",
-            "unitId": "pFef2VAnTua2Iy_UaHZbZA",
+            "unitId": "jIaTWMf_QnK-_WJHioDl7w",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 33
+            "eraLevel": 38
           },
           "messageReticle": "",
           "progressItem": true,
@@ -122861,11 +122964,11 @@
       "squadType": 1,
       "targetingSetId": "",
       "expireTime": "0",
-      "lastSaveTime": "1795909362752",
+      "lastSaveTime": "1795998079083",
       "supportInheritFromDefinitionId": "",
       "datacron": null
     }
   },
-  "overchargePoints": 150,
+  "overchargePoints": 175,
   "eraStatusId": "ERA11_ROGUEONE"
 }
