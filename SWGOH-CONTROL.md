@@ -10,6 +10,7 @@ Jeff clarified that this build is for his own characters: readable equipped stat
 | --- | --- | --- | --- |
 | M4. Personal roster stats and speed tuning | Complete; published | Codex / main / scripts/modding/, modding/, data/modding.json and roster refresh workflow | Live page verified with 234 personal characters and the fresh 28 November roster. |
 | M5. Publish pages and repair roster refresh | Complete; verified live | Codex / main / scripts/refresh.py, focused validation tests and workflows, publication handoff | Four Python and 16 JavaScript tests, desktop/phone checks and dashboard checks passed. PR #2 merged; fresh roster/stats saved together; Pages deployment succeeded. |
+| Weekly roster goals and squad review — 1 Dec | Complete; ready to publish | Codex / detached worktree from main / GOALS.md, SQUADS.md, app.js, squads.js, index.html, plan/squad checks | Reconciled the stale 30 Nov snapshot, progressed GAS/Executor/SLKR goals, updated live token choices and duplicate-free allocations. Plan, squad, privacy and 16 unit tests passed; no visual browser check performed. |
 
 The historical mechanics handoff below records earlier work. The current checkout is at `/workspace/scratch/916878238eff/Swgoh-data` on main; other checkouts with unfinished edits are preserved.
 

@@ -14,7 +14,7 @@ assert.doesNotMatch(slkrProgressText({gear:13,relic:7}), /Finish R7/);
 assert.equal(modReadiness({modLevels:[1,12,12,3,12,12]}),6);
 assert.equal(modReadiness({mods:6}),null, 'Missing level data must not appear ready');
 assert.equal(modReadiness({modLevels:[15,15,15,15,15,15]}),0);
-assert.equal(farmGoals.slkrBuild.filter(g=>g.track==='manual').length,2);
+assert.equal(farmGoals.slkrBuild.filter(g=>g.track==='manual').length,3);
 const raw=JSON.parse(fs.readFileSync('data/player.json','utf8'));
 const view=JSON.parse(fs.readFileSync('data/dashboard.json','utf8'));
 const meta=JSON.parse(fs.readFileSync('data/refresh.json','utf8'));
@@ -35,7 +35,9 @@ for (const id of ['NINTHSISTER','EIGHTHBROTHER','SECONDSISTER','SEVENTHSISTER','
   assert.ok((byId.get(id)?.relic ?? -1) >= 5, id + ' should meet the Grand Inquisitor relic gate');
 assert.ok((byId.get('VADER')?.relic ?? -1) >= 7, 'Vader Executor relic gate should remain complete');
 assert.ok((byId.get('BOBAFETT')?.relic ?? -1) >= 8, 'Boba Executor relic gate should now be complete');
-assert.ok((byId.get('ADMIRALPIETT')?.relic ?? -1) >= 6, 'Retain Piett relic progress as new roster snapshots advance');
+assert.ok((byId.get('ADMIRALPIETT')?.relic ?? -1) >= 8, 'Piett Executor relic gate should now be complete');
+assert.equal(byId.get('GENERALSKYWALKER')?.stars,5,'GAS should progress from journey target to unlocked build project');
+assert.equal(byId.get('GENERALSKYWALKER')?.gear,8,'GAS saved gear should be represented accurately');
 for (const id of ['HANSOLO','KRRSANTAN','BOUSHH','UNDERCOVERLANDO','FENNECSHAND','GREEDO','AURRA_SING','GAMORREANGUARD','JAWA','HUMANTHUG','URORRURRR'])
   assert.ok((byId.get(id)?.relic ?? -1) >= 8, id + ' R8 bundle upgrade should be retained');
 assert.equal(byId.get('OUTRIDER')?.stars,7,'Outrider should satisfy the Jabba gate');
@@ -50,6 +52,7 @@ for(const [attribute,expected] of [['data-tab',['farm-plan','squads-5v5','squads
 }
 for(const match of html.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(ids.includes(match[1]));
 for(const id of ['slkr-build-targets','executor-targets','inquisitor-targets','grievous-targets','fleet-targets']) assert.ok(ids.includes(id));
-assert.match(html,/General Skywalker/,'Next character journey should progress beyond completed GI prerequisites');
-assert.match(html,/13 of 15 direct gates complete/,'Jabba opportunity should progress beyond the completed mini-era');
+assert.match(html,/Grand Inquisitor/,'Immediate journey should retain the unfinished GI event');
+assert.match(html,/Jedi Knight Luke/,'Next new character journey should progress beyond unlocked GAS');
+assert.match(html,/zero equipped mods/,'SLKR readiness must reflect the current saved remod');
 console.log('PASS: progression branches, unknown abilities, public mod evidence, snapshot timestamp and tab structure.');

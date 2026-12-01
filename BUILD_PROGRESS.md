@@ -1,5 +1,14 @@
 # Character database build progress
 
+## 1 December 2026 — weekly roster goals and squad review
+
+- Reconciled the 30 November public snapshot (292 units) with the progression plan. The snapshot was already over 24 hours old and shows a broad remod, so readiness warnings are explicit.
+- Progressed completed goals: GAS is now a 5★/G8 build project; Piett R9 closes Executor relic work; SLKR now needs its mod set restored and the owner-reported ultimate finished.
+- Re-ranked the next journey path as Grand Inquisitor finish, then Jedi Knight Luke into Jabba. Updated current energy and Aurodium token choices without inferring private balances.
+- Added separate duplicate-free Iden teams to both formats and GAS/Raddus build projects. Great Mothers remains protected in 5v5.
+- Updated `GOALS.md`, `SQUADS.md`, `index.html`, `app.js`, `squads.js` and the non-browser plan/squad assertions. Main tabs and goal subtabs are unchanged.
+- Checks: `node scripts/check-plan.cjs`, `node scripts/check-squads.cjs`, `node scripts/check-private-data.mjs` and `npm test` (16 tests) passed. No visual browser check was performed.
+
 ## 28 November 2026 — personal roster and modding
 
 Jeff clarified the current task: readable stats for **his characters**, modding and speed/turn-order planning. Battle simulation is outside this task. Branch: `feature/mechanics-database`; existing review: PR #2.

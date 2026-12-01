@@ -1,6 +1,6 @@
-# Ranked squads — reviewed 24 November 2026
+# Ranked squads — reviewed 1 December 2026
 
-These are roster-specific coaching judgments, not measured win rates or guaranteed counters. They use the 24 November 2026, 2:58:07 pm AEDT public snapshot. Each format's main allocation contains no duplicate selected character; projects may overlap and state the conflict.
+These are roster-specific coaching judgments, not measured win rates or guaranteed counters. They use the stale 30 November 2026, 11:21:19 am AEDT public snapshot. Each format's main allocation contains no duplicate selected character; projects may overlap and state the conflict. Current mods show a broad remod, so “main” means planned allocation, not confirmed battle availability today.
 
 ## Main 5v5 order
 
@@ -9,18 +9,17 @@ These are roster-specific coaching judgments, not measured win rates or guarante
 3. Grievous / B1 / B2 / MagnaGuard / Droideka
 4. Hera / Captain Rex / Sabine / Kanan / Chopper
 5. Palpatine / Mara Jade / Vader / Shoretrooper / TIE Fighter Pilot
-6. Veers / Piett / Moff Gideon / Dark Trooper / Range
-7. Bossk / Greef / Mandalorian / Fennec / Boba
-8. Padmé / CAT / General Kenobi / JKA / Snips
-9. Kelleran / Master Qui-Gon / Padawan Obi-Wan / Plo Koon / Mace
-10. Brood Alpha / Poggle / Spy / Soldier / Sun Fac
-11. CLS / Chewbacca / Threepio & Chewie / R2-D2 / Old Ben
-12. Fifth Brother / Seventh Sister / Ninth Sister / Eighth Brother / Second Sister
-13. Chirpa / Wicket / Elder / Logray / Paploo
+6. Iden / Death Trooper / Stormtrooper / Scout Trooper / Snowtrooper
+7. Veers / Piett / Moff Gideon / Dark Trooper / Range
+8. Bossk / Greef / Mandalorian / Fennec / Boba
+9. Padmé / CAT / General Kenobi / JKA / Snips
+10. Kelleran / Master Qui-Gon / Padawan Obi-Wan / Plo Koon / Mace
+11. Brood Alpha / Poggle / Spy / Soldier / Sun Fac
+12. CLS / Chewbacca / Threepio & Chewie / R2-D2 / Old Ben
+13. Fifth Brother / Seventh Sister / Ninth Sister / Eighth Brother / Second Sister
+14. Chirpa / Wicket / Elder / Logray / Paploo
 
-Padmé/CAT graduates into the main allocation because all five members now have six level-15 mods and the supporting relics are unusually strong. Padmé remains G12, so this is a coaching promotion with matchup and ability checks—not a measured win-rate claim.
-
-The Bounty Hunter five now uses R8 Fennec and R8 Boba instead of Dengar. It remains contract-gated: Greef/Mando timing and the target's instant-defeat rules matter more than the displayed relic total.
+Iden's five is now a separate relic-complete shell: every member is R9 and it does not borrow from Veers. It is not yet a premium blind counter: Iden's exported abilities stop below zeta/omicron, Snowtrooper has five mods, and several pieces are below level 15. Do not include Starck (Leader tag) or Dark Trooper (Droid), because either breaks Iden's conditional unique.
 
 ## Main 3v3 order
 
@@ -29,50 +28,54 @@ The Bounty Hunter five now uses R8 Fennec and R8 Boba instead of Dengar. It rema
 3. Grievous / B1 / B2
 4. Hera / Captain Rex / Chopper
 5. Palpatine / Mara Jade / Vader
-6. Bossk / Greef / Mandalorian
-7. Padmé / CAT / General Kenobi
-8. Kelleran / Master Qui-Gon / Padawan Obi-Wan
-9. Veers / Piett / Dark Trooper
-10. Brood Alpha / Spy / Sun Fac
-11. CLS / Chewbacca / Threepio & Chewie
-12. Fifth Brother / Seventh Sister / Ninth Sister
-13. Chirpa / Wicket / Elder
+6. Iden / Death Trooper / Stormtrooper
+7. Bossk / Greef / Mandalorian
+8. Padmé / CAT / General Kenobi
+9. Kelleran / Master Qui-Gon / Padawan Obi-Wan
+10. Veers / Piett / Dark Trooper
+11. Brood Alpha / Spy / Sun Fac
+12. CLS / Chewbacca / Threepio & Chewie
+13. Fifth Brother / Seventh Sister / Ninth Sister
+14. Chirpa / Wicket / Elder
 
 ## Highest-upside projects
 
 | Project | Current evidence | Promotion gate / overlap |
 |---|---|---|
-| Standard CLS | Han R8, CLS R1, Chewbacca R0, C-3PO R1, Threepio & Chewie R5 | Han has **zero mods**. Overlaps the main no-Han CLS allocation; mod Han and verify abilities before switching. |
-| Hutt Cartel / Jabba preparation | Krrsantan, Boushh, Skiff, Gamorrean Guard and Mob Enforcer are R8 | Most have zero mods and Jabba is absent. Progression value is not a ready standalone squad. |
-| Cere / Fulcrum / Cal / Ronin / KRU | Fulcrum R9; Cere R1, Cal R3, Ronin R0 | Cere/Ronin remain low-star and underlevelled; KRU overlaps main SLKR. |
-| Shaak clones | Shaak/Fives/Clone Sergeant R7; regular Rex R1 | Cody/Echo are G8, ARC Trooper is absent and several mods remain below 15. |
-| Grand Inquisitor | All five prerequisites R5 | GI remains absent; finish the event, then assess GI's own mods/gear. |
+| GAS 501st | GAS 5★/G8; Fives R7; Rex R1; Echo G8; ARC 2★/G1 | GAS needs shards, gear, abilities and final mods; ARC is the preferred Attacker Aurodium target. This project overlaps the Shaak-clone alternative. |
+| Standard CLS | Han R8, CLS R1, Chewbacca R0, C-3PO R3, Threepio & Chewie R5 | Han has only three mods. Shares CLS/Chewie/Threepio with the main no-Han allocation; choose one after remodding. |
+| Raddus Rogue One | Raddus/Jyn/Cassian/K-2SO/Baze are R6 | Raddus has zero mods and the supports have mixed levels. Build project, not another ready main team. |
+| Hutt Cartel / Jabba preparation | Krrsantan, Boushh, Skiff, Gamorrean Guard and Mob Enforcer are R8 | Jabba is absent and mods/abilities remain mixed. Progression value is not a proven standalone squad. |
+| Cere / Fulcrum / Cal / Ronin / KRU | Fulcrum R9; Cere R1, Cal R3, Ronin R0 | KRU overlaps main SLKR; Cere/Ronin remain low-star. |
+| Grand Inquisitor | All five prerequisites R5 with six level-15 mods | GI remains absent; finish the event, then assess GI's own gear and mods. |
 
 ## Readiness gaps
 
-| Squad / unit | Verified status | Coaching consequence |
+| Squad / unit | Saved status | Coaching consequence |
 |---|---|---|
-| SLKR | R7, six level-15 6-dot mods, +129 flat mod speed; owner reports finished | Premium main squad; only the ultimate remains impossible to prove from the public export |
-| Great Mothers | Mothers/Morgan 6★ R5; Spirit R5; troopers R6 | Preserve all five in 5v5; Spirit has one level-9 mod and Night Trooper one level-12 mod |
-| Grievous droids | Grievous/B1 fully levelled mods; all five R7 | Strong conditional counter; B2/Magna mod gaps remain |
-| Imperial Troopers | Piett R6, six level-15 mods; Gideon has two underlevelled mods | Verify opener and first kill; do not infer a loop from relics |
-| Bounty Hunters | Fennec/Boba R8, Greef R1 | Fennec has four sub-15 mods and Boba two; Greef is the best conditional Support Aurodium candidate |
-| Padmé/CAT | CAT/Snips R9, GK/JKA R7, Padmé G12; all six level-15 mods | Main allocation, but speed/primaries/zetas and enemy Protection-Up interactions still gate counters |
-| New R8 group | Several Hutt/Smuggler characters have no mods | Do not count them as independent squads until modded and given the relevant abilities |
+| SLKR | R7, **0 mods**, 393 base speed; ultimate still in progress | Do not call this premium battle-ready until the set is restored and the live abilities are checked. |
+| Great Mothers | Composition intact; every member has six mods, but many are level 9/12 | Preserve the five; restore levels rather than dismantling it. |
+| Grievous droids | All R7; GG speed 146 with +17 from current mods | Strong conditional team, but the stale remod does not certify turn order or safety. |
+| Iden troopers | Five R9; Iden 230, Death 212, Storm 173, Scout 265, Snow 180 | Unique composition is valid, but zeta/omicron are absent from the export and Snow has one empty slot. Use modest targets until fixed. |
+| Veers troopers | Five R9; Piett 211 with one mod, Gideon 271 with five | Relics are excellent; the opener is currently not certified. Restore Piett and Dark before relying on a loop. |
+| Bounty Hunters | Fennec/Boba R8; Greef R1 | Mixed underlevelled mods and contract timing remain the safety gate. |
+| Padmé/CAT | Padmé R3; CAT one mod, GK two, JKA five, Snips five | Keep the planned allocation but treat it as unavailable until the remod is restored. |
+| Inquisitors | All R5, all six level-15 mods; current speeds Fifth 315, Seventh 331, Ninth 244, Eighth 277, Second 260 | Best current event-ready mod state; use tier-specific GI tactics rather than more relics. |
 
 ## Explicit overlaps
 
-- The standard 5v5 CLS project shares **CLS, Chewbacca and Threepio & Chewie** with the current main CLS team. The 3v3 version shares CLS and Chewbacca.
+- Standard CLS shares **CLS, Chewbacca and Threepio & Chewie** with the main 5v5 CLS allocation; the 3v3 project shares CLS and Chewbacca.
+- GAS 501st and Shaak clones share **Fives, Rex, Echo and ARC Trooper**. GAS is the destination; Shaak is only the interim leader.
 - The Cere project uses **KRU**, overlapping main SLKR.
-- KRU / Hux / Kylo / Sith Trooper / FOST shares four characters with main SLKR in 5v5; its 3v3 form shares KRU and Hux.
-- Enoch / Night Trooper / Death Trooper (Peridea) is **3v3-only**. Both troopers remain with Great Mothers in 5v5.
-- The Hutt projects are not an extra Jabba team; Jabba is absent and several members are unmodded.
-- BAM and Bastila reserves remain projects and may borrow listed reserve characters; they are not counted in main allocation depth.
+- The First Order KRU alternative shares KRU, Hux, Sith Trooper and FOST with main SLKR in 5v5.
+- Enoch / Night Trooper / Death Trooper (Peridea) is **3v3-only** and overlaps the two troopers used by Great Mothers in 5v5.
+- Raddus Rogue One and any Mon Mothma/Kyle project must not double-book Jyn, Cassian, K-2SO or other Rebel Fighters.
+- Hutt projects are not an extra Jabba team; Jabba is absent.
 
 ## Great Mothers protection
 
-Great Mothers / Morgan / Spirit / Night Trooper / Death Trooper (Peridea) remains unchanged in 5v5. A traditional Talzin squad cannot yet replace it: Talzin is 5★/G8, Daka G9, Zombie 5★/level 1 and Merrin is absent. The tradeoff of moving Spirit or either Peridea trooper would be breaking a functioning premium team to complete an unready second team, so no change is justified.
+Great Mothers / Morgan / Spirit / Night Trooper / Death Trooper (Peridea) remains unchanged in 5v5. Talzin is 6★/G9, Daka G9, Zombie 6★/level 1 and Merrin is absent. The tradeoff of moving Spirit or either Peridea trooper is still poor: it breaks a functioning high-value team without completing an independent traditional Nightsister squad.
 
 ## Maintenance
 
-Edit `squads.js` for order and membership. First member is leader; `project: true` marks an alternative/build. Re-run non-browser squad and progression checks after changes. Strategy priorities are in [GOALS.md](GOALS.md).
+Edit `squads.js` for order and membership. First member is leader; `project: true` marks an alternative/build. Strategy priorities are in [GOALS.md](GOALS.md).

@@ -34,8 +34,9 @@ const farmGoals = {
     {id:'SUPREMELEADERKYLOREN',name:'SLKR · unlock relics',track:'gear',target:13,goal:'G13'},
     {id:'SUPREMELEADERKYLOREN',name:'SLKR · first milestone',track:'relic',target:5,goal:'R5'},
     {id:'SUPREMELEADERKYLOREN',name:'SLKR · main target',track:'relic',target:7,goal:'R7'},
-    {id:'SUPREMELEADERKYLOREN',name:'SLKR · normal abilities complete',track:'manual',goal:'Complete',status:'Owner reports SLKR finished and all six exported normal skill rows now share the upgraded state. No further zeta budget is planned.'},
-    {id:'SUPREMELEADERKYLOREN',name:'SLKR · ultimate confirmation only',track:'manual',goal:'Check in game',status:'The public purchased-ability field remains empty, so the ultimate still cannot be independently proved from this export.'}
+    {id:'SUPREMELEADERKYLOREN',name:'SLKR · restore six-mod set',track:'manual',goal:'0/6 saved',status:'The 30 November snapshot has no equipped mods and 393 base speed. Restore and verify the premium set before GAC use.'},
+    {id:'SUPREMELEADERKYLOREN',name:'SLKR · verify normal abilities',track:'manual',goal:'Check in game',status:'The raw export now reports tier 1 for all six normal skill rows and no purchased IDs, conflicting with the prior snapshot. Spend only after checking the live kit.'},
+    {id:'SUPREMELEADERKYLOREN',name:'SLKR · finish ultimate',track:'manual',goal:'In progress',status:'Recent owner status says the ultimate tier is in progress. Tickets and ultimate-material inventory are private and unknown.'}
   ],
   inquisitors: [
     {id:'NINTHSISTER',name:'Ninth Sister · tank token',track:'relic',target:5,goal:'R5'},
@@ -45,6 +46,7 @@ const farmGoals = {
     {id:'FIFTHBROTHER',name:'Fifth Brother · completed support token',track:'relic',target:5,goal:'R5'}
   ],
   tokenCandidates: [
+    {id:'ARCTROOPER501ST',name:'ARC Trooper · Attacker priority',track:'relic',target:5,goal:'6★/R5 token'},
     {id:'GREEFKARGA',name:'Greef Karga · Support priority',track:'relic',target:5,goal:'R5'},
     {id:'DAKA',name:'Old Daka · Healer alternative',track:'relic',target:5,goal:'R5'},
     {id:'CT210408',name:'501st Echo · post-GAS Support option',track:'relic',target:5,goal:'R5'},
@@ -67,7 +69,7 @@ const farmGoals = {
     {id:'CAPITALFINALIZER',name:'Finalizer',track:'stars',target:5,goal:'5★'}
   ],
   era: [
-    // The R8 Hutt/Smuggler bundle makes Jabba the best long-term GL after Executor.
+    // JKL is the next journey bridge into the long-term Jabba path.
     {id:'KRRSANTAN',name:'Krrsantan',track:'relic',target:5,goal:'R5'},
     {id:'HANSOLO',name:'Han Solo',track:'relic',target:8,goal:'R8'},
     {id:'GAMORREANGUARD',name:'Gamorrean Guard',track:'relic',target:3,goal:'R3'},
@@ -153,8 +155,9 @@ function renderGoalList(containerId, goals) {
 function slkrProgressText(unit) {
   const milestone = (unit.gear ?? 0) < 13 ? 'Finish G13, then R5 and R7.'
     : (unit.relic ?? 0) < 7 ? 'G13 complete; R' + unit.relic + ' saved. Finish R7.'
-    : 'R7 target complete. Reserve further relic spending for Executor.';
-  return 'SLKR is unlocked. ' + milestone + ' The owner reports the build finished and all exported normal skill rows are upgraded. Only the ultimate remains an in-game verification; SLKR is not the active resource farm.';
+    : 'R7 target complete; do not add relic levels by default.';
+  const mods = Number.isInteger(unit.mods) ? ' Saved equipped mods: ' + unit.mods + '/6.' : ' Saved mod count is unavailable.';
+  return 'SLKR is unlocked. ' + milestone + mods + ' Verify normal abilities and ultimate progress in game.';
 }
 function modReadiness(unit) {
   if (!unit || !Array.isArray(unit.modLevels)) return null;
@@ -661,7 +664,7 @@ function renderSquads(mode) {
   });
   if (!shown) container.append(squadElement('p','squad-empty','No squads match. Try another character or show all squads.'));
   $('squad-count-' + mode).textContent = shown + ' of ' + plans.length + ' squads shown';
-  $('squad-freshness-' + mode).textContent = 'Order reviewed 24 Nov 2026 · live roster ' + new Date(snapshot.refreshedAt).toLocaleString();
+  $('squad-freshness-' + mode).textContent = 'Order reviewed 1 Dec 2026 · saved roster ' + new Date(snapshot.refreshedAt).toLocaleString() + ' · stale if over 24 hours';
 }
 ['5v5','3v3'].forEach(mode => {
   $('squad-search-' + mode).addEventListener('input', () => snapshot && renderSquads(mode));
