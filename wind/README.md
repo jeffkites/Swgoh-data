@@ -74,13 +74,15 @@ forecast images, raw data or unpublished endpoints are scraped, downloaded,
 proxied or used to redraw graphs. This official widget route does not establish
 permission to reuse Seabreeze data elsewhere or replot it on the wind map.
 
-The panel starts collapsed and makes no Seabreeze requests until opened. The
-Forecasts navigation link or #forecasts bookmark opens it directly. One iframe
-switches between locations and three/seven days, with generous responsive
-height to keep the original credits visible. Refresh forecast reloads the
-supplied widget URL; Open forecast opens it separately. Measured-wind polling
-and live refresh continue independently. Seabreeze controls graph updates,
-availability and forecast colours. Blocked embeds retain the external link.
+The chart is always visible on the page, with Newcastle’s three-day forecast
+selected on startup. There is no dropdown to expand. The Forecasts navigation
+link or #forecasts bookmark scrolls to it without opening another site or app.
+One lazy-loaded iframe switches between locations and three/seven days, with
+generous responsive height to keep the original credits visible. Refresh
+forecast reloads the supplied widget URL; View on Seabreeze is the separate,
+optional external link. Measured-wind polling and live refresh continue
+independently. Seabreeze controls graph updates, availability and forecast
+colours. Blocked embeds retain the external link.
 
 ## Wind colours and recent trends
 

@@ -8,6 +8,7 @@ Jeff clarified that this build is for his own characters: readable equipped stat
 
 | Active task | Status | Owner / branch / files | Acceptance check |
 | --- | --- | --- | --- |
+| Hunter Wind forecast always visible — 1 Dec | Implemented and verified; publishing | Codex / fix/always-visible-forecast / worker/hunter-forecasts.mjs, wind/index.html, wind/tests/check-forecasts.mjs, wind/README.md | Chart appears without expanding a dropdown; location/period controls work; both existing Pages copies updated. |
 | M4. Personal roster stats and speed tuning | Complete; published | Codex / main / scripts/modding/, modding/, data/modding.json and roster refresh workflow | Live page verified with 234 personal characters and the fresh 28 November roster. |
 | M5. Publish pages and repair roster refresh | Complete; verified live | Codex / main / scripts/refresh.py, focused validation tests and workflows, publication handoff | Four Python and 16 JavaScript tests, desktop/phone checks and dashboard checks passed. PR #2 merged; fresh roster/stats saved together; Pages deployment succeeded. |
 | Weekly roster goals and squad review — 1 Dec | Complete; ready to publish | Codex / detached worktree from main / GOALS.md, SQUADS.md, app.js, squads.js, index.html, plan/squad checks | Reconciled the stale 30 Nov snapshot, progressed GAS/Executor/SLKR goals, updated live token choices and duplicate-free allocations. Plan, squad, privacy and 16 unit tests passed; no visual browser check performed. |
@@ -24,6 +25,13 @@ The historical mechanics handoff below records earlier work. The current checkou
 - No active code-writing claim remains. For new work, first read `BUILD_PROGRESS.md`, check branch/status and claim a bounded next task here.
 
 ## Start and hand off
+
+### Hunter Wind — 1 December 2026
+
+- Jeff requested the forecast chart always be shown. Replaced the disclosure with a permanent forecast card and load the Newcastle three-day widget on startup. Forecast navigation scrolls within the page; the optional external link is labelled “View on Seabreeze”.
+- Canonical source: `worker/hunter-forecasts.mjs`; rebuilt `wind/index.html`; updated forecast checks and `wind/README.md`.
+- `node wind/build.mjs`, all eight `node --test wind/tests/check-*.mjs` checks and `git diff --check` passed. Browser preview verified the chart, location switching, period switching and internal navigation; the Seabreeze seven-day image loaded successfully.
+- Publish the identical generated wind page to both existing Pages repositories, then verify the live page and record completion here. Local worktree: `/workspace/scratch/1da4e6cda7f5/hunter-wind`, branch `fix/always-visible-forecast`. Git HTTPS push has no credentials in this executor; use the connected GitHub API for publication.
 
 1. Open the same `Swgoh-data` checkout or obtain the latest shared branch and control document. Read this file, then run `git status -sb` and `git log -1 --oneline`. Read the latest handoff and inspect the relevant changes before repeating any work.
 2. Pick one ready task and record your tool or name, branch, and file scope in its row. Save the claim before editing. Use one writer at a time in the same checkout. Across devices, share the claim first and give each parallel task its own branch and distinct file scope. If you cannot share a claim directly, have the person coordinating the work record it before you start.
