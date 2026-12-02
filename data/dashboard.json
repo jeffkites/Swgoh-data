@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-01T09:54:57Z",
+  "refreshedAt": "2026-12-02T15:09:01Z",
   "source": "SWGoH Comlink",
   "arena": {
-    "2": 41,
-    "4": 46
+    "2": 51,
+    "4": 37
   },
   "units": [
     {
@@ -2409,6 +2409,17 @@
       "modLevels": []
     },
     {
+      "id": "GRANDINQUISITOR",
+      "name": "Grand Inquisitor",
+      "type": "Character",
+      "stars": 7,
+      "level": 85,
+      "gear": 11,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
+    },
+    {
       "id": "DARKTROOPER",
       "name": "Dark Trooper",
       "type": "Character",
@@ -2706,6 +2717,17 @@
         9,
         12
       ]
+    },
+    {
+      "id": "EMPERORSSHUTTLE",
+      "name": "Emperor's Shuttle",
+      "type": "Ship",
+      "stars": 2,
+      "level": 1,
+      "gear": null,
+      "relic": null,
+      "mods": null,
+      "modLevels": null
     },
     {
       "id": "MOFFGIDEONS1",
@@ -3744,6 +3766,17 @@
         12,
         12
       ]
+    },
+    {
+      "id": "MOROFF",
+      "name": "Moroff",
+      "type": "Character",
+      "stars": 4,
+      "level": 31,
+      "gear": 6,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
     },
     {
       "id": "DATHCHA",

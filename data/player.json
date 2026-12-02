@@ -68367,6 +68367,45 @@
       }
     },
     {
+      "skill": [],
+      "equipment": [
+        {
+          "equipmentId": "109",
+          "slot": 0
+        },
+        {
+          "equipmentId": "129",
+          "slot": 1
+        },
+        {
+          "equipmentId": "146",
+          "slot": 2
+        },
+        {
+          "equipmentId": "144",
+          "slot": 4
+        },
+        {
+          "equipmentId": "153",
+          "slot": 5
+        }
+      ],
+      "equippedStatModOld": [],
+      "equippedStatMod": [],
+      "purchasedAbilityId": [],
+      "id": "NeN3carJRtOATbikAdD-bg",
+      "definitionId": "GRANDINQUISITOR:SEVEN_STAR",
+      "currentRarity": 7,
+      "currentLevel": 85,
+      "currentXp": 883025,
+      "promotionRecipeReference": "",
+      "unitStat": null,
+      "currentTier": 11,
+      "relic": {
+        "currentTier": 1
+      }
+    },
+    {
       "skill": [
         {
           "id": "specialskill_DARKTROOPER02",
@@ -76725,6 +76764,22 @@
       "relic": {
         "currentTier": 3
       }
+    },
+    {
+      "skill": [],
+      "equipment": [],
+      "equippedStatModOld": [],
+      "equippedStatMod": [],
+      "purchasedAbilityId": [],
+      "id": "Cp_-eohZTY6dBKQ648DaZw",
+      "definitionId": "EMPERORSSHUTTLE:TWO_STAR",
+      "currentRarity": 2,
+      "currentLevel": 1,
+      "currentXp": 0,
+      "promotionRecipeReference": "",
+      "unitStat": null,
+      "currentTier": 1,
+      "relic": null
     },
     {
       "skill": [
@@ -104414,6 +104469,41 @@
       }
     },
     {
+      "skill": [
+        {
+          "id": "specialskill_MOROFF01",
+          "tier": 1
+        },
+        {
+          "id": "uniqueskill_MOROFF01",
+          "tier": 1
+        },
+        {
+          "id": "basicskill_MOROFF",
+          "tier": 1
+        },
+        {
+          "id": "specialskill_MOROFF02",
+          "tier": 1
+        }
+      ],
+      "equipment": [],
+      "equippedStatModOld": [],
+      "equippedStatMod": [],
+      "purchasedAbilityId": [],
+      "id": "GD3DmM79TpymlhD_6Ht1UQ",
+      "definitionId": "MOROFF:FOUR_STAR",
+      "currentRarity": 4,
+      "currentLevel": 31,
+      "currentXp": 7135,
+      "promotionRecipeReference": "",
+      "unitStat": null,
+      "currentTier": 6,
+      "relic": {
+        "currentTier": 1
+      }
+    },
+    {
       "skill": [],
       "equipment": [],
       "equippedStatModOld": [],
@@ -121496,118 +121586,10 @@
   ],
   "profileStat": [
     {
-      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "20",
-      "index": 4
-    },
-    {
-      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
-      "versionKey": "NULL",
-      "value": "89",
-      "index": 19
-    },
-    {
-      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "14",
-      "index": 10
-    },
-    {
-      "nameKey": "STAT_PVP_BATTLES_WIN_LEGACY_NAME",
-      "versionKey": "NULL",
-      "value": "94",
-      "index": 106
-    },
-    {
-      "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
-      "versionKey": "NULL",
-      "value": "19750",
-      "index": 16
-    },
-    {
-      "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
-      "versionKey": "NULL",
-      "value": "4",
-      "index": 18
-    },
-    {
-      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
-      "versionKey": "NULL",
-      "value": "13462",
-      "index": 7
-    },
-    {
-      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
-      "versionKey": "NULL",
-      "value": "12",
-      "index": 17
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "46814",
-      "index": 11
-    },
-    {
       "nameKey": "STAT_SEASON_BEST_RANK_NAME",
       "versionKey": "NULL",
       "value": "22076131902883",
       "index": 21
-    },
-    {
-      "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "2940343",
-      "index": 3
-    },
-    {
-      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
-      "versionKey": "NULL",
-      "value": "89",
-      "index": 14
-    },
-    {
-      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "4212854",
-      "index": 2
-    },
-    {
-      "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "68",
-      "index": 5
-    },
-    {
-      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "7109",
-      "index": 8
-    },
-    {
-      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "7153197",
-      "index": 1
-    },
-    {
-      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 13
-    },
-    {
-      "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 20
-    },
-    {
-      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
-      "versionKey": "NULL",
-      "value": "32",
-      "index": 15
     },
     {
       "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
@@ -121616,16 +121598,124 @@
       "index": 12
     },
     {
+      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "4225541",
+      "index": 2
+    },
+    {
+      "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "2980659",
+      "index": 3
+    },
+    {
+      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "14",
+      "index": 10
+    },
+    {
+      "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 20
+    },
+    {
+      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
+      "versionKey": "NULL",
+      "value": "12",
+      "index": 17
+    },
+    {
+      "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
+      "versionKey": "NULL",
+      "value": "69",
+      "index": 5
+    },
+    {
+      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
+      "versionKey": "NULL",
+      "value": "21",
+      "index": 4
+    },
+    {
+      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
+      "versionKey": "NULL",
+      "value": "32",
+      "index": 15
+    },
+    {
+      "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
+      "versionKey": "NULL",
+      "value": "4",
+      "index": 18
+    },
+    {
+      "nameKey": "STAT_PVP_BATTLES_WIN_LEGACY_NAME",
+      "versionKey": "NULL",
+      "value": "94",
+      "index": 106
+    },
+    {
+      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "7161",
+      "index": 8
+    },
+    {
+      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
+      "versionKey": "NULL",
+      "value": "13550",
+      "index": 7
+    },
+    {
+      "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
+      "versionKey": "NULL",
+      "value": "19750",
+      "index": 16
+    },
+    {
+      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "7206200",
+      "index": 1
+    },
+    {
+      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "47283",
+      "index": 11
+    },
+    {
+      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
+      "versionKey": "NULL",
+      "value": "89",
+      "index": 14
+    },
+    {
+      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 13
+    },
+    {
       "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
       "versionKey": "NULL",
-      "value": "1556",
+      "value": "1568",
       "index": 9
+    },
+    {
+      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
+      "versionKey": "NULL",
+      "value": "89",
+      "index": 19
     }
   ],
   "pvpProfile": [
     {
       "tab": 2,
-      "rank": 41,
+      "rank": 51,
       "squad": {
         "cell": [
           {
@@ -121761,7 +121851,7 @@
     },
     {
       "tab": 4,
-      "rank": 46,
+      "rank": 37,
       "squad": {
         "cell": [
           {
@@ -121852,6 +121942,9 @@
     }
   ],
   "unlockedPlayerTitle": [
+    {
+      "id": "PLAYERTITLE_GRAND_INQUISITOR"
+    },
     {
       "id": "PLAYERTITLE_GLJABBA_QUEST_003"
     },
@@ -122113,23 +122206,13 @@
       "id": "PLAYERPORTRAIT_RANGETROOPER"
     },
     {
+      "id": "PLAYERPORTRAIT_GRAND_INQUISITOR"
+    },
+    {
       "id": "PLAYERPORTRAIT_DARKSIDEHISTORIAN"
     }
   ],
   "seasonStatus": [
-    {
-      "seasonId": "4zone_3v3_ga2_c3s1_83a",
-      "eventInstanceId": "GA2_SEASON_83A:O1788901200000",
-      "league": "CARBONITE",
-      "wins": 0,
-      "losses": 0,
-      "seasonPoints": 4848,
-      "division": 15,
-      "joinTime": "1788908536000",
-      "endTime": "1791234000000",
-      "remove": false,
-      "rank": 1891
-    },
     {
       "seasonId": "4zone_5v5_ga2_c3s1_84a",
       "eventInstanceId": "GA2_SEASON_84A:O1791320400000",
@@ -122155,6 +122238,19 @@
       "endTime": "1796076000000",
       "remove": false,
       "rank": 9987
+    },
+    {
+      "seasonId": "4zone_5v5_ga2_c3s1_86a",
+      "eventInstanceId": "GA2_SEASON_86A:O1796162400000",
+      "league": "CARBONITE",
+      "wins": 0,
+      "losses": 0,
+      "seasonPoints": 0,
+      "division": 20,
+      "joinTime": "1796207524000",
+      "endTime": "1798495200000",
+      "remove": false,
+      "rank": 3673
     }
   ],
   "datacron": [
@@ -122291,6 +122387,25 @@
       ],
       "unitBaseId": "EDRIOTWOTUBES",
       "eraLevel": 44,
+      "appliedOverchargePoints": 0
+    },
+    {
+      "statGroupStatus": [
+        {
+          "id": "offense_percent_speed_stat_group_01",
+          "level": 12
+        },
+        {
+          "id": "max_health_percent_speed_stat_group_01",
+          "level": 4
+        },
+        {
+          "id": "potency_speed_stat_group_01",
+          "level": 2
+        }
+      ],
+      "unitBaseId": "MOROFF",
+      "eraLevel": 40,
       "appliedOverchargePoints": 0
     }
   ],
@@ -122642,14 +122757,14 @@
   },
   "guildTypeId": "NORMAL",
   "localTimeZoneOffsetMinutes": 600,
-  "lastActivityTime": "1796112703000",
+  "lastActivityTime": "1796220880000",
   "selectedPlayerPortrait": {
     "id": "PLAYERPORTRAIT_CANTINAKEEPER"
   },
   "lifetimeSeasonScore": "0",
   "playerRating": {
     "playerSkillRating": {
-      "skillRating": 2049
+      "skillRating": 2092
     },
     "playerRankStatus": {
       "leagueId": "CARBONITE",
@@ -122657,14 +122772,14 @@
     }
   },
   "nucleusId": "1000703366225",
-  "loanedUnitEraLevel": 41,
+  "loanedUnitEraLevel": 43,
   "eraArenaProfile": {
-    "previousDayRank": 71,
+    "previousDayRank": 50,
     "previousDaySquad": {
       "cell": [
         {
           "crewBattleStat": [],
-          "unitId": "QLn2Jk-wRKa_IJ60z4vP6g",
+          "unitId": "DBoTIKTeTL25HQW_genWjA",
           "unitDefId": "SAWGERRERA:LOANED",
           "cellIndex": 0,
           "unitBattleStat": {
@@ -122791,17 +122906,17 @@
                 }
               ]
             },
-            "level": 31,
+            "level": 33,
             "tier": 6,
             "unitDefId": "SAWGERRERA:LOANED",
-            "unitId": "QLn2Jk-wRKa_IJ60z4vP6g",
+            "unitId": "DBoTIKTeTL25HQW_genWjA",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 40
+            "eraLevel": 41
           },
           "messageReticle": "",
           "progressItem": true,
@@ -122814,7 +122929,7 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "MRjO3fp5Rz-VTN3Uj3iEtg",
+          "unitId": "-U8DRMwbSPKheuHJbtk6pA",
           "unitDefId": "CASSIANANDOR:LOANED",
           "cellIndex": 1,
           "unitBattleStat": {
@@ -122944,17 +123059,17 @@
                 }
               ]
             },
-            "level": 31,
+            "level": 33,
             "tier": 6,
             "unitDefId": "CASSIANANDOR:LOANED",
-            "unitId": "MRjO3fp5Rz-VTN3Uj3iEtg",
+            "unitId": "-U8DRMwbSPKheuHJbtk6pA",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 40
+            "eraLevel": 41
           },
           "messageReticle": "",
           "progressItem": true,
@@ -122967,7 +123082,7 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "U1goqz7RQYGDKwQqRoeQ2g",
+          "unitId": "siFQ40kDSdGdGRn8Orvo5w",
           "unitDefId": "K2SO:LOANED",
           "cellIndex": 2,
           "unitBattleStat": {
@@ -123115,17 +123230,17 @@
                 }
               ]
             },
-            "level": 31,
+            "level": 33,
             "tier": 6,
             "unitDefId": "K2SO:LOANED",
-            "unitId": "U1goqz7RQYGDKwQqRoeQ2g",
+            "unitId": "siFQ40kDSdGdGRn8Orvo5w",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 40
+            "eraLevel": 41
           },
           "messageReticle": "",
           "progressItem": true,
@@ -123144,20 +123259,12 @@
           "unitBattleStat": {
             "equipment": [
               {
-                "equipmentId": "051",
+                "equipmentId": "073",
                 "slot": 0
               },
               {
-                "equipmentId": "038",
+                "equipmentId": "070",
                 "slot": 1
-              },
-              {
-                "equipmentId": "069",
-                "slot": 2
-              },
-              {
-                "equipmentId": "073",
-                "slot": 3
               }
             ],
             "skill": [
@@ -123205,29 +123312,29 @@
               "stat": [
                 {
                   "unitStatId": 2,
-                  "statValueDecimal": "580000",
-                  "unscaledDecimalValue": "5800000000",
+                  "statValueDecimal": "780000",
+                  "unscaledDecimalValue": "7800000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 3,
-                  "statValueDecimal": "520000",
-                  "unscaledDecimalValue": "5200000000",
+                  "statValueDecimal": "720000",
+                  "unscaledDecimalValue": "7200000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 4,
-                  "statValueDecimal": "710000",
-                  "unscaledDecimalValue": "7100000000",
+                  "statValueDecimal": "1090000",
+                  "unscaledDecimalValue": "10900000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 5,
-                  "statValueDecimal": "1250000",
-                  "unscaledDecimalValue": "12500000000",
+                  "statValueDecimal": "1340000",
+                  "unscaledDecimalValue": "13400000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
@@ -123240,8 +123347,8 @@
                 },
                 {
                   "unitStatId": 6,
-                  "statValueDecimal": "610000",
-                  "unscaledDecimalValue": "6100000000",
+                  "statValueDecimal": "850000",
+                  "unscaledDecimalValue": "8500000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
@@ -123254,15 +123361,15 @@
                 },
                 {
                   "unitStatId": 8,
-                  "statValueDecimal": "130000",
-                  "unscaledDecimalValue": "1300000000",
+                  "statValueDecimal": "140000",
+                  "unscaledDecimalValue": "1400000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 18,
-                  "statValueDecimal": "800",
-                  "unscaledDecimalValue": "8000000",
+                  "statValueDecimal": "900",
+                  "unscaledDecimalValue": "9000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
@@ -123282,15 +123389,15 @@
                 },
                 {
                   "unitStatId": 10,
-                  "statValueDecimal": "110000",
-                  "unscaledDecimalValue": "1100000000",
+                  "statValueDecimal": "220000",
+                  "unscaledDecimalValue": "2200000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
                 {
                   "unitStatId": 17,
-                  "statValueDecimal": "300",
-                  "unscaledDecimalValue": "3000000",
+                  "statValueDecimal": "600",
+                  "unscaledDecimalValue": "6000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
                 },
@@ -123300,11 +123407,25 @@
                   "unscaledDecimalValue": "1500000000",
                   "uiDisplayOverrideValue": "-1",
                   "scalar": "0"
+                },
+                {
+                  "unitStatId": 11,
+                  "statValueDecimal": "50000",
+                  "unscaledDecimalValue": "500000000",
+                  "uiDisplayOverrideValue": "-1",
+                  "scalar": "0"
+                },
+                {
+                  "unitStatId": 15,
+                  "statValueDecimal": "150000",
+                  "unscaledDecimalValue": "1500000000",
+                  "uiDisplayOverrideValue": "-1",
+                  "scalar": "0"
                 }
               ]
             },
-            "level": 31,
-            "tier": 5,
+            "level": 35,
+            "tier": 6,
             "unitDefId": "EDRIOTWOTUBES:FIVE_STAR",
             "unitId": "OxIiiAo6QJSH8kjwS710-A",
             "unitRelicTier": 1,
@@ -123313,7 +123434,7 @@
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 39
+            "eraLevel": 43
           },
           "messageReticle": "",
           "progressItem": true,
@@ -123326,7 +123447,7 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "1kI0Nz8gSduiK3u9RGdfUg",
+          "unitId": "ZwF6nh2PRp6T-GwvdELEHg",
           "unitDefId": "CHIRRUTIMWE:LOANED",
           "cellIndex": 4,
           "unitBattleStat": {
@@ -123467,17 +123588,17 @@
                 }
               ]
             },
-            "level": 31,
+            "level": 33,
             "tier": 6,
             "unitDefId": "CHIRRUTIMWE:LOANED",
-            "unitId": "1kI0Nz8gSduiK3u9RGdfUg",
+            "unitId": "ZwF6nh2PRp6T-GwvdELEHg",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 40
+            "eraLevel": 41
           },
           "messageReticle": "",
           "progressItem": true,
@@ -123493,11 +123614,11 @@
       "squadType": 1,
       "targetingSetId": "",
       "expireTime": "0",
-      "lastSaveTime": "1796118897227",
+      "lastSaveTime": "1796224141215",
       "supportInheritFromDefinitionId": "",
       "datacron": null
     }
   },
-  "overchargePoints": 175,
+  "overchargePoints": 190,
   "eraStatusId": "ERA11_ROGUEONE"
 }
