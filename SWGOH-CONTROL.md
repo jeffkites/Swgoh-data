@@ -8,6 +8,8 @@ Jeff clarified that this build is for his own characters: readable equipped stat
 
 | Active task | Status | Owner / branch / files | Acceptance check |
 | --- | --- | --- | --- |
+| M6. Equipped-stat audit and freshness validation | In progress on separate branch | Codex / codex/stat-audit-freshness / scripts/modding/, related tests and CI | Existing claim retained; do not change calculator or audit. |
+| M7. Read-only character search API | In progress | ChatGPT / feature/character-search-api / character-api/, catalog category projection and additive refresh export step | Query, privacy, freshness, static shard tests; no deploy or merge. Coordinate shared refresh workflow with M6. |
 | Hunter Wind forecast always visible — 1 Dec | Complete; published and verified live | Codex / fix/always-visible-forecast / worker/hunter-forecasts.mjs, wind/index.html, wind/tests/check-forecasts.mjs, wind/README.md | Chart appears without expanding a dropdown; location/period controls work; both existing Pages copies updated. |
 | M4. Personal roster stats and speed tuning | Complete; published | Codex / main / scripts/modding/, modding/, data/modding.json and roster refresh workflow | Live page verified with 234 personal characters and the fresh 28 November roster. |
 | M5. Publish pages and repair roster refresh | Complete; verified live | Codex / main / scripts/refresh.py, focused validation tests and workflows, publication handoff | Four Python and 16 JavaScript tests, desktop/phone checks and dashboard checks passed. PR #2 merged; fresh roster/stats saved together; Pages deployment succeeded. |
@@ -22,7 +24,7 @@ The historical mechanics handoff below records earlier work. The current checkou
 - [Roster refresh](https://github.com/jeffkites/Swgoh-data/actions/runs/46141148715) succeeded, including stat calculation and saving. Both snapshots use **28 November 2026, 10:42:42 pm AEDT**: 285 roster units / 234 characters, including STAP.
 - [Pages deployment](https://github.com/jeffkites/Swgoh-data/actions/runs/46141170862) succeeded. [Live personal stats](https://jeffkites.github.io/Swgoh-data/modding/) verified in the browser: Seventh 331, Fifth 315, Eighth 256, Ninth 244, Second 237.
 - Production Worker code/configuration remain the same as before publication. Exact next step: use normal roster refresh after changing mods; if freshness stalls, inspect the refresh workflow and its stat-calculation step. Battle simulation remains outside this task.
-- No active code-writing claim remains. For new work, first read `BUILD_PROGRESS.md`, check branch/status and claim a bounded next task here.
+- See the active M6 and M7 claims above. For new work, first read `BUILD_PROGRESS.md`, check branch/status and claim a bounded next task here.
 
 ## Hunter Wind — 1 December 2026
 
