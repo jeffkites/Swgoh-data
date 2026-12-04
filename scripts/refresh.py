@@ -41,7 +41,9 @@ def catalog_from(game, localization):
             continue
         name = names.get(unit.get("nameKey"))
         if name:
-            catalog[base_id] = {"name": name, "combatType": unit["combatType"]}
+            categories = unit.get("categoryId")
+            catalog[base_id] = {"name": name, "combatType": unit["combatType"],
+                                "categories": categories if isinstance(categories, list) else None}
     if not catalog:
         raise ValueError("No localized units found; keeping previous data")
     return catalog
@@ -103,7 +105,8 @@ def main():
                 ("latestGamedataVersion", "latestLocalizationBundleVersion")}
     cache_path = DATA / "unit-catalog.json"
     cached = json.loads(cache_path.read_text()) if cache_path.exists() else {}
-    if cached.get("versions") != versions:
+    if (cached.get("versions") != versions or not cached.get("units") or
+            any("categories" not in unit for unit in cached["units"].values())):
         game = post("/data", {"payload": {
             "version": versions["latestGamedataVersion"], "includePveUnits": False,
             "items": "137438953472"}, "enums": False})
