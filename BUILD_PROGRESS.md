@@ -1,5 +1,12 @@
 # Character database build progress
 
+## 4 December 2026 — character search API (review branch)
+
+- Added isolated read-only Worker, field-projected lookup/batch/filter/pagination, mod opt-in, freshness health, OpenAPI and individual JSON exporter. No calculator changes or deployment.
+- Main base `b8bc63e`; source 241 characters, 2026-12-03T19:32:29Z. Existing catalog lacks faction tags; next normal refresh backfills categories from Comlink. Missing categories remain null until then.
+- 22 pure query/projection/freshness/privacy assertions passed against saved snapshot and synthetic category/unknown fixtures in ChatGPT JavaScript. Node, Python, exporter and HTTP checks added to branch CI; outcome must be reviewed. No access to other tools' uncommitted checkouts.
+- M6 stat audit remains in progress on `codex/stat-audit-freshness`; reconcile workflow and docs before integration. No merge or deployment without approval.
+
 ## 1 December 2026 — weekly roster goals and squad review
 
 - Reconciled the 30 November public snapshot (292 units) with the progression plan. The snapshot was already over 24 hours old and shows a broad remod, so readiness warnings are explicit.

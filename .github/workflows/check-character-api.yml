@@ -1,0 +1,28 @@
+name: Check character search API
+on:
+  push:
+    branches: [feature/character-search-api]
+  pull_request:
+    paths:
+      - 'character-api/**'
+      - 'scripts/refresh.py'
+      - 'scripts/test_refresh.py'
+      - '.github/workflows/refresh-player.yml'
+      - '.github/workflows/check-character-api.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test character-api/api.test.mjs
+      - run: python3 -m unittest discover -s scripts -p test_refresh.py
+      - run: node character-api/export.mjs "$RUNNER_TEMP/character-api"
+      - name: Verify single static file over local HTTP
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/character-api" &
+          curl --fail --silent --retry 5 --retry-connrefused http://127.0.0.1:8765/characters/SUPREMELEADERKYLOREN.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["character"]["id"]=="SUPREMELEADERKYLOREN"; assert d["sourceTimestamp"]; assert "characters" not in d'

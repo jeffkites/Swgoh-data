@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from refresh import ALLY_CODE, validate_dashboard
+from refresh import ALLY_CODE, validate_dashboard, catalog_from
 
 
 class RosterValidationTests(unittest.TestCase):
@@ -10,6 +10,14 @@ class RosterValidationTests(unittest.TestCase):
         self.catalog = {"STAP": {"name": "STAP", "combatType": 1}}
         self.view = {"allyCode": ALLY_CODE, "refreshedAt": "2026-11-28T11:35:05Z",
                      "units": [{"id": "STAP", "name": "STAP", "type": "Character"}]}
+
+    def test_catalog_categories_are_preserved_without_inference(self):
+        game = {"units": [{"id": "A:7", "nameKey": "A_NAME", "combatType": 1,
+                           "categoryId": ["affiliation_rebels"]},
+                          {"id": "B:7", "nameKey": "B_NAME", "combatType": 1}]}
+        catalog = catalog_from(game, {"Loc_ENG_US.txt": "A_NAME|A\nB_NAME|B"})
+        self.assertEqual(catalog["A"]["categories"], ["affiliation_rebels"])
+        self.assertIsNone(catalog["B"]["categories"])
 
     def test_official_name_can_equal_game_id(self):
         validate_dashboard(self.view, self.catalog, min_units=1)
