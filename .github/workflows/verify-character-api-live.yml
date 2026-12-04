@@ -15,15 +15,18 @@ jobs:
       - name: Verify public Worker and Pages URLs
         run: |
           python3 - <<'PY'
-          import json, time, urllib.request, urllib.parse
+          import json, time, urllib.request, urllib.parse, urllib.error
           from datetime import datetime, timezone
           base = "https://swgoh-data.mrfaberzen.workers.dev"
           pages = "https://jeffkites.github.io/Swgoh-data/data/character-api/characters/SUPREMELEADERKYLOREN.json"
           def read(url):
               req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"SWGOH-live-verification/1.0"})
-              with urllib.request.urlopen(req, timeout=12) as r:
-                  assert r.status == 200
-                  payload = r.read(100000)
+              try:
+                  with urllib.request.urlopen(req, timeout=12) as r:
+                      assert r.status == 200
+                      payload = r.read(1000000)
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError(f'{url}: HTTP {e.code}; {e.read(300).decode(errors="replace")}') from e
               return json.loads(payload), len(payload)
           def verify():
               health,_ = read(base+"/v1/health")
@@ -46,12 +49,18 @@ jobs:
               assert record["sourceTimestamp"] == ts and m < 10000
               assert record["character"]["stats"]["equipped"]["speed"] == one["character"]["speed"]
               print(json.dumps({"health":health,"singleLookupBytes":n,"staticRecordBytes":m,"slkrSpeed":one["character"]["speed"],"batchCount":multi["total"],"firstOrderCount":faction["total"]}))
-          for attempt in range(10):
+          for url in [pages, 'https://raw.githubusercontent.com/jeffkites/Swgoh-data/main/data/character-api/index.json', 'https://raw.githubusercontent.com/jeffkites/Swgoh-data/main/data/refresh.json', base+'/health', base+'/v1/health']:
+              try:
+                  obj,n=read(url)
+                  print(f'{url}: {n} bytes; keys={list(obj)}; timestamp={obj.get("sourceTimestamp",obj.get("refreshedAt"))}',flush=True)
+              except Exception as exc:
+                  print(f'Diagnostic: {exc}',flush=True)
+          for attempt in range(4):
               try:
                   verify()
                   break
               except Exception as exc:
                   print(f"Attempt {attempt+1}: {type(exc).__name__}: {exc}",flush=True)
-                  if attempt == 9: raise
+                  if attempt == 3: raise
                   time.sleep(8)
           PY
