@@ -4,7 +4,7 @@
 
 - Added isolated read-only Worker, field-projected lookup/batch/filter/pagination, mod opt-in, freshness health, OpenAPI and individual JSON exporter. No calculator changes or deployment.
 - Main base `b8bc63e`; source 241 characters, 2026-12-03T19:32:29Z. Existing catalog lacks faction tags; next normal refresh backfills categories from Comlink. Missing categories remain null until then.
-- 22 pure query/projection/freshness/privacy assertions passed against saved snapshot and synthetic category/unknown fixtures in ChatGPT JavaScript. Node, Python, exporter and HTTP checks added to branch CI; outcome must be reviewed. No access to other tools' uncommitted checkouts.
+- 22 pure query/projection/freshness/privacy assertions passed against saved snapshot and synthetic category/unknown fixtures in ChatGPT JavaScript. GitHub Actions [run 47274392432](https://github.com/jeffkites/Swgoh-data/actions/runs/47274392432) passed on `d9580d5`: Node API tests, Python refresh/category tests, exporter verification of saved input hashes/version/timestamp, and HTTP retrieval of the standalone SLKR JSON from a local server. This verifies one-record client retrieval without a roster download; live URLs remain intentionally unavailable until approved deployment/refresh. No access to other tools' uncommitted checkouts.
 - M6 stat audit remains in progress on `codex/stat-audit-freshness`; reconcile workflow and docs before integration. No merge or deployment without approval.
 
 ## 1 December 2026 — weekly roster goals and squad review
