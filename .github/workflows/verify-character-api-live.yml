@@ -1,0 +1,57 @@
+name: Verify live character API
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-character-api-live.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public Worker and Pages URLs
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.parse
+          from datetime import datetime, timezone
+          base = "https://swgoh-data.mrfaberzen.workers.dev"
+          pages = "https://jeffkites.github.io/Swgoh-data/data/character-api/characters/SUPREMELEADERKYLOREN.json"
+          def read(url):
+              req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"SWGOH-live-verification/1.0"})
+              with urllib.request.urlopen(req, timeout=12) as r:
+                  assert r.status == 200
+                  payload = r.read(100000)
+              return json.loads(payload), len(payload)
+          def verify():
+              health,_ = read(base+"/v1/health")
+              assert health["characterCount"] > 200 and health["factionCoverage"] == health["characterCount"]
+              assert health["freshness"] == "fresh"
+              ts = health["sourceTimestamp"]
+              dt = datetime.fromisoformat(ts.replace("Z","+00:00"))
+              assert abs((datetime.now(timezone.utc)-dt).total_seconds()) < 86400
+              one,n = read(base+"/v1/characters/SLKR?fields=id,speed")
+              assert set(one["character"]) == {"id","speed"} and one["character"]["id"] == "SUPREMELEADERKYLOREN"
+              assert one["sourceTimestamp"] == ts and n < 300
+              multi,_ = read(base+"/v1/characters?ids=SLKR,CLS,GAS&fields=id,speed")
+              assert multi["total"] == 3
+              faction,_ = read(base+"/v1/characters?faction=First%20Order&fields=id,speed&sort=speed&limit=5")
+              assert faction["total"] > 0 and faction["factionUnknown"] == 0
+              mods,_ = read(base+"/v1/characters/SLKR?mods=true&fields=id,mods")
+              assert len(mods["character"]["mods"]) <= 6
+              record,m = read(pages)
+              assert "characters" not in record and record["character"]["id"] == one["character"]["id"]
+              assert record["sourceTimestamp"] == ts and m < 10000
+              assert record["character"]["stats"]["equipped"]["speed"] == one["character"]["speed"]
+              print(json.dumps({"health":health,"singleLookupBytes":n,"staticRecordBytes":m,"slkrSpeed":one["character"]["speed"],"batchCount":multi["total"],"firstOrderCount":faction["total"]}))
+          for attempt in range(10):
+              try:
+                  verify()
+                  break
+              except Exception as exc:
+                  print(f"Attempt {attempt+1}: {type(exc).__name__}: {exc}",flush=True)
+                  if attempt == 9: raise
+                  time.sleep(8)
+          PY
