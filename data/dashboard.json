@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-03T19:32:29Z",
+  "refreshedAt": "2026-12-04T07:04:30Z",
   "source": "SWGoH Comlink",
   "arena": {
-    "2": 46,
-    "4": 43
+    "2": 41,
+    "4": 131
   },
   "units": [
     {
@@ -1746,7 +1746,7 @@
       "id": "RAZORCREST",
       "name": "Razor Crest",
       "type": "Ship",
-      "stars": 5,
+      "stars": 6,
       "level": 85,
       "gear": null,
       "relic": null,
@@ -1906,10 +1906,10 @@
       "mods": 6,
       "modLevels": [
         15,
-        1,
         15,
         15,
-        12,
+        15,
+        15,
         15
       ]
     },
@@ -3831,8 +3831,8 @@
       "name": "Moroff",
       "type": "Character",
       "stars": 4,
-      "level": 37,
-      "gear": 6,
+      "level": 41,
+      "gear": 7,
       "relic": null,
       "mods": 0,
       "modLevels": []

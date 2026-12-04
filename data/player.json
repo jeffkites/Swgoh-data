@@ -52268,8 +52268,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "EGYZzEbQQkOKbYyG_9wHDQ",
-      "definitionId": "RAZORCREST:FIVE_STAR",
-      "currentRarity": 5,
+      "definitionId": "RAZORCREST:SIX_STAR",
+      "currentRarity": 6,
       "currentLevel": 85,
       "currentXp": 873200,
       "promotionRecipeReference": "",
@@ -58091,15 +58091,71 @@
           "secondaryStat": [
             {
               "roll": [
-                "0.10066"
+                "0.10066",
+                "0.19999"
               ],
               "unscaledRollValue": [
-                "1132"
+                "1132",
+                "2250"
               ],
               "stat": {
                 "unitStatId": 53,
-                "statValueDecimal": "113",
-                "unscaledDecimalValue": "1132000",
+                "statValueDecimal": "338",
+                "unscaledDecimalValue": "3382000",
+                "uiDisplayOverrideValue": "-1",
+                "scalar": "0"
+              },
+              "statRolls": 2,
+              "statRollerBoundsMin": "1125",
+              "statRollerBoundsMax": "2250"
+            },
+            {
+              "roll": [
+                "0.18567"
+              ],
+              "unscaledRollValue": [
+                "2089"
+              ],
+              "stat": {
+                "unitStatId": 56,
+                "statValueDecimal": "208",
+                "unscaledDecimalValue": "2089000",
+                "uiDisplayOverrideValue": "-1",
+                "scalar": "0"
+              },
+              "statRolls": 1,
+              "statRollerBoundsMin": "1125",
+              "statRollerBoundsMax": "2250"
+            },
+            {
+              "roll": [
+                "0.15152"
+              ],
+              "unscaledRollValue": [
+                "32470736"
+              ],
+              "stat": {
+                "unitStatId": 1,
+                "statValueDecimal": "3240000",
+                "unscaledDecimalValue": "32400000000",
+                "uiDisplayOverrideValue": "-1",
+                "scalar": "0"
+              },
+              "statRolls": 1,
+              "statRollerBoundsMin": "21430000",
+              "statRollerBoundsMax": "42860000"
+            },
+            {
+              "roll": [
+                "0.14083"
+              ],
+              "unscaledRollValue": [
+                "1584"
+              ],
+              "stat": {
+                "unitStatId": 18,
+                "statValueDecimal": "158",
+                "unscaledDecimalValue": "1584000",
                 "uiDisplayOverrideValue": "-1",
                 "scalar": "0"
               },
@@ -58110,11 +58166,11 @@
           ],
           "id": "1616QuzsT5em46oZxbkjDw",
           "definitionId": "152",
-          "level": 1,
+          "level": 15,
           "tier": 2,
           "sellValue": {
             "currency": 1,
-            "quantity": "9500",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -58128,8 +58184,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 5,
-              "statValueDecimal": "40000",
-              "unscaledDecimalValue": "400000000",
+              "statValueDecimal": "300000",
+              "unscaledDecimalValue": "3000000000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -58137,10 +58193,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 0,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -58452,11 +58508,11 @@
           ],
           "id": "lpJjLgczS5upcN0Y6Dg0bg",
           "definitionId": "155",
-          "level": 12,
+          "level": 15,
           "tier": 1,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -58470,8 +58526,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 56,
-              "statValueDecimal": "1900",
-              "unscaledDecimalValue": "19000000",
+              "statValueDecimal": "2350",
+              "unscaledDecimalValue": "23500000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -58479,10 +58535,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -110836,35 +110892,18 @@
           "tier": 2
         }
       ],
-      "equipment": [
-        {
-          "equipmentId": "075",
-          "slot": 0
-        },
-        {
-          "equipmentId": "060",
-          "slot": 1
-        },
-        {
-          "equipmentId": "087",
-          "slot": 2
-        },
-        {
-          "equipmentId": "092",
-          "slot": 3
-        }
-      ],
+      "equipment": [],
       "equippedStatModOld": [],
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "GD3DmM79TpymlhD_6Ht1UQ",
       "definitionId": "MOROFF:FOUR_STAR",
       "currentRarity": 4,
-      "currentLevel": 37,
-      "currentXp": 12325,
+      "currentLevel": 41,
+      "currentXp": 21225,
       "promotionRecipeReference": "",
       "unitStat": null,
-      "currentTier": 6,
+      "currentTier": 7,
       "relic": {
         "currentTier": 1
       }
@@ -130216,76 +130255,10 @@
   ],
   "profileStat": [
     {
-      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
+      "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
       "versionKey": "NULL",
-      "value": "12",
-      "index": 17
-    },
-    {
-      "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 20
-    },
-    {
-      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "7244539",
-      "index": 1
-    },
-    {
-      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 13
-    },
-    {
-      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
-      "versionKey": "NULL",
-      "value": "89",
-      "index": 14
-    },
-    {
-      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
-      "versionKey": "NULL",
-      "value": "32",
-      "index": 15
-    },
-    {
-      "nameKey": "STAT_PVP_BATTLES_WIN_LEGACY_NAME",
-      "versionKey": "NULL",
-      "value": "94",
-      "index": 106
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "48781",
-      "index": 11
-    },
-    {
-      "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
-      "versionKey": "NULL",
-      "value": "4",
-      "index": 18
-    },
-    {
-      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "7216",
-      "index": 8
-    },
-    {
-      "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
-      "versionKey": "NULL",
-      "value": "19750",
-      "index": 16
-    },
-    {
-      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "15",
-      "index": 10
+      "value": "1592",
+      "index": 9
     },
     {
       "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
@@ -130294,10 +130267,28 @@
       "index": 12
     },
     {
+      "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
+      "versionKey": "NULL",
+      "value": "20620",
+      "index": 16
+    },
+    {
       "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
       "versionKey": "NULL",
-      "value": "89",
+      "value": "93",
       "index": 19
+    },
+    {
+      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "7216",
+      "index": 8
+    },
+    {
+      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
+      "versionKey": "NULL",
+      "value": "93",
+      "index": 14
     },
     {
       "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
@@ -130306,28 +130297,46 @@
       "index": 4
     },
     {
-      "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
+      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
       "versionKey": "NULL",
-      "value": "1592",
-      "index": 9
-    },
-    {
-      "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "70",
-      "index": 5
-    },
-    {
-      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
-      "versionKey": "NULL",
-      "value": "13668",
-      "index": 7
+      "value": "13",
+      "index": 17
     },
     {
       "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
       "versionKey": "NULL",
-      "value": "4243853",
+      "value": "4244117",
       "index": 2
+    },
+    {
+      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 13
+    },
+    {
+      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "15",
+      "index": 10
+    },
+    {
+      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "7248289",
+      "index": 1
+    },
+    {
+      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "48781",
+      "index": 11
+    },
+    {
+      "nameKey": "STAT_PVP_BATTLES_WIN_LEGACY_NAME",
+      "versionKey": "NULL",
+      "value": "94",
+      "index": 106
     },
     {
       "nameKey": "STAT_SEASON_BEST_RANK_NAME",
@@ -130336,16 +130345,46 @@
       "index": 21
     },
     {
+      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
+      "versionKey": "NULL",
+      "value": "13672",
+      "index": 7
+    },
+    {
+      "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 20
+    },
+    {
+      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
+      "versionKey": "NULL",
+      "value": "32",
+      "index": 15
+    },
+    {
+      "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
+      "versionKey": "NULL",
+      "value": "5",
+      "index": 18
+    },
+    {
       "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
       "versionKey": "NULL",
-      "value": "3000686",
+      "value": "3004172",
       "index": 3
+    },
+    {
+      "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
+      "versionKey": "NULL",
+      "value": "71",
+      "index": 5
     }
   ],
   "pvpProfile": [
     {
       "tab": 2,
-      "rank": 46,
+      "rank": 41,
       "squad": {
         "cell": [
           {
@@ -130481,7 +130520,7 @@
     },
     {
       "tab": 4,
-      "rank": 43,
+      "rank": 131,
       "squad": {
         "cell": [
           {
@@ -130875,7 +130914,7 @@
       "league": "CARBONITE",
       "wins": 0,
       "losses": 0,
-      "seasonPoints": 0,
+      "seasonPoints": 870,
       "division": 20,
       "joinTime": "1796207524000",
       "endTime": "1798495200000",
@@ -131035,7 +131074,7 @@
         }
       ],
       "unitBaseId": "MOROFF",
-      "eraLevel": 46,
+      "eraLevel": 49,
       "appliedOverchargePoints": 0
     }
   ],
@@ -131395,7 +131434,7 @@
   },
   "guildTypeId": "NORMAL",
   "localTimeZoneOffsetMinutes": 600,
-  "lastActivityTime": "1796325976000",
+  "lastActivityTime": "1796360971000",
   "selectedPlayerPortrait": {
     "id": "PLAYERPORTRAIT_CANTINAKEEPER"
   },
@@ -132306,7 +132345,7 @@
       "squadType": 1,
       "targetingSetId": "",
       "expireTime": "0",
-      "lastSaveTime": "1796326349161",
+      "lastSaveTime": "1796367870581",
       "supportInheritFromDefinitionId": "",
       "datacron": null
     }
