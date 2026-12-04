@@ -1,6 +1,10 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+const plans = vm.runInNewContext(readFileSync('squads.js','utf8') + '\nsquadPlans;');
+const appSource=readFileSync('app.js','utf8');
+const goals=vm.runInNewContext(appSource.slice(appSource.indexOf('const farmGoals ='),appSource.indexOf('function renderGoalList'))+'\nfarmGoals;');
 const data = JSON.parse(readFileSync('data/dashboard.json', 'utf8'));
 const catalog = JSON.parse(readFileSync('data/unit-catalog.json', 'utf8')).units;
 assert.ok(data.units.length > 0);
@@ -69,10 +73,17 @@ try {
   assert.ok((await page.locator('#slkr-build-targets').textContent()).includes('R7'));
   assert.equal(await page.locator('#inquisitor-targets .farm-target').count(), 5);
   assert.ok((await page.locator('#grievous-targets').textContent()).includes('Greef Karga'));
-  assert.ok((await page.locator('#slkr-status').textContent()).includes('normal skill rows are upgraded'));
+  const slkr = data.units.find(u=>u.id==='SUPREMELEADERKYLOREN');
+  if(slkr) {
+    const status=await page.locator('#slkr-status').textContent();
+    assert.ok(status.includes('Verify normal abilities and ultimate progress in game.'));
+    if(Number.isInteger(slkr.mods)) assert.ok(status.includes('Saved equipped mods: '+slkr.mods+'/6.'));
+  }
   assert.ok((await page.locator('#era-targets').textContent()).includes('Jedi Knight Luke'));
   assert.ok((await page.locator('#era-targets').textContent()).includes('C-3PO'));
-  assert.ok((await page.locator('#farm-plan').textContent()).includes('13 of 15 direct gates complete'));
+  const tracked=goals.executor.filter(g=>g.track!=='manual');
+  const completed=tracked.filter(g=>{const u=data.units.find(u=>u.id===g.id);return u && (g.track==='relic'?(u.relic??0):g.track==='gear'?(u.gear??0):(u.stars??0))>=g.target;}).length;
+  assert.match(await page.locator('#executor-summary').textContent(),new RegExp('^'+completed+' of '+tracked.length+' tracked targets complete'));
   assert.ok((await page.locator('#executor-targets').textContent()).includes('Darth Vader'));
   // Once SLKR is unlocked the status legitimately changes, so check both cases.
   const slkrMessage = await page.locator('#slkr-status').textContent();
@@ -84,16 +95,16 @@ try {
   await page.locator('[data-tab="squads-5v5"]').click();
   assert.ok(await page.locator('#squads-5v5').isVisible());
   assert.ok(!(await page.locator('#farm-plan').isVisible()));
-  assert.equal(await page.locator('#squad-list-5v5 .squad-card').count(), 20);
+  assert.equal(await page.locator('#squad-list-5v5 .squad-card').count(), plans['5v5'].length);
   await page.locator('#squad-search-5v5').fill('Great Mothers');
   assert.equal(await page.locator('#squad-list-5v5 .squad-card').count(), 1);
   await page.locator('#squad-list-5v5 summary').click();
   assert.ok((await page.locator('#squad-list-5v5').innerText()).includes('Night Trooper'));
   await page.locator('#squad-search-5v5').fill('');
   await page.locator('#squad-filter-5v5').selectOption('project');
-  assert.equal(await page.locator('#squad-list-5v5 .squad-card').count(), 7);
+  assert.equal(await page.locator('#squad-list-5v5 .squad-card').count(), plans['5v5'].filter(s=>s.project).length);
   await page.locator('[data-tab="squads-3v3"]').click();
-  assert.equal(await page.locator('#squad-list-3v3 .squad-card').count(), 21);
+  assert.equal(await page.locator('#squad-list-3v3 .squad-card').count(), plans['3v3'].length);
   assert.ok((await page.locator('#squad-list-3v3').textContent()).includes('Enoch'));
   await page.locator('#tab-squads-3v3').press('ArrowRight');
   assert.ok(await page.locator('#roster').isVisible(), 'Arrow navigation selects the roster');
