@@ -4,7 +4,7 @@
 
 - Reviewed M6 against main: its only committed change is the original coordination claim; no stat audit code to integrate. Kept M6 untouched.
 - Confirmed real game category families against published mechanics records (Jedi/Sith/Inquisitorius/Bounty Hunter use profession_; Droid/Geonosian use species_). Fixed faction projection/matching, explicit incomplete-coverage reporting and missing-metadata failure. Added defensive nested response projection, extended aliases, batch default of 20, stale-age handling, source size bound, schema details and regression tests.
-- Added full static shard/index reconciliation in CI. No live deployment, refresh or main changes. Review branch CI must pass before approval.
+- Added full static shard/index reconciliation in CI. No live deployment, refresh or main changes. At tested code commit `2574e63`, the [branch API CI](https://github.com/jeffkites/Swgoh-data/actions/runs/47285698200) and [PR API CI](https://github.com/jeffkites/Swgoh-data/actions/runs/47285707665) both passed: Node API, Python catalog tests, exporter, all 241 static shards and local HTTP single-file check. The first review run caught a fixture wrongly requiring owned Darth Revan; corrected to use synthetic membership fixtures. [Broader existing stat/UI regression](https://github.com/jeffkites/Swgoh-data/actions/runs/47285707417) was still running at handoff (roster validation and stat-calculation steps passed). [Draft PR #3](https://github.com/jeffkites/Swgoh-data/pull/3) is open, not merged. No deployment.
 
 ## 4 December 2026 — character search API (review branch)
 
