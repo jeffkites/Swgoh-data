@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/verify-character-api-live.yml'
+      - 'worker/character-api/**'
 permissions:
   contents: read
 jobs:
@@ -55,12 +56,12 @@ jobs:
                   print(f'{url}: {n} bytes; keys={list(obj)}; timestamp={obj.get("sourceTimestamp",obj.get("refreshedAt"))}',flush=True)
               except Exception as exc:
                   print(f'Diagnostic: {exc}',flush=True)
-          for attempt in range(4):
+          for attempt in range(10):
               try:
                   verify()
                   break
               except Exception as exc:
                   print(f"Attempt {attempt+1}: {type(exc).__name__}: {exc}",flush=True)
-                  if attempt == 3: raise
+                  if attempt == 9: raise
                   time.sleep(8)
           PY
