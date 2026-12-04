@@ -1,5 +1,11 @@
 # Character database build progress
 
+## 4 December 2026 — approved API publication
+
+- Owner explicitly approved merge and deployment. PR #3 merged as `d9fd16f`; full API and existing stat/browser regressions passed. Refresh [47286254508](https://github.com/jeffkites/Swgoh-data/actions/runs/47286254508) passed, including verified stats and character JSON export. Saved 241 characters, 241 with category metadata, at 2026-12-04T07:04:30Z.
+- Cloudflare direct deployment access unavailable in ChatGPT; use the documented existing GitHub-connected Worker, with an isolated public namespace and no private env access. Canonical API code moved into `worker/character-api/`; original imports re-export it. Production routing regression tests added. Separate standalone configuration retained. No private routes/configuration changed. Live verification pending.
+- M6 remains a separate outstanding audit claim with no committed implementation.
+
 ## 4 December 2026 — API integration review
 
 - Reviewed M6 against main: its only committed change is the original coordination claim; no stat audit code to integrate. Kept M6 untouched.

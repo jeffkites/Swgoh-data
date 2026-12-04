@@ -1282,5 +1282,11 @@
         }
       }
     }
-  }
+  },
+  "servers": [
+    {
+      "url": "https://swgoh-data.mrfaberzen.workers.dev",
+      "description": "Public character API on the existing Worker"
+    }
+  ]
 }
