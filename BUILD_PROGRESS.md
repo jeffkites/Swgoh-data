@@ -1,5 +1,11 @@
 # Character database build progress
 
+## 4 December 2026 — API integration review
+
+- Reviewed M6 against main: its only committed change is the original coordination claim; no stat audit code to integrate. Kept M6 untouched.
+- Confirmed real game category families against published mechanics records (Jedi/Sith/Inquisitorius/Bounty Hunter use profession_; Droid/Geonosian use species_). Fixed faction projection/matching, explicit incomplete-coverage reporting and missing-metadata failure. Added defensive nested response projection, extended aliases, batch default of 20, stale-age handling, source size bound, schema details and regression tests.
+- Added full static shard/index reconciliation in CI. No live deployment, refresh or main changes. Review branch CI must pass before approval.
+
 ## 4 December 2026 — character search API (review branch)
 
 - Added isolated read-only Worker, field-projected lookup/batch/filter/pagination, mod opt-in, freshness health, OpenAPI and individual JSON exporter. No calculator changes or deployment.

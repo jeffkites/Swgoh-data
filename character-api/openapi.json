@@ -31,7 +31,7 @@
           {
             "name": "faction",
             "in": "query",
-            "description": "Normalized faction name or source affiliation ID",
+            "description": "Normalized faction name or source affiliation, profession, species, or unaligned_force_user category. If all candidate metadata is missing, returns 503; otherwise factionUnknown reports omitted candidates.",
             "schema": {
               "type": "string",
               "maxLength": 100
@@ -142,7 +142,7 @@
           {
             "name": "limit",
             "in": "query",
-            "description": "Max 50, or 10 with mods",
+            "description": "Default 10 (20 for ids without mods); max 50, or 10 with mods.",
             "schema": {
               "type": "integer",
               "minimum": 1,
@@ -233,6 +233,11 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "factionUnknown": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Candidate characters omitted because faction metadata is unknown; present only for faction queries."
                     }
                   }
                 }
@@ -1144,8 +1149,85 @@
               "array",
               "null"
             ],
+            "maxItems": 6,
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "slot": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "setId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rarity": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "level": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "tier": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "primary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "secondaries": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
             }
           },
           "sets": {
@@ -1153,8 +1235,48 @@
               "array",
               "null"
             ],
+            "maxItems": 6,
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pieces": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "required": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "complete": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "maxLevel": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
             }
           }
         }

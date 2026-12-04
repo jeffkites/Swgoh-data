@@ -53,3 +53,50 @@ test('HTTP field selection, health, errors, read-only',async()=>{
  assert.equal((await call('/v1/characters','POST')).status,405);
  assert.equal((await call('/api/private/inventory')).status,404);
 });
+
+test('game category families, aliases, and partial/missing coverage',()=>{
+ // Source tags confirmed in the published mechanics unit records for these characters.
+ const fixture=structuredClone(source),defs=structuredClone(catalog);
+ const tags={
+  SUPREMELEADERKYLOREN:['affiliation_firstorder','unaligned_force_user','ds_unaligned_force_user'],
+  GENERALSKYWALKER:['affiliation_501st','affiliation_republic','profession_jedi'],
+  GRANDINQUISITOR:['affiliation_empire','profession_inquisitorius'],
+  BOSSK:['profession_bountyhunter','profession_scoundrel'],
+  MOTHERTALZIN:['affiliation_nightsisters'],
+  HERMITYODA:['profession_jedi'],
+  DARTHREVAN:['profession_sith','affiliation_sithempire'],
+  GEONOSIANBROODALPHA:['species_geonosian','affiliation_separatist']
+ };
+ fixture.characters=fixture.characters.filter(c=>Object.hasOwn(tags,c.id));
+ for(const [id,t] of Object.entries(tags))defs.units[id].categories=t;
+ const s=buildSnapshot(fixture,defs);
+ for(const [f,id] of [['First Order','SUPREMELEADERKYLOREN'],['Galactic Republic','GENERALSKYWALKER'],['Jedi','HERMITYODA'],['Sith','DARTHREVAN'],['Inquisitors','GRANDINQUISITOR'],['Bounty Hunters','BOSSK'],['Nightsisters','MOTHERTALZIN'],['Geonosian','GEONOSIANBROODALPHA'],['Dark Side Unaligned Force User','SUPREMELEADERKYLOREN']]){
+  const result=query(s,{faction:f,fields:'id'});
+  assert.ok(result.characters.some(c=>c.id===id),f);
+  assert.equal(result.factionUnknown,0);
+ }
+ const missing=structuredClone(s);missing.characters[0].factions=null;
+ assert.equal(query(missing,{faction:'Jedi'}).factionUnknown,1);
+ for(const c of missing.characters)c.factions=null;
+ assert.throws(()=>query(missing,{faction:'Jedi'}),e=>e.status===503);
+});
+test('defensive response privacy, including nested source fields',()=>{
+ const s=structuredClone(snap),u=s.characters.find(c=>c.id==='SUPREMELEADERKYLOREN');
+ u.stats.equipped.token='canary';u.stats.inventory='canary';
+ u.mods[0].instanceId='canary';u.mods[0].primary.credential='canary';u.factions=['affiliation_firstorder','conq_private'];
+ u.inventory='canary';
+ const result=query(s,{mods:'true',fields:'id,stats,mods,sets,factions'},'SLKR');
+ assert.ok(!JSON.stringify(result).includes('canary'));assert.ok(!JSON.stringify(result).includes('conq_private'));
+ assert.ok(!JSON.stringify(staticRecord(s,u)).includes('canary'));
+});
+test('batch defaults, stale without latest timestamp, and HTTP source failures',async()=>{
+ assert.equal(query(snap,{ids:'SLKR,CLS,GAS'}).limit,20);
+ assert.equal(query(snap,{ids:'SLKR,CLS,GAS',mods:'true'}).limit,10);
+ const t=Date.parse(snap.sourceTimestamp);
+ assert.equal(freshness(snap,null,t+86401000).freshness,'stale');
+ const res=await handle(new Request('https://example.invalid/v1/characters/SLKR'),async()=>{throw Error('private transport detail');});
+ assert.equal(res.status,503);assert.deepEqual(await res.json(),{sourceTimestamp:null,error:'Character source unavailable'});
+ const get=async p=>p==='refresh.json'?refresh:{...snap,characters:snap.characters.map(c=>({...c,factions:null}))};
+ const faction=await handle(new Request('https://example.invalid/v1/characters?faction=Jedi'),get);
+ assert.equal(faction.status,503);assert.equal((await faction.json()).sourceTimestamp,snap.sourceTimestamp);
+});
