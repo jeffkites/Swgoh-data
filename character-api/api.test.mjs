@@ -67,7 +67,9 @@ test('game category families, aliases, and partial/missing coverage',()=>{
   DARTHREVAN:['profession_sith','affiliation_sithempire'],
   GEONOSIANBROODALPHA:['species_geonosian','affiliation_separatist']
  };
- fixture.characters=fixture.characters.filter(c=>Object.hasOwn(tags,c.id));
+ // Synthetic membership fixtures; do not require the owner to have unlocked each character.
+ const template=fixture.characters[0];
+ fixture.characters=Object.keys(tags).map(id=>({...structuredClone(template),id,name:defs.units[id].name}));
  for(const [id,t] of Object.entries(tags))defs.units[id].categories=t;
  const s=buildSnapshot(fixture,defs);
  for(const [f,id] of [['First Order','SUPREMELEADERKYLOREN'],['Galactic Republic','GENERALSKYWALKER'],['Jedi','HERMITYODA'],['Sith','DARTHREVAN'],['Inquisitors','GRANDINQUISITOR'],['Bounty Hunters','BOSSK'],['Nightsisters','MOTHERTALZIN'],['Geonosian','GEONOSIANBROODALPHA'],['Dark Side Unaligned Force User','SUPREMELEADERKYLOREN']]){
