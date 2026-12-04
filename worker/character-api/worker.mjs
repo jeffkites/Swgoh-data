@@ -1,5 +1,7 @@
 import {query,freshness} from './core.mjs';
-const ROOT='https://raw.githubusercontent.com/jeffkites/Swgoh-data/main/data/';
+const RAW='https://raw.githubusercontent.com/jeffkites/Swgoh-data/main/data/';
+const PAGES='https://jeffkites.github.io/Swgoh-data/data/';
+const GITHUB='https://api.github.com/repos/jeffkites/Swgoh-data/contents/data/';
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'no-store','access-control-allow-origin':'*','x-content-type-options':'nosniff'};
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:status===405?{...headers,allow:'GET'}:headers});
 export async function handle(request,load) {
@@ -21,11 +23,30 @@ export async function handle(request,load) {
   return json({sourceTimestamp:meta.sourceTimestamp,freshness:meta.freshness,...query(snapshot,params,term)});
  } catch(e){return json({sourceTimestamp:snapshot?.sourceTimestamp??null,error:e.status?e.message:'Character source unavailable'},e.status??503);}
 }
-export default {fetch(request){return handle(request,async path=>{
- const res=await fetch(ROOT+path,{cf:{cacheEverything:true,cacheTtl:60},redirect:'error'});
- if(!res.ok)throw Error('Source unavailable');
- // Only fixed public paths are ever requested; refuse unexpectedly large sources.
- const body=await res.text();
- if(body.length>5_000_000)throw Error('Source exceeds size limit');
- return JSON.parse(body);
-});}};
+// Fixed public origins only. Never forward request headers, cookies or bindings.
+export async function loadPublic(path){
+ if(!['character-api/index.json','refresh.json'].includes(path))throw Error('Invalid source path');
+ const candidates=[
+  {name:'raw',url:RAW+path,accept:'application/json'},
+  {name:'pages',url:PAGES+path,accept:'application/json'},
+  {name:'github',url:GITHUB+path+'?ref=main',accept:'application/vnd.github.raw+json'}
+ ];
+ for(const candidate of candidates){
+  try{
+   const res=await fetch(candidate.url,{headers:{Accept:candidate.accept,'User-Agent':'swgoh-character-api/1.0'},cf:{cacheEverything:true,cacheTtl:60,cacheTtlByStatus:{'200-299':60,'400-599':0}},redirect:'manual'});
+   if(!res.ok){console.warn('Character source '+candidate.name+' HTTP '+res.status);continue;}
+   const body=await res.text();
+   if(body.length>5_000_000)throw Error('Source exceeds size limit');
+   let data=JSON.parse(body);
+   if(candidate.name==='github'&&data.encoding==='base64'&&typeof data.content==='string'){
+    data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+   }
+   const valid=path==='refresh.json'?typeof data.refreshedAt==='string'&&Number.isFinite(Date.parse(data.refreshedAt)):
+    data.schemaVersion===1&&Array.isArray(data.characters)&&data.characters.length>0&&data.characters.length<=1000&&typeof data.sourceTimestamp==='string'&&Number.isFinite(Date.parse(data.sourceTimestamp));
+   if(!valid)throw Error('Invalid source schema');
+   return data;
+  }catch{console.warn('Character source '+candidate.name+' unavailable');}
+ }
+ throw Error('All public sources unavailable');
+}
+export default {fetch(request){return handle(request,loadPublic);}};
