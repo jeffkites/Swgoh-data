@@ -18,3 +18,5 @@ The existing game mechanics reference is supporting data. A battle simulator, co
 ## Review increment — character API
 
 M7: review isolated Worker and static export; coordinate with M6 audit. First approved normal refresh supplies faction categories and individual files. No separate refresh schedule or deployment before approval.
+
+- M7 approved and merged; normal refresh generated individual character files. Complete live-route review and verify published URLs; M6 still independent.

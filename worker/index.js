@@ -110,6 +110,12 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
 
+    // Public character lookup: exact namespace, no private env or credentials passed.
+    if (url.pathname === "/v1/health" || url.pathname === "/v1/characters" || url.pathname.startsWith("/v1/characters/")) {
+      const { default: characterApi } = await import("./character-api/worker.mjs");
+      return characterApi.fetch(request);
+    }
+
     if (url.pathname === "/api/wind/reviews" || url.pathname === "/api/wind/reviews/manage") {
       const { handleWindReviews } = await import("./wind-reviews.mjs");
       return handleWindReviews(request, env, { allowedOrigin: ALLOWED_ORIGIN, matchesToken });
