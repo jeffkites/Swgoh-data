@@ -1,5 +1,9 @@
 # Character database build progress
 
+## 4 December 2026 — live API verification passed
+
+M7 live verification passed on the rerun of [47287223335](https://github.com/jeffkites/Swgoh-data/actions/runs/47287223335), job 144942246259, at 2026-12-04T09:10:11Z (20:10 AEDT). Worker and Pages matched the 07:09:05Z snapshot: 241 characters, 241 faction coverage, fresh, SLKR speed 566, single lookup 116 bytes, static file 2,585 bytes, batch 3, First Order 11; equipped mods passed. Earlier HTTP 503 no longer reproduced; exact cause not established. M6 audit remains independent.
+
 ## 4 December 2026 — publication verification and follow-up
 
 - Owner-approved PR #3 merged at `d9fd16f`; PR #4 merged at `e8be8fd` to use existing Cloudflare auto-deploy. Public Pages single-character SLKR JSON verified by Actions [47286926656](https://github.com/jeffkites/Swgoh-data/actions/runs/47286926656): 2,585 bytes, with source timestamp. Raw GitHub index was available at 492,808 bytes, 241 characters with complete faction coverage.

@@ -9,7 +9,7 @@ Jeff clarified that this build is for his own characters: readable equipped stat
 | Active task | Status | Owner / branch / files | Acceptance check |
 | --- | --- | --- | --- |
 | M6. Equipped-stat audit and freshness validation | In progress on separate branch | Codex / codex/stat-audit-freshness / scripts/modding/, related tests and CI | Existing claim retained; do not change calculator or audit. |
-| M7. Read-only character search API | Merged; static live; dynamic Worker blocked by HTTP 503 | ChatGPT / feature/character-search-api / character-api/, catalog category projection and additive refresh export step | Query, privacy, freshness, static shard tests; owner approved merge/deploy. Coordinate shared refresh workflow with M6. |
+| M7. Read-only character search API | Complete; live Worker and static files verified | ChatGPT / feature/character-search-api / character-api/, catalog category projection and additive refresh export step | Query, privacy, freshness, static shard tests; owner approved merge/deploy. Coordinate shared refresh workflow with M6. |
 
 | Hunter Wind forecast always visible — 1 Dec | Complete; published and verified live | Codex / fix/always-visible-forecast / worker/hunter-forecasts.mjs, wind/index.html, wind/tests/check-forecasts.mjs, wind/README.md | Chart appears without expanding a dropdown; location/period controls work; both existing Pages copies updated. |
 | M4. Personal roster stats and speed tuning | Complete; published | Codex / main / scripts/modding/, modding/, data/modding.json and roster refresh workflow | Live page verified with 234 personal characters and the fresh 28 November roster. |
@@ -27,6 +27,10 @@ The historical mechanics handoff below records earlier work. The current checkou
 - Owner-approved PR #3 merged at `d9fd16f`; PR #4 merged at `e8be8fd` to use existing Cloudflare auto-deploy. Public Pages single-character SLKR JSON verified by Actions [47286926656](https://github.com/jeffkites/Swgoh-data/actions/runs/47286926656): 2,585 bytes, with source timestamp. Raw GitHub index was available at 492,808 bytes, 241 characters with complete faction coverage.
 - The deployed /v1/health initially returned HTTP 503 (public source unavailable); existing /health returned 200. PR #5 fallback to fixed public raw/Pages/Contents origins passed API and privacy tests [47287143674](https://github.com/jeffkites/Swgoh-data/actions/runs/47287143674), merged `c132c77`. Live retest [47287223335](https://github.com/jeffkites/Swgoh-data/actions/runs/47287223335) failed: public Pages and raw data were verified, but /v1/health continued to return 503 after the fallback fix. Cloudflare runtime logs and deployment revision need inspection in the account; ChatGPT has no authenticated Cloudflare access. Static individual URLs are live and usable. Do not mark dynamic endpoint verified without successful live smoke results.
 - Dashboard smoke initially failed due to stale assertions about SLKR abilities, target counts and squads. Test-only correction `81142ff` passed [47286872566](https://github.com/jeffkites/Swgoh-data/actions/runs/47286872566). M6 remains independent.
+
+## Live verification passed — 4 December 2026
+
+M7 live verification passed on the rerun of [47287223335](https://github.com/jeffkites/Swgoh-data/actions/runs/47287223335), job 144942246259, at 2026-12-04T09:10:11Z (20:10 AEDT). Worker and Pages matched the 07:09:05Z snapshot: 241 characters, 241 faction coverage, fresh, SLKR speed 566, single lookup 116 bytes, static file 2,585 bytes, batch 3, First Order 11; equipped mods passed. Earlier HTTP 503 no longer reproduced; exact cause not established. M6 audit remains independent.
 
 ## Approved publication — 4 December 2026
 
