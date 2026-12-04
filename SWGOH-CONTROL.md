@@ -9,7 +9,7 @@ Jeff clarified that this build is for his own characters: readable equipped stat
 | Active task | Status | Owner / branch / files | Acceptance check |
 | --- | --- | --- | --- |
 | M6. Equipped-stat audit and freshness validation | In progress on separate branch | Codex / codex/stat-audit-freshness / scripts/modding/, related tests and CI | Existing claim retained; do not change calculator or audit. |
-| M7. Read-only character search API | PR #3 merged; live-route review | ChatGPT / feature/character-search-api / character-api/, catalog category projection and additive refresh export step | Query, privacy, freshness, static shard tests; no deploy or merge. Coordinate shared refresh workflow with M6. |
+| M7. Read-only character search API | Merged; static verified; Worker live retest in_progress | ChatGPT / feature/character-search-api / character-api/, catalog category projection and additive refresh export step | Query, privacy, freshness, static shard tests; owner approved merge/deploy. Coordinate shared refresh workflow with M6. |
 
 | Hunter Wind forecast always visible — 1 Dec | Complete; published and verified live | Codex / fix/always-visible-forecast / worker/hunter-forecasts.mjs, wind/index.html, wind/tests/check-forecasts.mjs, wind/README.md | Chart appears without expanding a dropdown; location/period controls work; both existing Pages copies updated. |
 | M4. Personal roster stats and speed tuning | Complete; published | Codex / main / scripts/modding/, modding/, data/modding.json and roster refresh workflow | Live page verified with 234 personal characters and the fresh 28 November roster. |
@@ -20,6 +20,13 @@ M7 handoff (4 Dec): `feature/character-search-api`; 22 pure assertions passed ag
 M7 integration review (4 Dec): checked M6 remote diff, only its claim is committed. Corrected game category families and unknown faction behavior; added defensive response projection, batch default, freshness and export integrity tests. M6 remains independent; reconcile shared docs/workflow when its changes are available. At tested code commit `2574e63`, the [branch API CI](https://github.com/jeffkites/Swgoh-data/actions/runs/47285698200) and [PR API CI](https://github.com/jeffkites/Swgoh-data/actions/runs/47285707665) both passed: Node API, Python catalog tests, exporter, all 241 static shards and local HTTP single-file check. The first review run caught a fixture wrongly requiring owned Darth Revan; corrected to use synthetic membership fixtures. [Broader existing stat/UI regression](https://github.com/jeffkites/Swgoh-data/actions/runs/47285707417) was still running at handoff (roster validation and stat-calculation steps passed). [Draft PR #3](https://github.com/jeffkites/Swgoh-data/pull/3) is open, not merged. No deployment. No merge or deploy authorized.
 
 The historical mechanics handoff below records earlier work. The current checkout is at `/workspace/scratch/916878238eff/Swgoh-data` on main; other checkouts with unfinished edits are preserved.
+
+
+## 4 December 2026 — publication verification and follow-up
+
+- Owner-approved PR #3 merged at `d9fd16f`; PR #4 merged at `e8be8fd` to use existing Cloudflare auto-deploy. Public Pages single-character SLKR JSON verified by Actions [47286926656](https://github.com/jeffkites/Swgoh-data/actions/runs/47286926656): 2,585 bytes, with source timestamp. Raw GitHub index was available at 492,808 bytes, 241 characters with complete faction coverage.
+- The deployed /v1/health initially returned HTTP 503 (public source unavailable); existing /health returned 200. PR #5 fallback to fixed public raw/Pages/Contents origins passed API and privacy tests [47287143674](https://github.com/jeffkites/Swgoh-data/actions/runs/47287143674), merged `c132c77`. Live retest [47287223335](https://github.com/jeffkites/Swgoh-data/actions/runs/47287223335): in_progress. Do not mark dynamic endpoint verified without successful live smoke results.
+- Dashboard smoke initially failed due to stale assertions about SLKR abilities, target counts and squads. Test-only correction `81142ff` passed [47286872566](https://github.com/jeffkites/Swgoh-data/actions/runs/47286872566). M6 remains independent.
 
 ## Approved publication — 4 December 2026
 

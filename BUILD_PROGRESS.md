@@ -1,5 +1,12 @@
 # Character database build progress
 
+## 4 December 2026 — publication verification and follow-up
+
+- Owner-approved PR #3 merged at `d9fd16f`; PR #4 merged at `e8be8fd` to use existing Cloudflare auto-deploy. Public Pages single-character SLKR JSON verified by Actions [47286926656](https://github.com/jeffkites/Swgoh-data/actions/runs/47286926656): 2,585 bytes, with source timestamp. Raw GitHub index was available at 492,808 bytes, 241 characters with complete faction coverage.
+- The deployed /v1/health initially returned HTTP 503 (public source unavailable); existing /health returned 200. PR #5 fallback to fixed public raw/Pages/Contents origins passed API and privacy tests [47287143674](https://github.com/jeffkites/Swgoh-data/actions/runs/47287143674), merged `c132c77`. Live retest [47287223335](https://github.com/jeffkites/Swgoh-data/actions/runs/47287223335): in_progress. Do not mark dynamic endpoint verified without successful live smoke results.
+- Dashboard smoke initially failed due to stale assertions about SLKR abilities, target counts and squads. Test-only correction `81142ff` passed [47286872566](https://github.com/jeffkites/Swgoh-data/actions/runs/47286872566). M6 remains independent.
+
+
 ## 4 December 2026 — approved API publication
 
 - Owner explicitly approved merge and deployment. PR #3 merged as `d9fd16f`; full API and existing stat/browser regressions passed. Refresh [47286254508](https://github.com/jeffkites/Swgoh-data/actions/runs/47286254508) passed, including verified stats and character JSON export. Saved 241 characters, 241 with category metadata, at 2026-12-04T07:04:30Z.
