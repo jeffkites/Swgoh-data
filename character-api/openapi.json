@@ -753,6 +753,590 @@
           }
         }
       }
+    },
+    "/v1/opponents/{allyCode}/characters": {
+      "get": {
+        "operationId": "searchOpponentCharacters",
+        "parameters": [
+          {
+            "name": "allyCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{9}$"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "ID, exact or partial name, alias",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "description": "Comma-separated lookup terms (up to 20); deduplicated",
+            "schema": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "faction",
+            "in": "query",
+            "description": "Normalized faction name or source affiliation, profession, species, or unaligned_force_user category. If all candidate metadata is missing, returns 503; otherwise factionUnknown reports omitted candidates.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "minRelic",
+            "in": "query",
+            "description": "Inclusive bound",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "maxRelic",
+            "in": "query",
+            "description": "Inclusive bound",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "minGear",
+            "in": "query",
+            "description": "Inclusive bound",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 13
+            }
+          },
+          {
+            "name": "maxGear",
+            "in": "query",
+            "description": "Inclusive bound",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 13
+            }
+          },
+          {
+            "name": "minSpeed",
+            "in": "query",
+            "description": "Inclusive bound",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            }
+          },
+          {
+            "name": "maxSpeed",
+            "in": "query",
+            "description": "Inclusive bound",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Unknown values sort last",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "name",
+                "relic",
+                "gear",
+                "stars",
+                "level",
+                "speed",
+                "health",
+                "protection",
+                "physicalDamage",
+                "specialDamage",
+                "potency",
+                "tenacity",
+                "armor",
+                "resistance",
+                "physicalCritChance",
+                "specialCritChance",
+                "critDamage",
+                "critAvoidance"
+              ],
+              "default": "name"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Direction",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Default 10 (20 for ids without mods); max 50, or 10 with mods.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Zero-based offset",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000,
+              "default": 0
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Comma-separated fields: id, name, stars, level, gear, relic, factions, stats, problem, speed, health, protection, physicalDamage, specialDamage, potency, tenacity, armor, resistance, physicalCritChance, specialCritChance, critDamage, critAvoidance, mods, sets",
+            "schema": {
+              "type": "string",
+              "example": "id,name,speed,relic"
+            }
+          },
+          {
+            "name": "mods",
+            "in": "query",
+            "description": "Opt in to mods and sets",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "default": "false"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Saved snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "sourceTimestamp"
+                  ],
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "freshness": {
+                      "type": "string",
+                      "enum": [
+                        "fresh",
+                        "stale",
+                        "unknown"
+                      ]
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "offset": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "nextOffset": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "characters": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Character"
+                      }
+                    },
+                    "unmatched": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "factionUnknown": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Candidate characters omitted because faction metadata is unknown; present only for faction queries."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Saved public opponent roster; refresh must be requested by owner. No live battle state or kit bonuses inferred."
+      }
+    },
+    "/v1/opponents/{allyCode}/characters/{character}": {
+      "get": {
+        "operationId": "getOpponentCharacter",
+        "parameters": [
+          {
+            "name": "allyCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{9}$"
+            }
+          },
+          {
+            "name": "character",
+            "in": "path",
+            "required": true,
+            "description": "Exact ID, name or alias",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Comma-separated fields: id, name, stars, level, gear, relic, factions, stats, problem, speed, health, protection, physicalDamage, specialDamage, potency, tenacity, armor, resistance, physicalCritChance, specialCritChance, critDamage, critAvoidance, mods, sets",
+            "schema": {
+              "type": "string",
+              "example": "id,name,speed,relic"
+            }
+          },
+          {
+            "name": "mods",
+            "in": "query",
+            "description": "Opt in to mods and sets",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "default": "false"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Saved snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "sourceTimestamp"
+                  ],
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "freshness": {
+                      "type": "string",
+                      "enum": [
+                        "fresh",
+                        "stale",
+                        "unknown"
+                      ]
+                    },
+                    "character": {
+                      "$ref": "#/components/schemas/Character"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "414": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request or source error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sourceTimestamp": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Saved public opponent roster; refresh must be requested by owner. No live battle state or kit bonuses inferred."
+      }
     }
   },
   "components": {
