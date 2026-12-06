@@ -1,3 +1,8 @@
+
+## 6 December 2026 — M8 publication
+
+PR #6 merged as 406ae92. Scout run 47593133453 succeeded; opponent snapshot c8a0540, Romeo/AZVALOR, 192 characters at 01:27:12Z; Pages deploy 47593159352 succeeded. PR stat/browser, character API and scout checks passed. Personal refresh 47593133490 calculated and exported successfully but its push lost a race against scout publication; shared refresh concurrency now uses the same group. Dynamic opponent API live verification added; direct chat HTTP access unavailable. Existing personal API live smoke passed. Raw ability tiers and manual opening-speed bonuses remain limitations.
+
 # Character database build progress
 
 ## 4 December 2026 — live API verification passed

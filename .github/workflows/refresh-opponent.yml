@@ -2,14 +2,14 @@ name: Scout public SWGOH opponent
 on:
   push:
     branches: [main]
-    paths: ['opponent-scouting/request.json']
+    paths: ['opponent-scouting/request.json', '.github/workflows/refresh-opponent.yml']
   pull_request:
     paths: ['opponent-scouting/**','worker/character-api/scouting.mjs','scripts/modding/normalize.mjs','.github/workflows/refresh-opponent.yml']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: scout-opponent-${{ github.ref }}
+  group: refresh-swgoh-data-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   test:
@@ -30,6 +30,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Download latest SWGoH Comlink
         shell: bash
         env:
@@ -95,3 +97,14 @@ jobs:
           git commit -m "Refresh public opponent scouting snapshot"
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Verify deployed opponent API
+        run: |
+          set -euo pipefail
+          code="$(python3 -c 'import json; print(json.load(open("opponent-scouting/request.json"))["allyCode"])')"
+          # Guild-name discovery may resolve a different code; use the actual published file.
+          if [[ ! -f "data/opponents/$code.json" ]]; then echo "No seed-code snapshot; verify resolved member separately"; exit 0; fi
+          for attempt in {1..8}; do
+            if curl --fail --silent --show-error --max-time 15 "https://swgoh-data.mrfaberzen.workers.dev/v1/opponents/$code/characters?fields=id,name,speed,relic&limit=5" -o "$RUNNER_TEMP/scout-live.json" && python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); assert a["allyCode"]==b["allyCode"] and a["sourceTimestamp"]==b["sourceTimestamp"] and a["characters"]' "$RUNNER_TEMP/scout-live.json" "data/opponents/$code.json"; then exit 0; fi
+            sleep 15
+          done
+          exit 1

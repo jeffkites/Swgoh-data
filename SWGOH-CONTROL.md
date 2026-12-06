@@ -4,7 +4,7 @@ Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH
 
 ## M8 — Opponent scouting (6 December 2026)
 
-Claim: ChatGPT / feature/opponent-scouting. Separate public Comlink snapshot, compact API route, CI and documentation; only parameterize account validation in the existing normalizer, no stat arithmetic changes. Do not overwrite personal snapshots or M6 changes. Owner requested integration and push. Implementation: separate refresh workflow and API, account guard parameterization, tests, OpenAPI, request for 845941874. PR checks/live publication pending. Guild lookup requires seed ally code; raw skill tiers and manual opening-order bonuses only.
+Claim: ChatGPT / feature/opponent-scouting. Separate public Comlink snapshot, compact API route, CI and documentation; only parameterize account validation in the existing normalizer, no stat arithmetic changes. Do not overwrite personal snapshots or M6 changes. Owner requested integration and push. Implementation: separate refresh workflow and API, account guard parameterization, tests, OpenAPI, request for 845941874. PR checks passed; static publication verified; dynamic smoke pending. Guild lookup requires seed ally code; raw skill tiers and manual opening-order bonuses only.
 
 ## Active scope — owner's clarification
 
@@ -98,3 +98,7 @@ Claude in the browser can review a patch or help diagnose a specific failure. Gi
   - **M3**: Reviewed full diff and `.github/workflows/mechanics.yml`. Confirmed that generated snapshot directories (`/mechanics/data/`, staging, lock, backups) and `node_modules/` are cleanly excluded by `.gitignore`. Confirmed no player credentials, API tokens, or private keys are exposed or staged. Ran `node scripts/check-private-data.mjs` (PASS).
 - **Next** — stage/commit local mechanics feature changes on `feature/mechanics-database` (`.github/workflows/mechanics.yml`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `SWGOH-CONTROL.md`, `docs/`, `mechanics/`, `scripts/mechanics/`), push branch to remote, and open Pull Request into `main`.
 - **Location** — local `Swgoh-data` checkout on `feature/mechanics-database` (`C:\Users\User\Documents\ChatGPT\S2goh\Swgoh-data`).
+
+## 6 December 2026 — M8 publication
+
+PR #6 merged as 406ae92. Scout run 47593133453 succeeded; opponent snapshot c8a0540, Romeo/AZVALOR, 192 characters at 01:27:12Z; Pages deploy 47593159352 succeeded. PR stat/browser, character API and scout checks passed. Personal refresh 47593133490 calculated and exported successfully but its push lost a race against scout publication; shared refresh concurrency now uses the same group. Dynamic opponent API live verification added; direct chat HTTP access unavailable. Existing personal API live smoke passed. Raw ability tiers and manual opening-speed bonuses remain limitations.
