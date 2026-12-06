@@ -12,8 +12,9 @@ export function readModStat(entry) {
     value: number === null || number === undefined || number === '' ? null : value(Number(number) / 1e8)};
 }
 
-export function normalizeRoster(player, catalog, refreshedAt, collections, source) {
-  assert.equal(String(player.allyCode), '843153117', 'Unexpected roster account');
+export function normalizeRoster(player, catalog, refreshedAt, collections, source, expectedAllyCode = '843153117') {
+  assert.match(expectedAllyCode, /^\d{9}$/);
+  assert.equal(String(player.allyCode), expectedAllyCode, 'Unexpected roster account');
   assert.ok(Array.isArray(player.rosterUnit) && player.rosterUnit.length, 'Empty roster');
   assert.ok(Number.isFinite(Date.parse(refreshedAt)), 'Missing roster timestamp');
   const game = collections.gameData;
@@ -76,13 +77,13 @@ export function normalizeRoster(player, catalog, refreshedAt, collections, sourc
       stats: {equipped, withoutMods, fromMods}, mods, sets, problem});
   }
   assert.ok(characters.length, 'No characters in roster');
-  return {schemaVersion: 1, name: player.name, allyCode: '843153117', refreshedAt,
+  return {schemaVersion: 1, name: player.name, allyCode: expectedAllyCode, refreshedAt,
     source, characters: characters.sort((a, b) => a.id.localeCompare(b.id))};
 }
 
-export function validateRosterDatabase(data) {
+export function validateRosterDatabase(data, expectedAllyCode = '843153117') {
   assert.equal(data.schemaVersion, 1);
-  assert.equal(data.allyCode, '843153117');
+  assert.equal(data.allyCode, expectedAllyCode);
   assert.ok(data.characters.length > 0 && Number.isFinite(Date.parse(data.refreshedAt)));
   const ids = new Set();
   for (const unit of data.characters) {

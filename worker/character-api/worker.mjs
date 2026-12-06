@@ -25,7 +25,7 @@ export async function handle(request,load) {
 }
 // Fixed public origins only. Never forward request headers, cookies or bindings.
 export async function loadPublic(path){
- if(!['character-api/index.json','refresh.json'].includes(path))throw Error('Invalid source path');
+ if(!['character-api/index.json','refresh.json'].includes(path)&&!/^opponents\/\d{9}\.json$/.test(path))throw Error('Invalid source path');
  const candidates=[
   {name:'raw',url:RAW+path,accept:'application/json'},
   {name:'pages',url:PAGES+path,accept:'application/json'},

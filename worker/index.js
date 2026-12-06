@@ -110,6 +110,10 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
 
+    if (url.pathname.startsWith('/v1/opponents/')) {
+      const { default: scouting } = await import('./character-api/scouting.mjs');
+      return scouting.fetch(request);
+    }
     // Public character lookup: exact namespace, no private env or credentials passed.
     if (url.pathname === "/v1/health" || url.pathname === "/v1/characters" || url.pathname.startsWith("/v1/characters/")) {
       const { default: characterApi } = await import("./character-api/worker.mjs");
