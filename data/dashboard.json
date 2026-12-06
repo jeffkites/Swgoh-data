@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-05T01:00:00Z",
+  "refreshedAt": "2026-12-06T00:09:11Z",
   "source": "SWGoH Comlink",
   "arena": {
-    "2": 41,
-    "4": 26
+    "2": 49,
+    "4": 21
   },
   "units": [
     {
@@ -3831,7 +3831,7 @@
       "name": "Moroff",
       "type": "Character",
       "stars": 4,
-      "level": 43,
+      "level": 45,
       "gear": 7,
       "relic": null,
       "mods": 0,
