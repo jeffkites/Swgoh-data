@@ -2,6 +2,10 @@
 
 Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH character database across Codex, Google Antigravity, and Claude.
 
+## M9.1 — experimental combat foundation (6 December 2026)
+
+Claim: Codex / feature/combat-engine / combat-engine/ and shared handoff documents. Build and test a bounded deterministic scheduler, cooldowns and independently configurable baseline policies. Experimental only; no merge or deployment. Preserve M6 and all unrelated work.
+
 ## M8 — Opponent scouting (6 December 2026)
 
 Claim: ChatGPT / feature/opponent-scouting. Separate public Comlink snapshot, compact API route, CI and documentation; only parameterize account validation in the existing normalizer, no stat arithmetic changes. Do not overwrite personal snapshots or M6 changes. Owner requested integration and push. Implementation: separate refresh workflow and API, account guard parameterization, tests, OpenAPI, request for 845941874. PR checks passed; static publication verified; dynamic smoke pending. Guild lookup requires seed ally code; raw skill tiers and manual opening-order bonuses only.
