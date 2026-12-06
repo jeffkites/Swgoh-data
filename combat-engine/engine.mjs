@@ -1,4 +1,6 @@
 // Experimental scheduler. Inputs are already calculated; no game stats are calculated here.
+import {chooseDecision} from './policy.mjs';
+export {selectAbility} from './policy.mjs';
 export function createBattle(teams) {
   if (!Array.isArray(teams) || teams.length !== 2) throw Error('exactly two teams required');
   const ids = new Set();
@@ -43,26 +45,24 @@ export function nextTurn(state) {
   return {unit, bonus: false};
 }
 
-export function selectAbility(unit, priority = null) {
-  const available = unit.abilities.filter(a => a.remaining === 0);
-  if (priority) {
-    for (const id of priority) { const found = available.find(a => a.id === id); if (found) return found; }
-    throw Error('no available ability in configured priority');
-  }
-  return [...available.filter(a => a.kind === 'special').reverse(), ...available.filter(a => a.kind === 'basic')][0] ?? null;
-}
-
 export function takeTurn(state, policies = [{}, {}]) {
-  const turn = nextTurn(state), unit = turn.unit, policy = policies[unit.side] ?? {};
+  // Schedule and validate against a private draft before touching the caller's state.
+  const draft = structuredClone(state);
+  const turn = nextTurn(draft), unit = turn.unit;
   // Placeholder convention: existing cooldowns tick at the start of the owner's turn.
   for (const ability of unit.abilities) ability.remaining = Math.max(0, ability.remaining - 1);
-  const ability = selectAbility(unit, policy.abilities?.[unit.id] ?? null);
-  if (!ability) throw Error('no ability available');
-  const targets = state.units.filter(u => u.alive && u.side !== unit.side);
-  const targetId = policy.target ?? targets[0]?.id ?? null;
-  if (targetId && !targets.some(u => u.id === targetId)) throw Error('invalid target');
+  const {ability, targetId} = chooseDecision(draft, unit, policies);
   ability.remaining = ability.cooldown;
-  const event = {type: 'turn', actor: unit.id, bonus: turn.bonus, ability: ability.id, target: targetId, time: state.time};
+  const event = {type: 'turn', actor: unit.id, bonus: turn.bonus, ability: ability.id, target: targetId, time: draft.time};
+  // Commit only the fields changed by scheduling/cooldowns, preserving existing references.
+  state.time = draft.time;
+  state.bonusTurns.splice(0, state.bonusTurns.length, ...draft.bonusTurns);
+  for (let i = 0; i < state.units.length; i++) {
+    state.units[i].tm = draft.units[i].tm;
+    for (let j = 0; j < state.units[i].abilities.length; j++) {
+      state.units[i].abilities[j].remaining = draft.units[i].abilities[j].remaining;
+    }
+  }
   state.events.push(event);
   return event;
 }

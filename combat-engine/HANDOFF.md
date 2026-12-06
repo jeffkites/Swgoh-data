@@ -1,11 +1,13 @@
 # Combat engine handoff
 
-- Current milestone: M9.1, in progress. Branch: feature/combat-engine. Parent commit: 888234089ed1c7f84c83413e0df831a560f62c89; the current commit is the commit containing this document (resolve with git log).
-- Completed: isolated synthetic battle state, scheduler, FIFO bonus queue, cooldown placeholders, per-team ability and focus target choices, turn events and reliability warning.
-- Changed files: combat-engine/engine.mjs, engine.test.mjs, HANDOFF.md, COVERAGE.md, SWGOH-CONTROL.md, BUILD_PROGRESS.md, ROADMAP.md.
-- Tests: Node v24.22.3, `node --test combat-engine/*.test.mjs`: 5 passed, 0 failed, 6 December 2026.
-- Known bugs/limitations: invalid decision can mutate state before error; policy targets are enemy-only and fixed per team; no integration with actual data; float precision and ties are provisional; no input snapshots, versioned output or seeded random generator. No combat outcome is produced.
-- Unsupported: all kit effects, opening bonuses, shared uniques, assists, turn-meter manipulation, Doom, Blessed, damage, targeting restrictions, death, modes and all later milestones. FIFO bonus order, tick timing, stable-ID ties and policy order are hypotheses, not validated game behaviour. Every state is marked unreliable.
-- Design: state consumes supplied speed/ability data; it does not recalculate stats. Ability lists must be supplied in basic, special 1, special 2 order for the baseline reverse-special policy. Bonus turns preserve TM. All assumptions require evidence.
-- Exact next task: finish M9.1 by making failed turns transactional, separating decision policy from scheduler, connecting read-only verified roster/scouting and selected ability/cooldown data, and testing known opening bonus and simultaneous-turn cases against evidence. Add seeded RNG and structured snapshot metadata before claiming milestone completion. Do not begin M9.2 until reviewed.
-- Local scratch files: C:/Users/User/Documents/ChatGPT/S2goh/combat-engine-work; no Git checkout there because network DNS blocked. Existing feature/mechanics-database checkout contains unrelated edits and was left untouched. No merge or deployment.
+M9.1 remains open on `feature/combat-engine` under the existing Codex claim. This update builds on `6e45f5aa326f8fcacfd55542bb173ea17c7282a2`. Use `git log -1 -- combat-engine/HANDOFF.md` to locate the handoff revision.
+
+The public `takeTurn` entry point schedules and validates on a draft, then commits meter, time, bonus queue, cooldowns and the event to the existing state. Team ability and target decisions live in `combat-engine/policy.mjs`. The engine still exports `selectAbility` for existing callers. The baseline expects abilities in basic, special 1, special 2 order and prefers available specials in reverse order.
+
+On Node v24.22.3, `node --test combat-engine/*.test.mjs` passed all nine tests. Four rejection cases compare the entire state before and after an invalid ability or target on a normal or bonus turn. Each compares the retry event and resulting state with a clean run. `git diff --check` passed.
+
+Changed files include engine.mjs, policy.mjs, engine.test.mjs, COVERAGE.md and this handoff under combat-engine, plus the shared SWGOH-CONTROL.md and BUILD_PROGRESS.md.
+
+Next, connect versioned read-only roster/scouting and ability/cooldown inputs, preserving source metadata and using supplied stats. Add seeded RNG and versioned output, then validate opening bonuses and simultaneous turns against battle evidence. M9.2 awaits review.
+
+All matchups remain unreliable. Fixed enemy targeting, floating-point meter progression, stable-ID ties, FIFO bonus ordering, default ability priority and cooldown timing lack game validation. Kits, assists, shared uniques, Doom, Blessed, damage, death, modes and outcomes remain unsupported. See COVERAGE.md.

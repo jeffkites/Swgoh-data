@@ -32,3 +32,23 @@ test('reject invalid input and impossible target', () => {
   assert.throws(() => takeTurn(b,[{target:'missing'},{}]));
 });
 
+for (const bonus of [false, true]) {
+  for (const invalid of ['ability', 'target']) {
+    test(`rejected ${bonus ? 'bonus' : 'ordinary'} turn for ${invalid} is transactional and retry matches clean run`, () => {
+      const initial = createBattle([[unit('a',100,20)], [unit('b',200,30)]]);
+      initial.units[1].abilities[1].remaining = 2;
+      initial.events.push({type: 'prior'});
+      if (bonus) { queueBonusTurn(initial, 'b'); queueBonusTurn(initial, 'a'); }
+      const before = structuredClone(initial);
+      const clean = structuredClone(initial);
+      const bad = [{}, invalid === 'ability' ? {abilities:{b:['missing']}} : {target:'missing'}];
+      assert.throws(() => takeTurn(initial, bad), invalid === 'ability' ? /no available ability/ : /invalid target/);
+      assert.deepEqual(initial, before);
+      const valid = [{}, {abilities:{b:['s2','basic']},target:'a'}];
+      const retryEvent = takeTurn(initial, valid);
+      const cleanEvent = takeTurn(clean, valid);
+      assert.deepEqual(retryEvent, cleanEvent);
+      assert.deepEqual(initial, clean);
+    });
+  }
+}

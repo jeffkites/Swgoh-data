@@ -4,7 +4,7 @@ Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH
 
 ## M9.1 — experimental combat foundation (6 December 2026)
 
-Status: M9.1 in progress; Codex / feature/combat-engine. Synthetic scheduler foundation and five tests completed; see combat-engine/HANDOFF.md for exact next work. Experimental only; no merge or deployment. Preserve M6 and unrelated work.
+M9.1 remains in progress under the existing Codex claim on `feature/combat-engine`. Transactional turns and policy separation passed all nine engine tests. The remaining input, RNG and game-evidence work is listed in [the combat handoff](combat-engine/HANDOFF.md).
 
 ## M8 — Opponent scouting (6 December 2026)
 
