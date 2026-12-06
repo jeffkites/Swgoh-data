@@ -4,7 +4,7 @@ Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH
 
 ## M9.1 — experimental combat foundation (6 December 2026)
 
-M9.1 remains in progress under the existing Codex claim on `feature/combat-engine`. Transactional turns and policy separation passed all nine engine tests. The remaining input, RNG and game-evidence work is listed in [the combat handoff](combat-engine/HANDOFF.md).
+Codex owns M9.1 on `feature/combat-engine`. Versioned snapshot ingestion, seeded turn traces and synthetic ordering checks passed 20 tests. Controlled battle replay validation is open. See [the combat handoff](combat-engine/HANDOFF.md) for capture requirements.
 
 ## M8 — Opponent scouting (6 December 2026)
 

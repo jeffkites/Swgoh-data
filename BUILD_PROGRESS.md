@@ -1,3 +1,7 @@
+## 6 December 2026 - M9.1 headless trace
+
+The experimental CLI reads both saved snapshot formats, records input hashes and selected cooldown sources, and emits seeded versioned events. The five-event example and all 20 combat tests passed. Controlled replay evidence remains outstanding.
+
 ## 6 December 2026 — M9.1 transactional turns
 
 The scheduler now validates each turn on a draft before committing it. Team decision policies live in a separate module. All nine tests passed on the experimental branch, including four full-state rejection and retry cases. See combat-engine/HANDOFF.md for the remaining M9.1 work.

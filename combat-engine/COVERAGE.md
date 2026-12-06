@@ -5,9 +5,13 @@
 | Input state and linear meter progression | Implemented but unverified | Synthetic tests only; game tick granularity unknown |
 | Meter overflow | Approximate | Carries overflow; game behaviour not validated |
 | Bonus turns | Approximate | FIFO and meter preservation placeholders |
-| Equal-meter priority | Approximate | Stable ID only, explicitly not game behaviour |
+| Equal-meter priority | Approximate | Seeded trace orders by overflow and speed, then uses local RNG for exact ties. Unseeded API uses stable ID. Synthetic cases only. |
 | Cooldowns | Approximate | Start-of-turn decrement placeholder |
 | Baseline ability and target choice | Implemented but unverified | Experimental policy; no claim of game AI fidelity |
 | Transactional rejected turns | Verified on synthetic battles | Invalid ability and target policies preserve full state on normal and bonus turns. Each retry matches a clean run. |
 | Character kits, combat effects, damage and outcome | Unsupported | All matchups unreliable |
-| Opening bonuses, assists, shared uniques, Doom and Blessed | Unsupported | No real battle validation |
+| Automatic kit triggers, assists, shared uniques, Doom and Blessed | Unsupported | No real battle validation |
+| Version 1 personal and opponent projections | Tested offline | Reads supplied equipped speed, rejects flagged or missing data, fingerprints both files |
+| Selected ability levels and cooldowns | Source-labelled | Published or explicitly synthetic selections. Unknown cooldowns block execution. Owned level may be unknown. |
+| Seeded replay and version 1 trace | Tested offline | Same inputs give the same events and RNG state, including after a rejected tie |
+| Manual opening bonus | Source-backed fixture | One supplied Han basic precedes ordinary turns. No independent in-game replay comparison. |

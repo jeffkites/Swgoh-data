@@ -40,7 +40,17 @@ export function nextTurn(state) {
   state.time += delay;
   // Stable ID is a deterministic placeholder, not a claim about game tie-breaking.
   const ready = living.filter(u => u.tm >= 100 - 1e-9).sort((a,b) => b.tm - a.tm || a.id.localeCompare(b.id));
-  const unit = ready[0];
+  let unit = ready[0];
+  if (state.rng !== undefined) {
+    const top = ready.filter(candidate => candidate.tm === unit.tm);
+    const speed = Math.max(...top.map(candidate => candidate.speed));
+    const tied = top.filter(candidate => candidate.speed === speed);
+    unit = tied[0];
+    if (tied.length > 1) {
+      state.rng = (Math.imul(1664525, state.rng) + 1013904223) >>> 0;
+      unit = tied[Math.floor(state.rng / 0x100000000 * tied.length)];
+    }
+  }
   unit.tm -= 100;
   return {unit, bonus: false};
 }
@@ -56,6 +66,7 @@ export function takeTurn(state, policies = [{}, {}]) {
   const event = {type: 'turn', actor: unit.id, bonus: turn.bonus, ability: ability.id, target: targetId, time: draft.time};
   // Commit only the fields changed by scheduling/cooldowns, preserving existing references.
   state.time = draft.time;
+  if (draft.rng !== undefined) state.rng = draft.rng;
   state.bonusTurns.splice(0, state.bonusTurns.length, ...draft.bonusTurns);
   for (let i = 0; i < state.units.length; i++) {
     state.units[i].tm = draft.units[i].tm;

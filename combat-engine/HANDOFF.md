@@ -1,13 +1,21 @@
-# Combat engine handoff
+# M9.1 experimental combat handoff
 
-M9.1 remains open on `feature/combat-engine` under the existing Codex claim. This update builds on `6e45f5aa326f8fcacfd55542bb173ea17c7282a2`. Use `git log -1 -- combat-engine/HANDOFF.md` to locate the handoff revision.
+Codex owns M9.1 on `feature/combat-engine`. The snapshot and trace change builds on `ed4af87`. Find its revision with `git log -1 -- combat-engine/trace.mjs`. The branch has no production integration.
 
-The public `takeTurn` entry point schedules and validates on a draft, then commits meter, time, bonus queue, cooldowns and the event to the existing state. Team ability and target decisions live in `combat-engine/policy.mjs`. The engine still exports `selectAbility` for existing callers. The baseline expects abilities in basic, special 1, special 2 order and prefers available specials in reverse order.
+## Run a trace
 
-On Node v24.22.3, `node --test combat-engine/*.test.mjs` passed all nine tests. Four rejection cases compare the entire state before and after an invalid ability or target on a normal or bonus turn. Each compares the retry event and resulting state with a clean run. `git diff --check` passed.
+From the repository root run `node combat-engine/trace.mjs combat-engine/example.json`. The command writes one JSON trace to stdout. It reads personal and scouting projections from paths relative to the request. To reproduce a run, retain the request and both snapshot files and match their SHA-256 hashes in the trace. Node v24.22.3 produced five events in the example. All 20 checks passed with `node --test combat-engine/*.test.mjs` and `git diff --check` passed.
 
-Changed files include engine.mjs, policy.mjs, engine.test.mjs, COVERAGE.md and this handoff under combat-engine, plus the shared SWGOH-CONTROL.md and BUILD_PROGRESS.md.
+Use the example as the version 1 request format. Supply a uint32 seed, a turn limit, and two teams with selected units and activated abilities in basic, then special order. Policy keys and event actors use personal:ID or opponent:ID. For each ability, provide its selected level, cooldown in owner turns, source and evidence class (published or synthetic). Treat a basic with no reuse delay as cooldown zero. Supply null for an unknown cooldown; the runner rejects it. Published selections describe the requested level. The snapshots do not establish that every unit owns that level. Raw opponent skill tiers, when present, are retained without translating them. Synthetic selections are for controlled scheduler checks. The caller is responsible for checking cited ability sources.
 
-Next, connect versioned read-only roster/scouting and ability/cooldown inputs, preserving source metadata and using supplied stats. Add seeded RNG and versioned output, then validate opening bonuses and simultaneous turns against battle evidence. M9.2 awaits review.
+The adapter reads equipped speed directly. Missing or flagged stats, unsupported schema versions and missing provenance stop the run. The trace records snapshot versions, timestamps and content hashes, selected speeds/abilities, seed, RNG algorithm and final RNG state. An omitted initial meter or remaining cooldown starts at zero. A supplied opening action queues one bonus turn restricted to its named ability. Competing opening bonuses are unsupported by this CLI.
 
-All matchups remain unreliable. Fixed enemy targeting, floating-point meter progression, stable-ID ties, FIFO bonus ordering, default ability priority and cooldown timing lack game validation. Kits, assists, shared uniques, Doom, Blessed, damage, death, modes and outcomes remain unsupported. See COVERAGE.md.
+## Evidence and next acceptance gate
+
+The example manually selects Han's opening Quick Draw while Deadeye is available. The published kit specifies a basic-only opening bonus. Vader's selected special uses the published level-eight cooldown. This exercise checks scheduling only. [Han Solo kit](https://swgoh.gg/units/han-solo/) · [Vader kit](https://swgoh.gg/units/darth-vader/)
+
+The 2020 developer announcement orders ready units by overflow, then speed, with random selection for an exact tie. Synthetic fixtures isolate all three cases. The version 1 CLI uses a local deterministic LCG for that last choice. The original unseeded engine API keeps its stable-ID tie convention. Game RNG, tick timing, bonus interactions and downstream effects remain unverified. [Developer announcement](https://swgoh.gg/news/turn-meter-speed-overflow-changes/)
+
+M9.1 remains open for controlled replay comparison. Capture the mode/build, both locked teams, equipped speeds, active leaders/uniques/modifiers and ability tiers. For the Han fixture, show encounter start, Han's available actions, his first basic and the next ordinary actor, with no competing opener. For the simultaneous fixture, capture the triggering action, both effective speeds and exact pre-selection meters/overflow plus the next actor. Rounded UI bars alone cannot establish an exact tie. For equal speed and overflow, repeat the identical setup and record both winners to check eligibility; individual game RNG draws cannot be matched to the simulator seed. Store a redacted trace or timestamped replay reference and compare the observed turns before closing M9.1. A public Han-versus-Han report lacks the exact meter state. [Player report](https://forums.ea.com/discussions/swgoh-strategy-and-tips-en/han-solo-v-han-solo/3982647)
+
+Changed files are trace.mjs, trace.test.mjs, example.json, engine.mjs, this handoff, COVERAGE.md, SWGOH-CONTROL.md and BUILD_PROGRESS.md. Damage, status application, kits, death and outcomes remain outside this scheduler. All output carries reliable=false. M9.2 awaits review.

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "seed": 42,
+  "turns": 5,
+  "personal": {
+    "file": "../data/modding.json",
+    "units": [
+      {
+        "id": "HANSOLO",
+        "abilities": [
+          {
+            "id": "Quick Draw",
+            "kind": "basic",
+            "level": 8,
+            "cooldown": 0,
+            "source": "https://swgoh.gg/units/han-solo/",
+            "evidence": "published"
+          },
+          {
+            "id": "Deadeye",
+            "kind": "special",
+            "level": 8,
+            "cooldown": 5,
+            "source": "https://swgoh.gg/units/han-solo/",
+            "evidence": "published"
+          }
+        ]
+      }
+    ]
+  },
+  "opponent": {
+    "file": "../data/opponents/845941874.json",
+    "units": [
+      {
+        "id": "VADER",
+        "abilities": [
+          {
+            "id": "Terrifying Swing",
+            "kind": "basic",
+            "level": 8,
+            "cooldown": 0,
+            "source": "https://swgoh.gg/units/darth-vader/",
+            "evidence": "published"
+          },
+          {
+            "id": "Force Crush",
+            "kind": "special",
+            "level": 8,
+            "cooldown": 5,
+            "source": "https://swgoh.gg/units/darth-vader/",
+            "evidence": "published"
+          }
+        ]
+      }
+    ]
+  },
+  "opening": [
+    {
+      "actor": "personal:HANSOLO",
+      "ability": "Quick Draw",
+      "source": "https://swgoh.gg/units/han-solo/"
+    }
+  ]
+}
