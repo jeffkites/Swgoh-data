@@ -1,3 +1,7 @@
+## 6 December 2026 — M9.1 foundation (experimental)
+
+Added a synthetic scheduler, bonus queue, cooldown and configurable policy foundation with five passing Node tests. M9.1 is not complete; timing and game interactions remain unverified. See combat-engine/HANDOFF.md and COVERAGE.md. No production merge or deployment.
+
 
 ## 6 December 2026 — M8 publication
 

@@ -4,7 +4,7 @@ Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH
 
 ## M9.1 — experimental combat foundation (6 December 2026)
 
-Claim: Codex / feature/combat-engine / combat-engine/ and shared handoff documents. Build and test a bounded deterministic scheduler, cooldowns and independently configurable baseline policies. Experimental only; no merge or deployment. Preserve M6 and all unrelated work.
+Status: M9.1 in progress; Codex / feature/combat-engine. Synthetic scheduler foundation and five tests completed; see combat-engine/HANDOFF.md for exact next work. Experimental only; no merge or deployment. Preserve M6 and unrelated work.
 
 ## M8 — Opponent scouting (6 December 2026)
 

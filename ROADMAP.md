@@ -1,3 +1,7 @@
+## Experimental combat engine — owner request, 6 December 2026
+
+M9.1 foundation in progress on feature/combat-engine; see combat-engine/HANDOFF.md for the next task. The owner's current request authorizes isolated simulator development; previous scope exclusions below remain historical. No production merge or deployment without approval.
+
 # Character database priorities
 
 ## Current deliverable — personal modding data
