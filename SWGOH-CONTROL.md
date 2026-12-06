@@ -2,6 +2,10 @@
 
 Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH character database across Codex, Google Antigravity, and Claude.
 
+## M8 — Opponent scouting (6 December 2026)
+
+Claim: ChatGPT / feature/opponent-scouting. Separate public Comlink snapshot, compact API route, CI and documentation; only parameterize account validation in the existing normalizer, no stat arithmetic changes. Do not overwrite personal snapshots or M6 changes. Owner requested integration and push.
+
 ## Active scope — owner's clarification
 
 Jeff clarified that this build is for his own characters: readable equipped stats for modding, speed comparisons and turn-order planning. Battle simulation is outside this task. His latest request expects the pages to be live and reports stale data after a refresh. Publish the tested personal stat pages to the existing GitHub Pages site and fix the failed refresh, preserving the production Worker configuration.
