@@ -4,7 +4,7 @@ Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH
 
 ## M9.1 evidence tooling — battle video import (7 December 2026)
 
-Claim: ChatGPT / `feature/battle-video-import`, based on `d4adc44`. Owner requested build and push. Scope: new local importer under `combat-engine/video/`, tests, documentation and this claim. Full-video sampling, candidate change review and redacted observed actor comparison; no engine semantics, production deployment or merge. Record limitations and test results before releasing.
+Claim released: ChatGPT / `feature/battle-video-import`, based on `d4adc44`. Owner requested build and push. Implemented `combat-engine/video/` local full-video sampler, visual-change candidate sheets, SHA-256 manifest and comparison of manually reviewed contiguous turns to the existing trace. Code and docs pushed through `a18ea589`. Local Python 3.13.5, FFmpeg and Pillow: `python -m unittest discover -s combat-engine/video -v` equivalent in reconstructed directory passed 3/3; all four Python file blob hashes match GitHub. File-level whitespace checks showed no errors; no full git checkout (DNS blocked) or full engine regression. No real SWGOH clip, Windows picker or automatic actor recognition verified. Next: owner runs importer on original Rey recording, reviews sample sheets and locks lineup/trace; then calibrate region and evaluate actor recognition. No engine semantics changed; no merge, production deployment, or closure of M9.1. See `combat-engine/video/README.md`.
 
 ## M9.1 — experimental combat foundation (6 December 2026)
 
