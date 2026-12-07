@@ -4,7 +4,7 @@ Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH
 
 ## M9.1 — experimental combat foundation (6 December 2026)
 
-Codex owns M9.1 on `feature/combat-engine`. Versioned snapshot ingestion, seeded turn traces and synthetic ordering checks passed 20 tests. Controlled battle replay validation is open. See [the combat handoff](combat-engine/HANDOFF.md) for capture requirements.
+Codex owns M9.1 on `feature/combat-engine`. Versioned snapshot ingestion, seeded turn traces and synthetic ordering checks passed 20 tests. On 7 December Codex checked the available recording. The Han fixture awaits a matching Training Mode clip and locked inputs. See [the combat handoff](combat-engine/HANDOFF.md) for capture requirements.
 
 ## M8 — Opponent scouting (6 December 2026)
 
