@@ -2,6 +2,10 @@
 
 Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH character database across Codex, Google Antigravity, and Claude.
 
+## M9.1 evidence tooling — battle video import (7 December 2026)
+
+Claim: ChatGPT / `feature/battle-video-import`, based on `d4adc44`. Owner requested build and push. Scope: new local importer under `combat-engine/video/`, tests, documentation and this claim. Full-video sampling, candidate change review and redacted observed actor comparison; no engine semantics, production deployment or merge. Record limitations and test results before releasing.
+
 ## M9.1 — experimental combat foundation (6 December 2026)
 
 Claim transferred to ChatGPT on 7 December at owner request, `feature/combat-engine` only: document Han observation and design controlled tie capture in combat-engine/HANDOFF.md and COVERAGE.md; update BUILD_PROGRESS.md and this claim. No M9.2, merge, deployment or engine changes. Previous owner: Codex. Versioned snapshot ingestion, seeded turn traces and synthetic ordering checks passed 20 tests. On 7 December Codex checked the available recording. Matching Dec 7 owner-reported Han observation agrees with equipped-speed-only prediction; full locked replay remains unavailable. Documentation task complete; claim released, M9.1 remains open for owner-run Rey mirror tie capture and full-checkout regression. Local 20/20 with reduced snapshots, exact tie unverified. See [the combat handoff](combat-engine/HANDOFF.md) for details.
