@@ -1,3 +1,7 @@
+## 7 December 2026 — M9.1 Training Mode evidence
+
+Owner-reported Han opening basic against Grand Inquisitor (~00:03) and first ordinary Han turn (~00:04) match prior equipped-speed-only prediction. Static API projection timestamp 2026-12-07T00:17:53Z verified Han 258 and Seventh Sister 226. Planned 212-speed Rey (Scavenger) mirror, no mod changes. Exact tie remains unverified. Local Node rerun: 20/20 using hash-matched test/code/request files and reduced example snapshots; full checkout and full diff check outstanding. See combat-engine/HANDOFF.md. No engine changes, M9.2, merge or deployment.
+
 ## 6 December 2026 - M9.1 headless trace
 
 The experimental CLI reads both saved snapshot formats, records input hashes and selected cooldown sources, and emits seeded versioned events. The five-event example and all 20 combat tests passed. Controlled replay evidence remains outstanding.
