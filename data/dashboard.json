@@ -2,7 +2,7 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-07T00:17:53Z",
+  "refreshedAt": "2026-12-08T06:06:56Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 59,
@@ -2467,8 +2467,15 @@
       "level": 85,
       "gear": 12,
       "relic": null,
-      "mods": 0,
-      "modLevels": []
+      "mods": 6,
+      "modLevels": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
     },
     {
       "id": "DARKTROOPER",
@@ -3830,9 +3837,9 @@
       "id": "MOROFF",
       "name": "Moroff",
       "type": "Character",
-      "stars": 4,
-      "level": 47,
-      "gear": 7,
+      "stars": 5,
+      "level": 49,
+      "gear": 8,
       "relic": null,
       "mods": 0,
       "modLevels": []
@@ -4040,10 +4047,10 @@
       "id": "SAVAGEOPRESS",
       "name": "Savage Opress",
       "type": "Character",
-      "stars": 3,
-      "level": 1,
-      "gear": 1,
-      "relic": null,
+      "stars": 6,
+      "level": 85,
+      "gear": 13,
+      "relic": 5,
       "mods": 0,
       "modLevels": []
     },
