@@ -1,7 +1,7 @@
 {
   "versions": {
-    "latestGamedataVersion": "0.41.1:e3_sd4ruRxmH3SwIiNsItA",
-    "latestLocalizationBundleVersion": "2HyBaY5gTdKQG9958s5YyQ"
+    "latestGamedataVersion": "0.41.1:u2jN6QwBRbOQ6pG9gTnhpg",
+    "latestLocalizationBundleVersion": "PFOk6Qj-QNiwaxJXJGXh0A"
   },
   "units": {
     "BADBATCHECHO": {
@@ -1643,7 +1643,8 @@
         "conq_hokey_religion",
         "conq_lightsideunaligned",
         "conq_dotsdots",
-        "conq_againstallodds"
+        "conq_againstallodds",
+        "conq_disarmingencounter"
       ]
     },
     "PUNISHINGONE": {
@@ -5186,7 +5187,8 @@
         "selftag_leiajeditraining",
         "profession_jedi",
         "release_era_08_newrepublic_excluded",
-        "conquest_reward_unit"
+        "conquest_reward_unit",
+        "affiliation_leias"
       ]
     },
     "CLONESERGEANTPHASEI": {
@@ -6487,7 +6489,8 @@
         "gac_thechosenone",
         "conq_hokey_religion",
         "conq_iknowthereisgood",
-        "conq_dotsdots"
+        "conq_dotsdots",
+        "conq_disarmingencounter"
       ]
     },
     "GENERALKENOBI_GLE_INHERIT_VADER": {
@@ -8134,7 +8137,8 @@
         "territory_dark_platoon",
         "platoon_legendary_dark",
         "conq_fuzzball",
-        "conq_dotsdots"
+        "conq_dotsdots",
+        "conq_disarmingencounter"
       ]
     },
     "SHAAKTI": {
@@ -9458,6 +9462,19 @@
         "platoon_legendary_restricted",
         "affiliation_galactic_republic_jedi",
         "affiliation_501st"
+      ]
+    },
+    "BIBFORTUNA": {
+      "name": "Bib Fortuna",
+      "combatType": 1,
+      "categories": [
+        "alignment_dark",
+        "role_support",
+        "any_obtainable",
+        "selftag_bibfortuna",
+        "conquest_reward_unit",
+        "affiliation_huttcartel",
+        "release_era_11_rogueone_excluded"
       ]
     }
   }
