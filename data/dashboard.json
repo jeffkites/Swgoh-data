@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-10T07:39:48Z",
+  "refreshedAt": "2026-12-10T21:13:34Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 59,
-    "4": 24
+    "4": 17
   },
   "units": [
     {
@@ -140,8 +140,8 @@
       "type": "Character",
       "stars": 7,
       "level": 85,
-      "gear": 8,
-      "relic": null,
+      "gear": 13,
+      "relic": 8,
       "mods": 5,
       "modLevels": [
         12,
@@ -986,7 +986,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 7,
+      "relic": 8,
       "mods": 0,
       "modLevels": []
     },
@@ -1386,7 +1386,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 5,
+      "relic": 8,
       "mods": 4,
       "modLevels": [
         12,
@@ -1712,8 +1712,8 @@
       "type": "Character",
       "stars": 7,
       "level": 85,
-      "gear": 12,
-      "relic": null,
+      "gear": 13,
+      "relic": 8,
       "mods": 6,
       "modLevels": [
         12,
@@ -1888,10 +1888,10 @@
       "id": "TUSKENRAIDER",
       "name": "Tusken Raider",
       "type": "Character",
-      "stars": 5,
-      "level": 1,
-      "gear": 1,
-      "relic": null,
+      "stars": 7,
+      "level": 85,
+      "gear": 13,
+      "relic": 8,
       "mods": 0,
       "modLevels": []
     },
@@ -2654,7 +2654,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 1,
+      "relic": 8,
       "mods": 5,
       "modLevels": [
         12,
@@ -2713,10 +2713,10 @@
       "id": "ZAMWESELL",
       "name": "Zam Wesell",
       "type": "Character",
-      "stars": 4,
-      "level": 1,
-      "gear": 1,
-      "relic": null,
+      "stars": 7,
+      "level": 85,
+      "gear": 13,
+      "relic": 8,
       "mods": 0,
       "modLevels": []
     },
@@ -2797,10 +2797,10 @@
       "id": "EMBO",
       "name": "Embo",
       "type": "Character",
-      "stars": 3,
-      "level": 1,
-      "gear": 1,
-      "relic": null,
+      "stars": 7,
+      "level": 85,
+      "gear": 13,
+      "relic": 8,
       "mods": 0,
       "modLevels": []
     },
@@ -2821,6 +2821,17 @@
     {
       "id": "TIESILENCER",
       "name": "TIE Silencer",
+      "type": "Ship",
+      "stars": 7,
+      "level": 85,
+      "gear": null,
+      "relic": null,
+      "mods": null,
+      "modLevels": null
+    },
+    {
+      "id": "YWINGCLONEWARS",
+      "name": "BTL-B Y-wing Starfighter",
       "type": "Ship",
       "stars": 7,
       "level": 85,
@@ -3226,7 +3237,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 5,
+      "relic": 8,
       "mods": 3,
       "modLevels": [
         12,
@@ -3613,10 +3624,10 @@
       "id": "ARCTROOPER501ST",
       "name": "ARC Trooper",
       "type": "Character",
-      "stars": 2,
-      "level": 1,
-      "gear": 1,
-      "relic": null,
+      "stars": 7,
+      "level": 85,
+      "gear": 13,
+      "relic": 8,
       "mods": 0,
       "modLevels": []
     },
