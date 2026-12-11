@@ -2,6 +2,10 @@
 
 Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH character database across Codex, Google Antigravity, and Claude.
 
+## 11 December 2026 — Private data copy controls
+
+Claim: ChatGPT / `fix/private-copy-controls`. Scope: dashboard HTML, app.js, gac.js and focused dashboard/private-data tests. Improve the existing GAC copy fallback and add inventory/GAC copy controls to the Private data tab while preserving TW. Keep all authentication, private repository and Worker routes unchanged. No deployment without approval. Verify current GAC match selection and copy only the loaded snapshot. M6 and combat-engine work remain separate.
+
 ## M8 — Opponent scouting (6 December 2026)
 
 Claim: ChatGPT / feature/opponent-scouting. Separate public Comlink snapshot, compact API route, CI and documentation; only parameterize account validation in the existing normalizer, no stat arithmetic changes. Do not overwrite personal snapshots or M6 changes. Owner requested integration and push. Implementation: separate refresh workflow and API, account guard parameterization, tests, OpenAPI, request for 845941874. PR checks passed; static publication verified; dynamic smoke pending. Guild lookup requires seed ally code; raw skill tiers and manual opening-order bonuses only.
