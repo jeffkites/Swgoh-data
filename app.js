@@ -490,14 +490,45 @@ function formatTwSnapshot(data, loadedAt, catalog) {
   return lines.join('\n');
 }
 
+// Copy a compact inventory rather than the complete multi-megabyte game response.
+function formatInventorySnapshot(data, loadedAt) {
+  const inv = data?.inventory;
+  if (!inv || typeof inv !== 'object') return '';
+  const quantityMap = (items, key = 'id') => Object.fromEntries(
+    (items || []).filter(x => x?.[key] != null).map(x => [x[key], x.quantity ?? null]));
+  const units = (inv.unit || []).map(u => ({
+    id: String(u.definitionId || '').split(':')[0],
+    stars: u.currentRarity, level: u.currentLevel, gear: u.currentTier,
+    relic: u.relic?.currentTier == null ? null : Math.max(0, Number(u.relic.currentTier) - 2),
+    skills: (u.skill || []).map(s => [s.id, s.tier]),
+    purchasedAbilities: u.purchasedAbilityId || [],
+    equippedGear: (u.equipment || []).map(e => e.equipmentId || e.id),
+    modCount: (u.equippedStatMod || []).length
+  }));
+  const unequippedMods = (inv.unequippedMod || []).map(m => ({
+    def: m.definitionId, level: m.level, tier: m.tier,
+    primary: m.primaryStat?.stat ? [m.primaryStat.stat.unitStatId, m.primaryStat.stat.statValueDecimal] : null,
+    secondaries: (m.secondaryStat || []).map(s => [s.stat?.unitStatId, s.stat?.statValueDecimal, s.statRolls]),
+    locked: !!m.locked
+  }));
+  return 'SWGOH inventory snapshot ' + loadedAt.toISOString() + '\n' + JSON.stringify({
+    units, materials: quantityMap(inv.material), equipment: quantityMap(inv.equipment),
+    currencies: quantityMap(inv.currencyItem, 'currency'), unequippedMods,
+    lightspeedTokens: (inv.lightspeedToken || []).map(t => ({
+      id: t.id, definitionId: t.definitionId, quantity: t.quantity
+    }))
+  });
+}
+
 const twCopyText = $('tw-copy-text');
 const twCopyStatus = $('tw-copy-status');
 
-function showTwCopy(text) {
+function showTwCopy(text, resource = 'tw') {
   twCopyText.value = text;
   twCopyText.hidden = true;
   twCopyStatus.textContent = '';
   $('tw-copy-controls').hidden = !text;
+  $('copy-tw-snapshot').textContent = 'Copy ' + resource.toUpperCase() + ' snapshot';
 }
 
 $('copy-tw-snapshot').addEventListener('click', async () => {
@@ -543,10 +574,13 @@ async function loadPrivateData(resource, button) {
     const data = await response.json();
     if (!response.ok) throw Error(data.error || 'Request failed (HTTP ' + response.status + ')');
     const loadedAt = new Date();
-    const copyText = resource === 'tw' ? formatTwSnapshot(data, loadedAt, await catalog) : '';
+    let copyText = resource === 'tw' ? formatTwSnapshot(data, loadedAt, await catalog)
+      : resource === 'inventory' ? formatInventorySnapshot(data, loadedAt) : '';
     output.textContent = JSON.stringify(data, null, 2);
-    if (resource === 'gac' && window.GacScout?.renderLive) window.GacScout.renderLive(data);
-    showTwCopy(copyText);
+    if (resource === 'gac' && window.GacScout?.renderLive) {
+      if (window.GacScout.renderLive(data)) copyText = window.GacScout.copySummaryText();
+    }
+    showTwCopy(copyText, resource);
     status.textContent = resource.toUpperCase() + ' data loaded at ' + loadedAt.toLocaleTimeString() +
       (response.headers.get('X-Snapshot-Saved') === 'true'
         ? ' and saved to your private GitHub repository.'
