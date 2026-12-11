@@ -164,6 +164,22 @@ try {
     assert.equal(nodes['tw-copy-text'].value,'');
     assert.equal(nodes['private-output'].textContent, JSON.stringify(inventory,null,2));
     assert.equal(button.disabled,false);
+    const compactInventory = context.formatInventorySnapshot({inventory:{
+      unit:[{definitionId:'BOBAFETT:SEVEN_STAR',currentRarity:7,currentTier:13,relic:{currentTier:7}}],
+      material:[{id:'ability_mat_A',quantity:17}],
+      currencyItem:[{currency:1,quantity:250}],
+      unequippedMod:[], lightspeedToken:[{id:'example-token',quantity:1}]
+    }},new Date('2026-12-11T10:00:00Z'));
+    assert.match(compactInventory, /2026-12-11T10:00:00.000Z/);
+    assert.match(compactInventory, /"id":"BOBAFETT"/);
+    assert.match(compactInventory, /"relic":5/);
+    assert.match(compactInventory, /"ability_mat_A":17/);
+    context.showTwCopy(compactInventory,'inventory');
+    assert.equal(nodes['tw-copy-controls'].hidden,false);
+    assert.equal(nodes['copy-tw-snapshot'].textContent,'Copy INVENTORY snapshot');
+    await clickCopy();
+    assert.equal(clipboard,compactInventory);
+    assert.doesNotMatch(clipboard,/test-dashboard/);
     assert.ok(nodes['private-status'].textContent.includes(saved ? 'and saved to your private GitHub' : 'snapshot was not saved'));
     if (!saved) assert.ok(nodes['private-status'].textContent.includes('HTTP 401'));
   }
