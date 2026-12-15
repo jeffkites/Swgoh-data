@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-14T07:58:29Z",
+  "refreshedAt": "2026-12-15T13:59:06Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 44,
-    "4": 25
+    "4": 22
   },
   "units": [
     {
@@ -104,12 +104,14 @@
       "level": 85,
       "gear": 12,
       "relic": null,
-      "mods": 4,
+      "mods": 6,
       "modLevels": [
-        9,
-        9,
-        12,
-        9
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
       ]
     },
     {
@@ -327,7 +329,7 @@
       "id": "JAWASCAVENGER",
       "name": "Jawa Scavenger",
       "type": "Character",
-      "stars": 3,
+      "stars": 4,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -414,7 +416,7 @@
       "id": "NIGHTSISTERACOLYTE",
       "name": "Nightsister Acolyte",
       "type": "Character",
-      "stars": 5,
+      "stars": 6,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -484,6 +486,17 @@
       "level": 85,
       "gear": 13,
       "relic": 8,
+      "mods": 0,
+      "modLevels": []
+    },
+    {
+      "id": "BATCHERS3",
+      "name": "Batcher",
+      "type": "Character",
+      "stars": 2,
+      "level": 1,
+      "gear": 1,
+      "relic": null,
       "mods": 0,
       "modLevels": []
     },
@@ -821,7 +834,7 @@
       "id": "NIGHTSISTERZOMBIE",
       "name": "Nightsister Zombie",
       "type": "Character",
-      "stars": 6,
+      "stars": 7,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -1519,15 +1532,18 @@
       "id": "DARTHTALON",
       "name": "Darth Talon",
       "type": "Character",
-      "stars": 6,
+      "stars": 7,
       "level": 85,
       "gear": 13,
       "relic": 5,
-      "mods": 3,
+      "mods": 6,
       "modLevels": [
-        9,
-        12,
-        12
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
       ]
     },
     {
@@ -1847,12 +1863,13 @@
       "level": 85,
       "gear": 12,
       "relic": null,
-      "mods": 5,
+      "mods": 6,
       "modLevels": [
-        9,
         15,
-        12,
-        6,
+        15,
+        15,
+        15,
+        15,
         15
       ]
     },
@@ -2058,7 +2075,7 @@
       "id": "DARTHSIDIOUS",
       "name": "Darth Sidious",
       "type": "Character",
-      "stars": 6,
+      "stars": 7,
       "level": 85,
       "gear": 13,
       "relic": 1,
@@ -2171,6 +2188,17 @@
         15,
         15
       ]
+    },
+    {
+      "id": "VADERDUELSEND",
+      "name": "Darth Vader (Duel's End)",
+      "type": "Character",
+      "stars": 2,
+      "level": 1,
+      "gear": 1,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
     },
     {
       "id": "DEATHTROOPERPERIDEA",
@@ -2518,7 +2546,7 @@
       "id": "CORUSCANTUNDERWORLDPOLICE",
       "name": "Coruscant Underworld Police",
       "type": "Character",
-      "stars": 1,
+      "stars": 2,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -2651,7 +2679,7 @@
       "id": "NIGHTSISTERINITIATE",
       "name": "Nightsister Initiate",
       "type": "Character",
-      "stars": 5,
+      "stars": 6,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -2712,12 +2740,14 @@
       "level": 85,
       "gear": 13,
       "relic": 0,
-      "mods": 4,
+      "mods": 6,
       "modLevels": [
-        9,
-        1,
-        12,
-        12
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
       ]
     },
     {
@@ -2783,6 +2813,17 @@
       ]
     },
     {
+      "id": "STARKILLER",
+      "name": "Starkiller",
+      "type": "Character",
+      "stars": 7,
+      "level": 85,
+      "gear": 8,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
+    },
+    {
       "id": "LOBOT",
       "name": "Lobot",
       "type": "Character",
@@ -2798,7 +2839,7 @@
       "name": "Edrio Two Tubes",
       "type": "Character",
       "stars": 5,
-      "level": 55,
+      "level": 57,
       "gear": 8,
       "relic": null,
       "mods": 0,
@@ -2902,7 +2943,7 @@
       "id": "EETHKOTH",
       "name": "Eeth Koth",
       "type": "Character",
-      "stars": 2,
+      "stars": 3,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -3303,7 +3344,7 @@
       "id": "CHIEFNEBIT",
       "name": "Chief Nebit",
       "type": "Character",
-      "stars": 4,
+      "stars": 5,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -3314,7 +3355,7 @@
       "id": "TUSKENSHAMAN",
       "name": "Tusken Shaman",
       "type": "Character",
-      "stars": 2,
+      "stars": 3,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -3387,7 +3428,7 @@
       "id": "YODACHEWBACCA",
       "name": "Yoda & Chewie",
       "type": "Character",
-      "stars": 3,
+      "stars": 4,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -3734,7 +3775,7 @@
       "name": "Moroff",
       "type": "Character",
       "stars": 5,
-      "level": 55,
+      "level": 57,
       "gear": 8,
       "relic": null,
       "mods": 0,
@@ -3744,7 +3785,7 @@
       "id": "DATHCHA",
       "name": "Dathcha",
       "type": "Character",
-      "stars": 6,
+      "stars": 7,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -3869,7 +3910,7 @@
       "id": "SITHASSASSIN",
       "name": "Sith Assassin",
       "type": "Character",
-      "stars": 3,
+      "stars": 4,
       "level": 1,
       "gear": 2,
       "relic": null,
@@ -4185,10 +4226,10 @@
       "relic": 6,
       "mods": 6,
       "modLevels": [
-        12,
         15,
-        9,
-        9,
+        15,
+        15,
+        15,
         15,
         15
       ]
