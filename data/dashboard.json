@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-15T13:59:06Z",
+  "refreshedAt": "2026-12-16T08:37:28Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 44,
-    "4": 22
+    "4": 47
   },
   "units": [
     {
@@ -762,6 +762,17 @@
       "modLevels": []
     },
     {
+      "id": "MERRIN",
+      "name": "Merrin",
+      "type": "Character",
+      "stars": 6,
+      "level": 85,
+      "gear": 13,
+      "relic": 5,
+      "mods": 0,
+      "modLevels": []
+    },
+    {
       "id": "EIGHTHBROTHER",
       "name": "Eighth Brother",
       "type": "Character",
@@ -835,9 +846,9 @@
       "name": "Nightsister Zombie",
       "type": "Character",
       "stars": 7,
-      "level": 1,
-      "gear": 1,
-      "relic": null,
+      "level": 85,
+      "gear": 13,
+      "relic": 5,
       "mods": 0,
       "modLevels": []
     },
@@ -2249,6 +2260,17 @@
         9,
         15
       ]
+    },
+    {
+      "id": "GENERALMERRICK",
+      "name": "General Merrick",
+      "type": "Character",
+      "stars": 4,
+      "level": 55,
+      "gear": 8,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
     },
     {
       "id": "THEMANDALORIAN",
