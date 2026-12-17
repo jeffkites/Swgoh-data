@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-17T00:09:25Z",
+  "refreshedAt": "2026-12-17T22:08:36Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 44,
-    "4": 23
+    "4": 29
   },
   "units": [
     {
@@ -303,7 +303,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 7,
+      "relic": 8,
       "mods": 6,
       "modLevels": [
         15,
@@ -539,7 +539,7 @@
       "id": "ARC170REX",
       "name": "Rex's ARC-170",
       "type": "Ship",
-      "stars": 3,
+      "stars": 4,
       "level": 85,
       "gear": null,
       "relic": null,
@@ -558,13 +558,24 @@
       "modLevels": null
     },
     {
+      "id": "BOKATAN",
+      "name": "Bo-Katan Kryze",
+      "type": "Character",
+      "stars": 7,
+      "level": 85,
+      "gear": 13,
+      "relic": 8,
+      "mods": 0,
+      "modLevels": []
+    },
+    {
       "id": "MAGNAGUARD",
       "name": "IG-100 MagnaGuard",
       "type": "Character",
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 7,
+      "relic": 8,
       "mods": 6,
       "modLevels": [
         9,
@@ -629,7 +640,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 0,
+      "relic": 8,
       "mods": 6,
       "modLevels": [
         15,
@@ -1278,7 +1289,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 7,
+      "relic": 8,
       "mods": 4,
       "modLevels": [
         15,
@@ -1378,7 +1389,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 5,
+      "relic": 8,
       "mods": 2,
       "modLevels": [
         15,
@@ -2590,7 +2601,7 @@
       "id": "ITHANO",
       "name": "Captain Ithano",
       "type": "Character",
-      "stars": 3,
+      "stars": 4,
       "level": 85,
       "gear": 8,
       "relic": null,
@@ -2661,8 +2672,8 @@
       "type": "Character",
       "stars": 7,
       "level": 85,
-      "gear": 8,
-      "relic": null,
+      "gear": 13,
+      "relic": 8,
       "mods": 5,
       "modLevels": [
         1,
@@ -2740,7 +2751,7 @@
       "id": "EMPERORSSHUTTLE",
       "name": "Emperor's Shuttle",
       "type": "Ship",
-      "stars": 2,
+      "stars": 3,
       "level": 1,
       "gear": null,
       "relic": null,
@@ -2872,7 +2883,7 @@
       "name": "Edrio Two Tubes",
       "type": "Character",
       "stars": 5,
-      "level": 57,
+      "level": 59,
       "gear": 8,
       "relic": null,
       "mods": 0,
@@ -3021,6 +3032,17 @@
       "modLevels": null
     },
     {
+      "id": "OMEGAS3",
+      "name": "Omega (Fugitive)",
+      "type": "Character",
+      "stars": 2,
+      "level": 1,
+      "gear": 1,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
+    },
+    {
       "id": "NINTHSISTER",
       "name": "Ninth Sister",
       "type": "Character",
@@ -3085,7 +3107,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 7,
+      "relic": 8,
       "mods": 6,
       "modLevels": [
         15,
@@ -3640,6 +3662,17 @@
       ]
     },
     {
+      "id": "WATTAMBOR",
+      "name": "Wat Tambor",
+      "type": "Character",
+      "stars": 7,
+      "level": 85,
+      "gear": 13,
+      "relic": 8,
+      "mods": 0,
+      "modLevels": []
+    },
+    {
       "id": "WEDGEANTILLES",
       "name": "Wedge Antilles",
       "type": "Character",
@@ -3792,7 +3825,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 0,
+      "relic": 8,
       "mods": 6,
       "modLevels": [
         12,
@@ -3808,7 +3841,7 @@
       "name": "Moroff",
       "type": "Character",
       "stars": 5,
-      "level": 57,
+      "level": 59,
       "gear": 8,
       "relic": null,
       "mods": 0,
@@ -4177,10 +4210,10 @@
       "id": "AAYLASECURA",
       "name": "Aayla Secura",
       "type": "Character",
-      "stars": 2,
-      "level": 1,
-      "gear": 1,
-      "relic": null,
+      "stars": 7,
+      "level": 85,
+      "gear": 13,
+      "relic": 8,
       "mods": 0,
       "modLevels": []
     },
@@ -4310,7 +4343,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 5,
+      "relic": 8,
       "mods": 1,
       "modLevels": [
         15
@@ -4355,7 +4388,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 1,
+      "relic": 8,
       "mods": 6,
       "modLevels": [
         15,
@@ -4384,7 +4417,7 @@
       "stars": 7,
       "level": 85,
       "gear": 13,
-      "relic": 7,
+      "relic": 8,
       "mods": 0,
       "modLevels": []
     },
