@@ -1,7 +1,7 @@
 {
   "versions": {
-    "latestGamedataVersion": "0.41.1:u2jN6QwBRbOQ6pG9gTnhpg",
-    "latestLocalizationBundleVersion": "PFOk6Qj-QNiwaxJXJGXh0A"
+    "latestGamedataVersion": "0.41.1:HdwLXnhHTQe6QiaNjrzxkA",
+    "latestLocalizationBundleVersion": "uevEihx-QJ2RxNJ471QnuQ"
   },
   "units": {
     "BADBATCHECHO": {
@@ -7985,7 +7985,8 @@
         "release_era_09_myths",
         "any_obtainable",
         "affiliation_lukes",
-        "raid_droiddestruction_allowed"
+        "raid_droiddestruction_allowed",
+        "ls_unaligned_force_user"
       ]
     },
     "XWINGBLACKONE": {
