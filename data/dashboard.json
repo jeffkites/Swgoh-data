@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-18T22:02:57Z",
+  "refreshedAt": "2026-12-19T21:23:17Z",
   "source": "SWGoH Comlink",
   "arena": {
-    "2": 44,
-    "4": 35
+    "2": 47,
+    "4": 27
   },
   "units": [
     {
@@ -89,7 +89,7 @@
       "id": "BARRISSOFFEE",
       "name": "Barriss Offee",
       "type": "Character",
-      "stars": 5,
+      "stars": 6,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -1140,7 +1140,7 @@
       "id": "KITFISTO",
       "name": "Kit Fisto",
       "type": "Character",
-      "stars": 4,
+      "stars": 5,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -2959,7 +2959,7 @@
       "modLevels": [
         15,
         15,
-        9,
+        15,
         15,
         15,
         15
@@ -3852,8 +3852,8 @@
       "name": "Moroff",
       "type": "Character",
       "stars": 5,
-      "level": 59,
-      "gear": 8,
+      "level": 67,
+      "gear": 9,
       "relic": null,
       "mods": 0,
       "modLevels": []
