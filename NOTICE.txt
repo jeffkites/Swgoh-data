@@ -1,5 +1,5 @@
 Mechanics facts normalized by the Swgoh-data project from swgoh-utils/gamedata.
-https://github.com/swgoh-utils/gamedata/tree/9cf85f6d411e033cbc91450fbb63afe16c3dc9dc
+https://github.com/swgoh-utils/gamedata/tree/05b792162c8ac38352f8e0c74dff23e458fff5c4
 The upstream repository includes the accompanying GNU GPL version 3.
 Normalization source: https://github.com/jeffkites/Swgoh-data/tree/main/scripts/mechanics
 Game names and third-party material retain their respective rights. This project is not endorsed by or affiliated with EA or its licensors.
