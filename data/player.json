@@ -74636,8 +74636,8 @@
       "id": "OxIiiAo6QJSH8kjwS710-A",
       "definitionId": "EDRIOTWOTUBES:FIVE_STAR",
       "currentRarity": 5,
-      "currentLevel": 69,
-      "currentXp": 317025,
+      "currentLevel": 71,
+      "currentXp": 364025,
       "promotionRecipeReference": "",
       "unitStat": null,
       "currentTier": 9,
@@ -113063,22 +113063,22 @@
   ],
   "profileStat": [
     {
-      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
+      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
       "versionKey": "NULL",
-      "value": "117",
-      "index": 19
+      "value": "8393",
+      "index": 8
     },
     {
-      "nameKey": "STAT_SEASON_BEST_RANK_NAME",
+      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
       "versionKey": "NULL",
-      "value": "22097606739127",
-      "index": 21
+      "value": "67",
+      "index": 4
     },
     {
-      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
+      "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
       "versionKey": "NULL",
-      "value": "17",
-      "index": 10
+      "value": "1856",
+      "index": 9
     },
     {
       "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
@@ -113087,40 +113087,34 @@
       "index": 16
     },
     {
+      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "17",
+      "index": 10
+    },
+    {
+      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "56292",
+      "index": 11
+    },
+    {
       "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
       "versionKey": "NULL",
       "value": "9",
       "index": 18
     },
     {
-      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
+      "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
       "versionKey": "NULL",
-      "value": "4806945",
-      "index": 2
+      "value": "9",
+      "index": 12
     },
     {
-      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
+      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
       "versionKey": "NULL",
-      "value": "8305",
-      "index": 8
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "56134",
-      "index": 11
-    },
-    {
-      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
-      "versionKey": "NULL",
-      "value": "18",
-      "index": 17
-    },
-    {
-      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
-      "versionKey": "NULL",
-      "value": "117",
-      "index": 14
+      "value": "46",
+      "index": 15
     },
     {
       "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
@@ -113135,22 +113129,22 @@
       "index": 20
     },
     {
-      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "67",
-      "index": 4
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
-      "versionKey": "NULL",
-      "value": "9",
-      "index": 12
-    },
-    {
       "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
       "versionKey": "NULL",
       "value": "3172298",
       "index": 3
+    },
+    {
+      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
+      "versionKey": "NULL",
+      "value": "117",
+      "index": 14
+    },
+    {
+      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "4806945",
+      "index": 2
     },
     {
       "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
@@ -113165,10 +113159,10 @@
       "index": 106
     },
     {
-      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
+      "nameKey": "STAT_SEASON_BEST_RANK_NAME",
       "versionKey": "NULL",
-      "value": "46",
-      "index": 15
+      "value": "22097606739127",
+      "index": 21
     },
     {
       "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
@@ -113177,22 +113171,28 @@
       "index": 5
     },
     {
-      "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
+      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
       "versionKey": "NULL",
-      "value": "1844",
-      "index": 9
+      "value": "18",
+      "index": 17
+    },
+    {
+      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
+      "versionKey": "NULL",
+      "value": "117",
+      "index": 19
     },
     {
       "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
       "versionKey": "NULL",
-      "value": "15553",
+      "value": "15690",
       "index": 7
     }
   ],
   "pvpProfile": [
     {
       "tab": 2,
-      "rank": 39,
+      "rank": 49,
       "squad": {
         "cell": [
           {
@@ -113328,7 +113328,7 @@
     },
     {
       "tab": 4,
-      "rank": 29,
+      "rank": 101,
       "squad": {
         "cell": [
           {
@@ -114061,7 +114061,7 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 11
+          "level": 12
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
@@ -114085,7 +114085,7 @@
         }
       ],
       "unitBaseId": "EDRIOTWOTUBES",
-      "eraLevel": 77,
+      "eraLevel": 78,
       "appliedOverchargePoints": 0
     },
     {
@@ -114556,7 +114556,7 @@
   },
   "guildTypeId": "NORMAL",
   "localTimeZoneOffsetMinutes": 600,
-  "lastActivityTime": "1798149567000",
+  "lastActivityTime": "1798234323000",
   "selectedPlayerPortrait": {
     "id": "PLAYERPORTRAIT_CANTINAKEEPER"
   },
@@ -114571,9 +114571,9 @@
     }
   },
   "nucleusId": "1000703366225",
-  "loanedUnitEraLevel": 76,
+  "loanedUnitEraLevel": 77,
   "eraArenaProfile": {
-    "previousDayRank": 81,
+    "previousDayRank": 51,
     "previousDaySquad": {
       "cell": [
         {
@@ -115539,11 +115539,11 @@
       "squadType": 1,
       "targetingSetId": "",
       "expireTime": "0",
-      "lastSaveTime": "1798153142826",
+      "lastSaveTime": "1798239523255",
       "supportInheritFromDefinitionId": "",
       "datacron": null
     }
   },
-  "overchargePoints": 265,
+  "overchargePoints": 270,
   "eraStatusId": "ERA11_ROGUEONE"
 }

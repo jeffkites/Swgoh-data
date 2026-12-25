@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-24T22:59:03Z",
+  "refreshedAt": "2026-12-25T22:58:43Z",
   "source": "SWGoH Comlink",
   "arena": {
-    "2": 39,
-    "4": 29
+    "2": 49,
+    "4": 101
   },
   "units": [
     {
@@ -2896,7 +2896,7 @@
       "name": "Edrio Two Tubes",
       "type": "Character",
       "stars": 5,
-      "level": 69,
+      "level": 71,
       "gear": 9,
       "relic": null,
       "mods": 0,
