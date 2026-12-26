@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-25T22:58:43Z",
+  "refreshedAt": "2026-12-26T21:54:31Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 49,
-    "4": 101
+    "4": 75
   },
   "units": [
     {
@@ -1153,7 +1153,7 @@
       "id": "GREATMOTHERS",
       "name": "Great Mothers",
       "type": "Character",
-      "stars": 6,
+      "stars": 7,
       "level": 85,
       "gear": 13,
       "relic": 5,
@@ -1739,8 +1739,8 @@
       "name": "Captain Han Solo",
       "type": "Character",
       "stars": 2,
-      "level": 1,
-      "gear": 1,
+      "level": 85,
+      "gear": 7,
       "relic": null,
       "mods": 0,
       "modLevels": []
@@ -1841,7 +1841,7 @@
       "modLevels": [
         15,
         15,
-        12,
+        15,
         15,
         15,
         15
@@ -2004,6 +2004,17 @@
         15,
         15
       ]
+    },
+    {
+      "id": "MARROK",
+      "name": "Marrok",
+      "type": "Character",
+      "stars": 2,
+      "level": 1,
+      "gear": 1,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
     },
     {
       "id": "BAZEMALBUS",
@@ -2268,7 +2279,7 @@
       "id": "ARMORER",
       "name": "The Armorer",
       "type": "Character",
-      "stars": 4,
+      "stars": 5,
       "level": 85,
       "gear": 13,
       "relic": 1,
@@ -2301,8 +2312,8 @@
       "name": "General Merrick",
       "type": "Character",
       "stars": 5,
-      "level": 61,
-      "gear": 8,
+      "level": 69,
+      "gear": 9,
       "relic": null,
       "mods": 0,
       "modLevels": []
@@ -2397,11 +2408,11 @@
       "relic": 5,
       "mods": 6,
       "modLevels": [
-        12,
-        12,
-        12,
-        12,
-        12,
+        15,
+        15,
+        15,
+        15,
+        15,
         15
       ]
     },
@@ -2896,7 +2907,7 @@
       "name": "Edrio Two Tubes",
       "type": "Character",
       "stars": 5,
-      "level": 71,
+      "level": 73,
       "gear": 9,
       "relic": null,
       "mods": 0,
@@ -3640,8 +3651,8 @@
       "name": "Rebel Officer Leia Organa",
       "type": "Character",
       "stars": 4,
-      "level": 1,
-      "gear": 1,
+      "level": 85,
+      "gear": 10,
       "relic": null,
       "mods": 0,
       "modLevels": []
@@ -3744,15 +3755,8 @@
       "level": 85,
       "gear": 13,
       "relic": 5,
-      "mods": 6,
-      "modLevels": [
-        15,
-        15,
-        15,
-        15,
-        15,
-        15
-      ]
+      "mods": 0,
+      "modLevels": []
     },
     {
       "id": "DEATHTROOPER",
@@ -3891,7 +3895,7 @@
       "name": "Moroff",
       "type": "Character",
       "stars": 5,
-      "level": 69,
+      "level": 75,
       "gear": 9,
       "relic": null,
       "mods": 0,
