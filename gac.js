@@ -79,6 +79,9 @@
 
   function renderSummary(value, fromLive = false) {
     latest = value;
+    $('gac-copy-text').value = '';
+    $('gac-copy-text').hidden = true;
+    $('gac-copy-status').textContent = '';
     const opponent = value.opponent || {};
     $('gac-opponent-name').textContent = opponent.name || 'Opponent unknown';
     $('gac-round').textContent = 'Round ' + (value.round ?? '?') +
@@ -105,23 +108,35 @@
   function compactLive(data) {
     const root = data?.data?.gacData || data?.gacData;
     if (!root) return null;
-    const match = root.matchStatus?.[0] || {};
+    const match = (root.matchStatus || []).find(m =>
+      root.currentMatchId != null && m.matchId != null &&
+      String(m.matchId) === String(root.currentMatchId));
+    if (!match) return null;
     const baseId = id => String(id || '').split(':')[0];
     const teams = raw => (raw?.duelStatus || []).map(zone => ({
-      id: zone.zoneStatus?.zoneId, score: zone.zoneStatus?.score,
+      id: zone.zoneStatus?.zoneId, state: zone.zoneStatus?.zoneState, score: zone.zoneStatus?.score,
       attemptCompleted: zone.zoneAttemptCompleted,
       squads: (zone.warSquad || []).map(squad => ({
-        status: squad.squadStatus, successfulDefends: squad.successfulDefends,
+        status: squad.squadStatus, successfulDefends: squad.successfulDefends, power: squad.power,
         datacronId: squad.squad?.datacron?.id,
         units: (squad.squad?.cell || []).map(cell => ({
           id: baseId(cell.unitDefId || cell.unitBaseId),
           gear: cell.unitBattleStat?.tier || 1,
-          relic: Math.max(0, Number(cell.unitBattleStat?.unitRelicTier || 2) - 2)
+          relic: Math.max(0, Number(cell.unitBattleStat?.unitRelicTier || 2) - 2),
+          healthPct: cell.unitState?.healthPercent ?? null,
+          protectionPct: cell.unitState?.shieldPercent ?? null,
+          turnPct: cell.unitState?.turnPercent ?? null
         }))
       }))
     }));
+    const occupied = new Map((root.playerStatus?.unitStatus || []).map(u => [u.unitId, u.deployedZoneId]));
     return {
       sourceFetchedAt: new Date().toISOString(), phase: match.matchState,
+      roster: (root.playerStatus?.tournamentRoster || []).map(u => ({
+        id: baseId(u.unitDefId), gear: u.tier,
+        relic: Math.max(0, Number(u.unitRelicTier || 2) - 2),
+        deployedZone: occupied.get(u.unitId) || null
+      })),
       round: match.currentRound, matchEndsAt: Number(root.currentMatchEndTime),
       opponent: { name: match.opponent?.name, guild: match.opponent?.guildName, allyCode: match.opponent?.allyCode },
       home: {zones: teams(match.homeStatus)}, away: {zones: teams(match.awayStatus)}
@@ -130,7 +145,16 @@
 
   function renderLive(data) {
     const summary = compactLive(data);
-    if (summary) renderSummary(summary, true);
+    if (summary) {
+      renderSummary(summary, true);
+      return true;
+    }
+    latest = null;
+    $('gac-copy-text').value = '';
+    $('gac-copy-text').hidden = true;
+    $('gac-copy-status').textContent = '';
+    $('gac-loading').textContent = 'Current match not identified. No fresh GAC summary available to copy.';
+    return false;
   }
 
   function loadNotes() {
@@ -190,33 +214,63 @@
     localStorage.setItem(notesKey(code), $('gac-scout-notes').value.slice(0, 16000));
     $('gac-notes-status').textContent = 'Scouting notes saved on this device only; not synced to GitHub.';
   });
-  $('gac-copy').addEventListener('click', async () => {
-    if (!latest) {
-      $('gac-loading').textContent = 'Load your GAC snapshot first.';
-      return;
-    }
+  function copySummaryText() {
+    if (!latest) return '';
     const code = normalizeCode($('gac-opp-code').value);
-    const describe = (name, zones) => (zones || []).map(z =>
-      String(z.id || '') + ': ' + (z.squads || []).map(s =>
-        (s.units || []).map(unitLabel).join(' / ') +
-        (s.status === 3 ? ' [defeated]' : '')).join('; ')).join('\n');
-    const text = [
-      'GAC snapshot ' + humanDate(latest.sourceFetchedAt),
+    const describeUnit = unit => {
+      const state = [];
+      if (unit.healthPct != null && Number(unit.healthPct) < 100) state.push('HP ' + unit.healthPct + '%');
+      if (unit.protectionPct != null && Number(unit.protectionPct) < 100) state.push('prot ' + unit.protectionPct + '%');
+      if (unit.turnPct != null && Number(unit.turnPct) > 0) state.push('TM ' + unit.turnPct + '%');
+      return unitLabel(unit) + (state.length ? ' [' + state.join(', ') + ']' : '');
+    };
+    const describe = zones => (zones || []).map(z =>
+      String(z.id || '') + ' | state ' + (z.state ?? '?') + ' | score ' + (z.score ?? '?') + '\n' +
+      ((z.squads || []).map(s =>
+        '- ' + (s.units || []).map(describeUnit).join(' / ') +
+        (s.status === 3 ? ' [defeated]' : '') +
+        (s.successfulDefends ? ' | holds ' + s.successfulDefends : '') +
+        (s.datacronId ? ' | datacron ' + s.datacronId : '')).join('\n') || 'No squads reported')
+    ).join('\n') || 'No zones reported';
+    const defenders = new Set((latest.home?.zones || []).flatMap(z => (z.squads || []).flatMap(s => (s.units || []).map(u => u.id))));
+    const deployed = (latest.roster || []).filter(u => u.deployedZone);
+    const spent = deployed.filter(u => !defenders.has(u.id));
+    return [
+      'GAC snapshot ' + humanDate(latest.sourceFetchedAt) + ' (' + (latest.sourceFetchedAt || 'unknown UTC') + ')',
       'Opponent: ' + (latest.opponent?.name || 'Unknown') + (codeIsValid(code) ? ' · ally code ' + code : ''),
       'Round ' + (latest.round ?? '?') + ' phase ' + (latest.phase ?? '?'),
-      'Opponent zones (observed):\n' + describe('', latest.away?.zones),
-      'My defence:\n' + describe('', latest.home?.zones),
+      'Opponent zones (observed):\n' + describe(latest.away?.zones),
+      'My defence:\n' + describe(latest.home?.zones),
+      'Other deployed units (reported; may be spent on attack):\n' +
+        (latest.roster?.length ? spent.map(unitLabel).join(', ') || 'None reported' : 'Unknown — roster not included'),
       'External scouting notes (unverified):\n' + $('gac-scout-notes').value
     ].join('\n\n');
+  }
+
+  $('gac-copy').addEventListener('click', async () => {
+    const text = copySummaryText();
+    const status = $('gac-copy-status');
+    const field = $('gac-copy-text');
+    if (!text) {
+      status.textContent = 'Load your GAC snapshot first.';
+      return;
+    }
+    field.value = text;
     try {
       await navigator.clipboard.writeText(text);
-      $('gac-loading').textContent = 'GAC scouting summary copied for ChatGPT.';
+      if (field.value !== text) return;
+      field.hidden = true;
+      status.textContent = 'GAC summary copied. Paste into ChatGPT.';
     } catch {
-      $('gac-loading').textContent = 'Clipboard unavailable. Use a supported browser or copy the visible details.';
+      if (field.value !== text) return;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = 'Copy the selected text, then paste it into ChatGPT.';
     }
   });
   fetch('data/unit-catalog.json').then(r => r.ok ? r.json() : null)
     .then(data => {names = data?.units || {}; if (latest) renderSummary(latest);}).catch(() => {});
   setLinks();
-  window.GacScout = {renderLive, loadSavedGac};
+  window.GacScout = {renderLive, loadSavedGac, copySummaryText};
 })();

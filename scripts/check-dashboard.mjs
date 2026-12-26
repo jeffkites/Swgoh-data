@@ -159,8 +159,32 @@ try {
   await page.locator('#gac-scout-notes').fill('Hera appears frequently in recent 3v3 defences');
   await page.locator('#gac-save-notes').click();
   assert.ok((await page.locator('#gac-notes-status').innerText()).includes('saved on this device'));
+  // Force the mobile-friendly fallback even where the browser has no clipboard.
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+    configurable:true, value:{writeText:async () => {throw Error('Clipboard denied');}}
+  }));
+  await page.locator('#gac-copy').click();
+  await page.waitForFunction(() => !document.querySelector('#gac-copy-text').hidden);
+  const copiedGac = await page.locator('#gac-copy-text').inputValue();
+  assert.match(copiedGac, /Test Opponent/);
+  assert.match(copiedGac, /Darth Traya/);
+  assert.doesNotMatch(copiedGac, /local-test-token/);
+  // Live payload has older match first: select by the current ID, not array order.
+  const live = {gacData:{currentMatchId:2,matchStatus:[
+    {matchId:1,opponent:{name:'Old Opponent'}},
+    {matchId:2,opponent:{name:'Current Opponent'},matchState:2,currentRound:2,
+      homeStatus:{duelStatus:[]},awayStatus:{duelStatus:[]}}
+  ]}};
+  const current = await page.evaluate(data => {
+    window.GacScout.renderLive(data);
+    return window.GacScout.copySummaryText();
+  }, live);
+  assert.match(current, /Current Opponent/);
+  assert.doesNotMatch(current, /Old Opponent/);
+  await page.evaluate(() => window.GacScout.renderLive({gacData:{currentMatchId:3,matchStatus:[]}}));
+  assert.equal(await page.evaluate(() => window.GacScout.copySummaryText()), '');
   assert.deepEqual(errors, []);
-  console.log('PASS: GAC scouting summary, opponent links, predicted/observed separation and notes.');
+  console.log('PASS: GAC scouting summary, current match selection, clipboard fallback and notes.');
   await page.screenshot({path:'dashboard-desktop.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
   await page.locator('[data-tab="squads-5v5"]').click();
