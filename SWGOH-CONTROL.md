@@ -2,6 +2,14 @@
 
 Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH character database across Codex, Google Antigravity, and Claude.
 
+## 11 December 2026 — Private data copy controls
+
+Claim: ChatGPT / `fix/private-copy-controls`. Scope: dashboard HTML, app.js, gac.js and focused dashboard/private-data tests. Improve the existing GAC copy fallback and add inventory/GAC copy controls to the Private data tab while preserving TW. Keep all authentication, private repository and Worker routes unchanged. No deployment without approval. Verify current GAC match selection and copy only the loaded snapshot. M6 and combat-engine work remain separate.
+
+**Existing retrieval protocol — follow before asking Jeff to copy data:** use the authenticated GitHub connector to read `jeffkites/swgoh-private-data` on main: `data/gac-summary.json`, `data/tw-summary.json`, or `data/inventory-summary.json`. Check `sourceFetchedAt`, current match/round and reported deployment state. Public `Swgoh-data/data/refresh.json` is roster freshness only. The browser Worker saves private snapshots; its dashboard token is not required for connector reads. Copy controls are a fallback, not the normal retrieval path. On 11 December direct connector retrieval verified GAC at 10:41:13Z. Do not publish private data or credentials.
+
+Copy-control handoff: changes committed on this branch in app.js, gac.js, index.html and focused tests. JS syntax checked; full browser/CI checks pending. No merge or deployment.
+
 ## M8 — Opponent scouting (6 December 2026)
 
 Claim: ChatGPT / feature/opponent-scouting. Separate public Comlink snapshot, compact API route, CI and documentation; only parameterize account validation in the existing normalizer, no stat arithmetic changes. Do not overwrite personal snapshots or M6 changes. Owner requested integration and push. Implementation: separate refresh workflow and API, account guard parameterization, tests, OpenAPI, request for 845941874. PR checks passed; static publication verified; dynamic smoke pending. Guild lookup requires seed ally code; raw skill tiers and manual opening-order bonuses only.

@@ -94,6 +94,8 @@ header>div.header-actions{display:flex;flex-direction:column;align-items:stretch
 <div class="private-controls"><button type="button" id="gac-load">Load saved GAC</button><button type="button" id="gac-refresh">Refresh GAC from game</button><button type="button" id="gac-copy">Copy to ChatGPT</button></div>
 <p class="muted plan-note">To use these buttons, autofill your existing access key under <strong>Private data</strong>. Only current visible teams are treated as confirmed. After refresh, the GitHub summary updates separately.</p>
 <p id="gac-loading" class="muted" role="status" aria-live="polite">Load the latest GAC snapshot to view the current opponent.</p>
+<p id="gac-copy-status" class="muted" role="status" aria-live="polite"></p>
+<textarea id="gac-copy-text" class="private-output private-copy-text" aria-label="GAC snapshot text" readonly hidden></textarea>
 <div class="gac-overview">
 <div class="gac-info"><span class="muted">Opponent</span><h3 id="gac-opponent-name">Not loaded</h3><p id="gac-guild" class="muted"></p></div>
 <div class="gac-info"><span class="muted">Round and phase</span><h3 id="gac-round">—</h3><p id="gac-end" class="muted"></p></div>
@@ -125,7 +127,7 @@ header>div.header-actions{display:flex;flex-direction:column;align-items:stretch
 <button id="copy-tw-snapshot" type="button">Copy TW snapshot</button>
 <span id="tw-copy-status" class="muted" role="status"></span>
 </div>
-<textarea id="tw-copy-text" class="private-output private-copy-text" aria-label="Territory War snapshot text" readonly hidden></textarea>
+<textarea id="tw-copy-text" class="private-output private-copy-text" aria-label="Private game snapshot text" readonly hidden></textarea>
 <pre id="private-output" class="private-output" aria-label="Private API response">No private data loaded.</pre>
 </section>
 <section class="panel tab-panel" role="tabpanel" tabindex="0" id="roster" aria-labelledby="tab-roster" hidden><h2>Roster</h2><p class="muted">Your characters and ships. Search by name and sort by upgrade level. <a href="./modding/">Open your equipped stats and squad speed comparison</a>.</p>
@@ -135,5 +137,5 @@ header>div.header-actions{display:flex;flex-direction:column;align-items:stretch
 </section><footer>Public roster snapshot · Updated daily. “Refresh from game” requests a public roster refresh without a password, subject to anti-abuse limits, and checks for new roster data. If the Worker has not been configured yet, use the <a href="https://github.com/jeffkites/Swgoh-data/actions/workflows/refresh-player.yml">manual GitHub fallback</a>.</footer>
 </main>
 <script src="squads.js" defer></script>
-<script src="app.js?v=20261121-gac-scout" defer></script>
-<script src="gac.js?v=20261121-gac-scout" defer></script></body></html>
+<script src="app.js?v=20261211-private-copy" defer></script>
+<script src="gac.js?v=20261211-private-copy" defer></script></body></html>
