@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-29T01:57:20Z",
+  "refreshedAt": "2026-12-29T23:42:25Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 40,
-    "4": 71
+    "4": 0
   },
   "units": [
     {
@@ -4197,6 +4197,17 @@
         15,
         15
       ]
+    },
+    {
+      "id": "GENERALDRAVEN",
+      "name": "General Draven",
+      "type": "Character",
+      "stars": 4,
+      "level": 73,
+      "gear": 9,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
     },
     {
       "id": "DARTHJARJAR",
