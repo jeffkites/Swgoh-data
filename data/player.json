@@ -11571,6 +11571,41 @@
     {
       "skill": [
         {
+          "id": "basicskill_GUNGANPHALANX",
+          "tier": 5
+        },
+        {
+          "id": "specialskill_GUNGANPHALANX01",
+          "tier": 6
+        },
+        {
+          "id": "specialskill_GUNGANPHALANX02",
+          "tier": 5
+        },
+        {
+          "id": "uniqueskill_GUNGANPHALANX01",
+          "tier": 4
+        }
+      ],
+      "equipment": [],
+      "equippedStatModOld": [],
+      "equippedStatMod": [],
+      "purchasedAbilityId": [],
+      "id": "ybBqDBvaQEOtNxV3S4aOfQ",
+      "definitionId": "GUNGANPHALANX:TWO_STAR",
+      "currentRarity": 2,
+      "currentLevel": 1,
+      "currentXp": 0,
+      "promotionRecipeReference": "",
+      "unitStat": null,
+      "currentTier": 1,
+      "relic": {
+        "currentTier": 1
+      }
+    },
+    {
+      "skill": [
+        {
           "id": "uniqueskill_TIEFIGHTERFIRSTORDER01",
           "tier": 5
         },
@@ -104854,88 +104889,10 @@
   ],
   "profileStat": [
     {
-      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
+      "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
       "versionKey": "NULL",
-      "value": "18",
-      "index": 17
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "59115",
-      "index": 11
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
-      "versionKey": "NULL",
-      "value": "9",
-      "index": 12
-    },
-    {
-      "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "79",
-      "index": 5
-    },
-    {
-      "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "1928",
-      "index": 9
-    },
-    {
-      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "8684",
-      "index": 8
-    },
-    {
-      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
-      "versionKey": "NULL",
-      "value": "117",
-      "index": 19
-    },
-    {
-      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "19",
-      "index": 10
-    },
-    {
-      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 13
-    },
-    {
-      "nameKey": "STAT_SEASON_BEST_RANK_NAME",
-      "versionKey": "NULL",
-      "value": "22097606739127",
-      "index": 21
-    },
-    {
-      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "4894612",
-      "index": 2
-    },
-    {
-      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "8090280",
-      "index": 1
-    },
-    {
-      "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
-      "versionKey": "NULL",
-      "value": "25833",
-      "index": 16
-    },
-    {
-      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "75",
-      "index": 4
+      "value": "3195668",
+      "index": 3
     },
     {
       "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
@@ -104944,10 +104901,106 @@
       "index": 18
     },
     {
-      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
+      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
       "versionKey": "NULL",
-      "value": "46",
-      "index": 15
+      "value": "19",
+      "index": 10
+    },
+    {
+      "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "1928",
+      "index": 9
+    },
+    {
+      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "8093062",
+      "index": 1
+    },
+    {
+      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
+      "versionKey": "NULL",
+      "value": "121",
+      "index": 14
+    },
+    {
+      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "59115",
+      "index": 11
+    },
+    {
+      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
+      "versionKey": "NULL",
+      "value": "121",
+      "index": 19
+    },
+    {
+      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
+      "versionKey": "NULL",
+      "value": "16217",
+      "index": 7
+    },
+    {
+      "nameKey": "STAT_SEASON_BEST_RANK_NAME",
+      "versionKey": "NULL",
+      "value": "22097606739127",
+      "index": 21
+    },
+    {
+      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
+      "versionKey": "NULL",
+      "value": "19",
+      "index": 17
+    },
+    {
+      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 13
+    },
+    {
+      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "8704",
+      "index": 8
+    },
+    {
+      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "4897394",
+      "index": 2
+    },
+    {
+      "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
+      "versionKey": "NULL",
+      "value": "26906",
+      "index": 16
+    },
+    {
+      "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
+      "versionKey": "NULL",
+      "value": "79",
+      "index": 5
+    },
+    {
+      "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 20
+    },
+    {
+      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
+      "versionKey": "NULL",
+      "value": "76",
+      "index": 4
+    },
+    {
+      "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
+      "versionKey": "NULL",
+      "value": "9",
+      "index": 12
     },
     {
       "nameKey": "STAT_PVP_BATTLES_WIN_LEGACY_NAME",
@@ -104956,28 +105009,10 @@
       "index": 106
     },
     {
-      "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
+      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
       "versionKey": "NULL",
-      "value": "3195668",
-      "index": 3
-    },
-    {
-      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
-      "versionKey": "NULL",
-      "value": "16190",
-      "index": 7
-    },
-    {
-      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
-      "versionKey": "NULL",
-      "value": "117",
-      "index": 14
-    },
-    {
-      "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 20
+      "value": "46",
+      "index": 15
     }
   ],
   "pvpProfile": [
@@ -104988,8 +105023,8 @@
         "cell": [
           {
             "crewBattleStat": [],
-            "unitId": "pzFV9PXRRKirNg8kXE1epA",
-            "unitDefId": "CAPITALMALEVOLENCE:SEVEN_STAR",
+            "unitId": "XBkAUMQuRMWkC_8FDdkwXQ",
+            "unitDefId": "CAPITALMONCALAMARICRUISER:SEVEN_STAR",
             "cellIndex": 0,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -105003,8 +105038,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "1sZFb-ouTw6U24UNvbIE9w",
-            "unitDefId": "GEONOSIANSTARFIGHTER1:SEVEN_STAR",
+            "unitId": "Qy8yq9z0Q5uh7rWPyZ1LKA",
+            "unitDefId": "UWINGROGUEONE:SEVEN_STAR",
             "cellIndex": 1,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -105018,8 +105053,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "TZ9fg1-CS3eeWZEkOrwoCw",
-            "unitDefId": "HYENABOMBER:SEVEN_STAR",
+            "unitId": "geAqGwPoSeSwv82y_cRHeQ",
+            "unitDefId": "GHOST:SEVEN_STAR",
             "cellIndex": 2,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -105033,8 +105068,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "L-vvjN4MR7iG8bowL1zjNQ",
-            "unitDefId": "VULTUREDROID:SEVEN_STAR",
+            "unitId": "5nY3B4UHQuuZCAN0vcdGpA",
+            "unitDefId": "RAVENSCLAW:SEVEN_STAR",
             "cellIndex": 3,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -105048,8 +105083,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "sc4xaNFmQCimxsMf-wou8w",
-            "unitDefId": "IG2000:SEVEN_STAR",
+            "unitId": "IRlNzMbYRjSOYxu2yjT-sg",
+            "unitDefId": "BWINGREBEL:SEVEN_STAR",
             "cellIndex": 4,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -105063,8 +105098,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "3KAm1HYnR8yWsiQuUZ1a9A",
-            "unitDefId": "GEONOSIANSTARFIGHTER3:SEVEN_STAR",
+            "unitId": "SXHe3GrAQcuKfrKYDX2kvw",
+            "unitDefId": "UWINGSCARIF:SEVEN_STAR",
             "cellIndex": 5,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -105078,8 +105113,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "_5mMBDUyTzeM9vNaCMl1og",
-            "unitDefId": "GEONOSIANSTARFIGHTER2:SEVEN_STAR",
+            "unitId": "lQb_DYvYRPqa_D6ZDKL18A",
+            "unitDefId": "XWINGRED2:SEVEN_STAR",
             "cellIndex": 6,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -105093,8 +105128,8 @@
           },
           {
             "crewBattleStat": [],
-            "unitId": "BWUU_Gm-R62okqTT_tI_Dw",
-            "unitDefId": "HOUNDSTOOTH:SEVEN_STAR",
+            "unitId": "aF9xMmCJQZ2u2HFvTXM5jg",
+            "unitDefId": "XWINGRED3:SEVEN_STAR",
             "cellIndex": 7,
             "unitBattleStat": null,
             "messageReticle": "",
@@ -105111,7 +105146,7 @@
         "squadType": 5,
         "targetingSetId": "",
         "expireTime": "0",
-        "lastSaveTime": "1798113915000",
+        "lastSaveTime": "1798786340000",
         "supportInheritFromDefinitionId": "",
         "datacron": null
       },
@@ -105119,7 +105154,7 @@
     },
     {
       "tab": 4,
-      "rank": 106,
+      "rank": 20,
       "squad": {
         "cell": [
           {
@@ -105552,12 +105587,12 @@
       "league": "BRONZIUM",
       "wins": 0,
       "losses": 0,
-      "seasonPoints": 118,
+      "seasonPoints": 1191,
       "division": 15,
       "joinTime": "1798581647000",
       "endTime": "1800914400000",
       "remove": false,
-      "rank": 12789
+      "rank": 12814
     }
   ],
   "datacron": [
@@ -106370,7 +106405,7 @@
   },
   "guildTypeId": "NORMAL",
   "localTimeZoneOffsetMinutes": 600,
-  "lastActivityTime": "1798758365000",
+  "lastActivityTime": "1798790844000",
   "selectedPlayerPortrait": {
     "id": "PLAYERPORTRAIT_CANTINAKEEPER"
   },
@@ -106392,7 +106427,7 @@
       "cell": [
         {
           "crewBattleStat": [],
-          "unitId": "ln8vgwwtTriU5sRXZcbUFw",
+          "unitId": "tovoCsjNQ3CwHmLx6UTIeA",
           "unitDefId": "SAWGERRERA:LOANED",
           "cellIndex": 0,
           "unitBattleStat": {
@@ -106556,7 +106591,7 @@
             "level": 75,
             "tier": 9,
             "unitDefId": "SAWGERRERA:LOANED",
-            "unitId": "ln8vgwwtTriU5sRXZcbUFw",
+            "unitId": "tovoCsjNQ3CwHmLx6UTIeA",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
@@ -106605,15 +106640,15 @@
             "skill": [
               {
                 "id": "basicskill_EDRIOTWOTUBES",
-                "tier": 4
+                "tier": 5
               },
               {
                 "id": "specialskill_EDRIOTWOTUBES01",
-                "tier": 4
+                "tier": 5
               },
               {
                 "id": "specialskill_EDRIOTWOTUBES02",
-                "tier": 4
+                "tier": 5
               },
               {
                 "id": "uniqueskill_EDRIOTWOTUBES01",
@@ -106642,7 +106677,7 @@
               },
               {
                 "id": "max_health_percent_speed_stat_group_01",
-                "level": 11
+                "level": 12
               },
               {
                 "id": "crit_damage_negate_percent_speed_stat_group_01",
@@ -106771,7 +106806,7 @@
                 }
               ]
             },
-            "level": 83,
+            "level": 85,
             "tier": 9,
             "unitDefId": "EDRIOTWOTUBES:FIVE_STAR",
             "unitId": "OxIiiAo6QJSH8kjwS710-A",
@@ -106781,7 +106816,7 @@
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 89
+            "eraLevel": 91
           },
           "messageReticle": "",
           "progressItem": true,
@@ -106794,7 +106829,7 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "-F0C2GfzTFuKnu4iPxKtiQ",
+          "unitId": "8cYOBBMSS3u8eZnxf9zU4w",
           "unitDefId": "ADMIRALRADDUS:LOANED",
           "cellIndex": 2,
           "unitBattleStat": {
@@ -106976,7 +107011,7 @@
             "level": 75,
             "tier": 9,
             "unitDefId": "ADMIRALRADDUS:LOANED",
-            "unitId": "-F0C2GfzTFuKnu4iPxKtiQ",
+            "unitId": "8cYOBBMSS3u8eZnxf9zU4w",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
@@ -107012,6 +107047,10 @@
               {
                 "equipmentId": "173",
                 "slot": 2
+              },
+              {
+                "equipmentId": "117",
+                "slot": 3
               }
             ],
             "skill": [
@@ -107186,7 +107225,7 @@
                 }
               ]
             },
-            "level": 77,
+            "level": 79,
             "tier": 9,
             "unitDefId": "MOROFF:FIVE_STAR",
             "unitId": "GD3DmM79TpymlhD_6Ht1UQ",
@@ -107196,7 +107235,7 @@
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 84
+            "eraLevel": 86
           },
           "messageReticle": "",
           "progressItem": true,
@@ -107209,7 +107248,7 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "K6tEEeugRpuK_7FeJrsgrw",
+          "unitId": "m194nPt2Rguwa8Va9F6KcA",
           "unitDefId": "CHIRRUTIMWE:LOANED",
           "cellIndex": 4,
           "unitBattleStat": {
@@ -107381,7 +107420,7 @@
             "level": 75,
             "tier": 9,
             "unitDefId": "CHIRRUTIMWE:LOANED",
-            "unitId": "K6tEEeugRpuK_7FeJrsgrw",
+            "unitId": "m194nPt2Rguwa8Va9F6KcA",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
@@ -107404,7 +107443,7 @@
       "squadType": 1,
       "targetingSetId": "",
       "expireTime": "0",
-      "lastSaveTime": "1798760351088",
+      "lastSaveTime": "1798790881823",
       "supportInheritFromDefinitionId": "",
       "datacron": null
     }

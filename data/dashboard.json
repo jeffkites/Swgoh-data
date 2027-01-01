@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2026-12-31T23:39:11Z",
+  "refreshedAt": "2027-01-01T08:08:01Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 31,
-    "4": 106
+    "4": 20
   },
   "units": [
     {
@@ -534,6 +534,17 @@
       "relic": null,
       "mods": null,
       "modLevels": null
+    },
+    {
+      "id": "GUNGANPHALANX",
+      "name": "Gungan Phalanx",
+      "type": "Character",
+      "stars": 2,
+      "level": 1,
+      "gear": 1,
+      "relic": null,
+      "mods": 0,
+      "modLevels": []
     },
     {
       "id": "TIEFIGHTERFIRSTORDER",
