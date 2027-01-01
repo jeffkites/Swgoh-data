@@ -6107,11 +6107,11 @@
       "skill": [
         {
           "id": "specialskill_GENERALKENOBI02",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "specialskill_GENERALKENOBI01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "uniqueskill_GENERALKENOBI01",
@@ -6123,7 +6123,7 @@
         },
         {
           "id": "basicskill_GENERALKENOBI",
-          "tier": 5
+          "tier": 6
         }
       ],
       "equipment": [],
@@ -6324,11 +6324,11 @@
           ],
           "id": "Lm5SzdNrQOiC4rVVAuKebw",
           "definitionId": "152",
-          "level": 12,
+          "level": 15,
           "tier": 2,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -6342,8 +6342,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 55,
-              "statValueDecimal": "475",
-              "unscaledDecimalValue": "4750000",
+              "statValueDecimal": "588",
+              "unscaledDecimalValue": "5880000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -6351,10 +6351,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -6881,8 +6881,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "uQZdpSZHQ8eG_zz3gaLomg",
-      "definitionId": "JAWASCAVENGER:FOUR_STAR",
-      "currentRarity": 4,
+      "definitionId": "JAWASCAVENGER:FIVE_STAR",
+      "currentRarity": 5,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -8926,14 +8926,27 @@
       "relic": null
     },
     {
-      "skill": [],
+      "skill": [
+        {
+          "id": "basicskill_NIGHTSISTERACOLYTE",
+          "tier": 5
+        },
+        {
+          "id": "specialskill_NIGHTSISTERACOLYTE01",
+          "tier": 5
+        },
+        {
+          "id": "uniqueskill_NIGHTSISTERACOLYTE01",
+          "tier": 5
+        }
+      ],
       "equipment": [],
       "equippedStatModOld": [],
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "gW9U3cKwSPmBsW4e8WdUbg",
-      "definitionId": "NIGHTSISTERACOLYTE:SIX_STAR",
-      "currentRarity": 6,
+      "definitionId": "NIGHTSISTERACOLYTE:SEVEN_STAR",
+      "currentRarity": 7,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -16733,8 +16746,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "WwkSFWBJRTSpQEUcs8oYBA",
-      "definitionId": "BADBATCHOMEGA:FOUR_STAR",
-      "currentRarity": 4,
+      "definitionId": "BADBATCHOMEGA:FIVE_STAR",
+      "currentRarity": 5,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -19275,7 +19288,7 @@
         },
         {
           "id": "specialskill_ADMIRALRADDUS02",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "specialskill_ADMIRALRADDUS01",
@@ -19283,7 +19296,7 @@
         },
         {
           "id": "basicskill_ADMIRALRADDUS",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "leaderskill_ADMIRALRADDUS",
@@ -19742,11 +19755,11 @@
           ],
           "id": "sQxp9wFHSESxy-y-N2lEbA",
           "definitionId": "154",
-          "level": 12,
+          "level": 15,
           "tier": 4,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -19760,8 +19773,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 55,
-              "statValueDecimal": "475",
-              "unscaledDecimalValue": "4750000",
+              "statValueDecimal": "588",
+              "unscaledDecimalValue": "5880000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -19769,10 +19782,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -20035,11 +20048,11 @@
       "skill": [
         {
           "id": "uniqueskill_NIGHTSISTERZOMBIE01",
-          "tier": 4
+          "tier": 6
         },
         {
           "id": "basicskill_NIGHTSISTERZOMBIE",
-          "tier": 4
+          "tier": 6
         },
         {
           "id": "specialskill_NIGHTSISTERZOMBIE01",
@@ -20047,7 +20060,7 @@
         },
         {
           "id": "uniqueskill_NIGHTSISTERZOMBIE02",
-          "tier": 4
+          "tier": 6
         }
       ],
       "equipment": [],
@@ -30869,15 +30882,15 @@
       "skill": [
         {
           "id": "uniqueskill_NIGHTSISTERSPIRIT01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "specialskill_NIGHTSISTERSPIRIT01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "basicskill_NIGHTSISTERSPIRIT",
-          "tier": 5
+          "tier": 6
         }
       ],
       "equipment": [],
@@ -37015,11 +37028,11 @@
         },
         {
           "id": "specialskill_JEDIMASTERKENOBI02",
-          "tier": 0
+          "tier": 1
         },
         {
           "id": "leaderskill_JEDIMASTERKENOBI",
-          "tier": 0
+          "tier": 1
         },
         {
           "id": "uniqueskill_JEDIMASTERKENOBI01",
@@ -37027,10 +37040,27 @@
         },
         {
           "id": "uniqueskill_GALACTICLEGEND01",
-          "tier": 0
+          "tier": 1
         }
       ],
-      "equipment": [],
+      "equipment": [
+        {
+          "equipmentId": "117",
+          "slot": 0
+        },
+        {
+          "equipmentId": "110",
+          "slot": 2
+        },
+        {
+          "equipmentId": "126",
+          "slot": 3
+        },
+        {
+          "equipmentId": "116",
+          "slot": 5
+        }
+      ],
       "equippedStatModOld": [],
       "equippedStatMod": [],
       "purchasedAbilityId": [],
@@ -48831,7 +48861,7 @@
       "skill": [
         {
           "id": "basicskill_CASSIANANDOR",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "uniqueskill_CASSIANANDOR01",
@@ -48839,11 +48869,11 @@
         },
         {
           "id": "specialskill_CASSIANANDOR01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "specialskill_CASSIANANDOR02",
-          "tier": 5
+          "tier": 6
         }
       ],
       "equipment": [],
@@ -48930,11 +48960,11 @@
           ],
           "id": "Dy7l3NzzSVyHu9QbdMUcLg",
           "definitionId": "451",
-          "level": 12,
+          "level": 15,
           "tier": 3,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -48948,8 +48978,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 48,
-              "statValueDecimal": "475",
-              "unscaledDecimalValue": "4750000",
+              "statValueDecimal": "588",
+              "unscaledDecimalValue": "5880000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -48957,10 +48987,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -49272,11 +49302,11 @@
           ],
           "id": "nsJNbIxhRgOE9kzOJi8RNQ",
           "definitionId": "454",
-          "level": 12,
+          "level": 15,
           "tier": 1,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -49290,8 +49320,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 56,
-              "statValueDecimal": "1900",
-              "unscaledDecimalValue": "19000000",
+              "statValueDecimal": "2350",
+              "unscaledDecimalValue": "23500000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -49299,10 +49329,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -50584,8 +50614,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "yQwbhGNTQSe03v0msvxpXw",
-      "definitionId": "CLONEWARSCHEWBACCA:FOUR_STAR",
-      "currentRarity": 4,
+      "definitionId": "CLONEWARSCHEWBACCA:FIVE_STAR",
+      "currentRarity": 5,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -54160,15 +54190,15 @@
       "skill": [
         {
           "id": "specialskill_HANSOLO01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "specialskill_HANSOLO02",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "basicskill_HANSOLO",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "uniqueskill_HANSOLO01",
@@ -61023,11 +61053,11 @@
           ],
           "id": "mlAHw0hzSMmDStjZUEVovA",
           "definitionId": "456",
-          "level": 12,
+          "level": 15,
           "tier": 2,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -61041,8 +61071,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 48,
-              "statValueDecimal": "475",
-              "unscaledDecimalValue": "4750000",
+              "statValueDecimal": "588",
+              "unscaledDecimalValue": "5880000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -61050,10 +61080,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -61827,8 +61857,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "zv0i24-tTA6OUI7bTxEzGQ",
-      "definitionId": "CORUSCANTUNDERWORLDPOLICE:TWO_STAR",
-      "currentRarity": 2,
+      "definitionId": "CORUSCANTUNDERWORLDPOLICE:THREE_STAR",
+      "currentRarity": 3,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -61905,8 +61935,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "vIDRpn_cTlaxlYPwi9pZOw",
-      "definitionId": "ENFYSNEST:FOUR_STAR",
-      "currentRarity": 4,
+      "definitionId": "ENFYSNEST:FIVE_STAR",
+      "currentRarity": 5,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -64050,7 +64080,7 @@
       "skill": [
         {
           "id": "basicskill_C3POLEGENDARY",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "uniqueskill_C3POLEGENDARY05",
@@ -64058,7 +64088,7 @@
         },
         {
           "id": "uniqueskill_C3POLEGENDARY04",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "uniqueskill_C3POLEGENDARY03",
@@ -64070,7 +64100,7 @@
         },
         {
           "id": "uniqueskill_C3POLEGENDARY01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "specialskill_C3POLEGENDARY01",
@@ -65552,7 +65582,7 @@
       "skill": [
         {
           "id": "specialskill_REX01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "leaderskill_REX",
@@ -65568,7 +65598,7 @@
         },
         {
           "id": "specialskill_REX02",
-          "tier": 5
+          "tier": 6
         }
       ],
       "equipment": [],
@@ -68145,8 +68175,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "kdJxWxc6SKqw3GZphMalUg",
-      "definitionId": "LOBOT:TWO_STAR",
-      "currentRarity": 2,
+      "definitionId": "LOBOT:THREE_STAR",
+      "currentRarity": 3,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -73700,8 +73730,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "eyKjBbbBSnm72GLB9S6Uxw",
-      "definitionId": "JUHANI:TWO_STAR",
-      "currentRarity": 2,
+      "definitionId": "JUHANI:FOUR_STAR",
+      "currentRarity": 4,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -82628,8 +82658,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "-RXthrshR6qv8FsbpbWqlQ",
-      "definitionId": "HOTHLEIA:FOUR_STAR",
-      "currentRarity": 4,
+      "definitionId": "HOTHLEIA:FIVE_STAR",
+      "currentRarity": 5,
       "currentLevel": 85,
       "currentXp": 883025,
       "promotionRecipeReference": "",
@@ -89775,8 +89805,8 @@
       "id": "GD3DmM79TpymlhD_6Ht1UQ",
       "definitionId": "MOROFF:FIVE_STAR",
       "currentRarity": 5,
-      "currentLevel": 83,
-      "currentXp": 785025,
+      "currentLevel": 85,
+      "currentXp": 883025,
       "promotionRecipeReference": "",
       "unitStat": null,
       "currentTier": 9,
@@ -90538,11 +90568,11 @@
       "skill": [
         {
           "id": "specialskill_JYNERSO02",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "specialskill_JYNERSO01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "leaderskill_JYNERSO",
@@ -90550,7 +90580,7 @@
         },
         {
           "id": "basicskill_JYNERSO",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "uniqueskill_JYNERSO01",
@@ -90641,11 +90671,11 @@
           ],
           "id": "V_-2R3LmRAGdZh7c50gmCw",
           "definitionId": "151",
-          "level": 12,
+          "level": 15,
           "tier": 3,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -90659,8 +90689,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 48,
-              "statValueDecimal": "475",
-              "unscaledDecimalValue": "4750000",
+              "statValueDecimal": "588",
+              "unscaledDecimalValue": "5880000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -90668,10 +90698,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -91231,11 +91261,11 @@
           ],
           "id": "PfcfG36iSLSuM5eatFWCBg",
           "definitionId": "156",
-          "level": 12,
+          "level": 15,
           "tier": 3,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -91249,8 +91279,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 18,
-              "statValueDecimal": "1950",
-              "unscaledDecimalValue": "19500000",
+              "statValueDecimal": "2400",
+              "unscaledDecimalValue": "24000000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -91258,10 +91288,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -100706,8 +100736,8 @@
       "equippedStatMod": [],
       "purchasedAbilityId": [],
       "id": "NGRASOmUSqiqi-GnmKkrfA",
-      "definitionId": "JEDIKNIGHTGUARDIAN:FIVE_STAR",
-      "currentRarity": 5,
+      "definitionId": "JEDIKNIGHTGUARDIAN:SIX_STAR",
+      "currentRarity": 6,
       "currentLevel": 1,
       "currentXp": 0,
       "promotionRecipeReference": "",
@@ -100729,7 +100759,7 @@
         },
         {
           "id": "specialskill_CADBANE01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "leaderskill_CADBANE",
@@ -100737,7 +100767,7 @@
         },
         {
           "id": "basicskill_CADBANE",
-          "tier": 5
+          "tier": 6
         }
       ],
       "equipment": [],
@@ -104154,11 +104184,11 @@
       "skill": [
         {
           "id": "specialskill_BISTAN01",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "specialskill_BISTAN02",
-          "tier": 5
+          "tier": 6
         },
         {
           "id": "uniqueskill_BISTAN01",
@@ -104166,7 +104196,7 @@
         },
         {
           "id": "basicskill_BISTAN",
-          "tier": 5
+          "tier": 6
         }
       ],
       "equipment": [],
@@ -104489,11 +104519,11 @@
           ],
           "id": "QS3GvT5WQImI_c2fMlEj5Q",
           "definitionId": "153",
-          "level": 12,
+          "level": 15,
           "tier": 5,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -104507,8 +104537,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 49,
-              "statValueDecimal": "950",
-              "unscaledDecimalValue": "9500000",
+              "statValueDecimal": "1175",
+              "unscaledDecimalValue": "11750000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -104516,10 +104546,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -104603,11 +104633,11 @@
           ],
           "id": "LB_utDLJRbCOJufrNYS-3A",
           "definitionId": "454",
-          "level": 12,
+          "level": 15,
           "tier": 1,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -104621,8 +104651,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 56,
-              "statValueDecimal": "1900",
-              "unscaledDecimalValue": "19000000",
+              "statValueDecimal": "2350",
+              "unscaledDecimalValue": "23500000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -104630,10 +104660,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -104721,11 +104751,11 @@
           ],
           "id": "u9GDr8PlS0CiiIHCbVYneA",
           "definitionId": "155",
-          "level": 12,
+          "level": 15,
           "tier": 3,
           "sellValue": {
             "currency": 1,
-            "quantity": "33800",
+            "quantity": "97200",
             "bonusQuantity": 0
           },
           "removeCost": {
@@ -104739,8 +104769,8 @@
             "unscaledRollValue": [],
             "stat": {
               "unitStatId": 56,
-              "statValueDecimal": "1900",
-              "unscaledDecimalValue": "19000000",
+              "statValueDecimal": "2350",
+              "unscaledDecimalValue": "23500000",
               "uiDisplayOverrideValue": "-1",
               "scalar": "0"
             },
@@ -104748,10 +104778,10 @@
             "statRollerBoundsMin": "0",
             "statRollerBoundsMax": "0"
           },
-          "xp": 168750,
+          "xp": 486000,
           "levelCost": {
             "currency": 1,
-            "quantity": "1150",
+            "quantity": "0",
             "bonusQuantity": 0
           },
           "bonusQuantity": 0,
@@ -104889,58 +104919,16 @@
   ],
   "profileStat": [
     {
-      "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
+      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
       "versionKey": "NULL",
-      "value": "3195668",
-      "index": 3
-    },
-    {
-      "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
-      "versionKey": "NULL",
-      "value": "9",
-      "index": 18
-    },
-    {
-      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "19",
-      "index": 10
+      "value": "77",
+      "index": 4
     },
     {
       "nameKey": "STAT_TOTAL_GALACTIC_WON_NAME_TU07_2",
       "versionKey": "NULL",
-      "value": "1928",
+      "value": "1940",
       "index": 9
-    },
-    {
-      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "8093062",
-      "index": 1
-    },
-    {
-      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
-      "versionKey": "NULL",
-      "value": "121",
-      "index": 14
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "59115",
-      "index": 11
-    },
-    {
-      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
-      "versionKey": "NULL",
-      "value": "121",
-      "index": 19
-    },
-    {
-      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
-      "versionKey": "NULL",
-      "value": "16217",
-      "index": 7
     },
     {
       "nameKey": "STAT_SEASON_BEST_RANK_NAME",
@@ -104949,28 +104937,10 @@
       "index": 21
     },
     {
-      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
+      "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
       "versionKey": "NULL",
-      "value": "19",
-      "index": 17
-    },
-    {
-      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
-      "versionKey": "NULL",
-      "value": "0",
-      "index": 13
-    },
-    {
-      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
-      "versionKey": "NULL",
-      "value": "8704",
-      "index": 8
-    },
-    {
-      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
-      "versionKey": "NULL",
-      "value": "4897394",
-      "index": 2
+      "value": "9",
+      "index": 12
     },
     {
       "nameKey": "STAT_SEASON_BANNERS_EARNED_NAME",
@@ -104979,10 +104949,76 @@
       "index": 16
     },
     {
+      "nameKey": "STAT_SEASON_UNDERSIZED_SQUAD_WINS_NAME",
+      "versionKey": "NULL",
+      "value": "9",
+      "index": 18
+    },
+    {
+      "nameKey": "STAT_CHARACTER_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "4922717",
+      "index": 2
+    },
+    {
+      "nameKey": "STAT_SEASON_OFFENSIVE_BATTLES_WON_NAME",
+      "versionKey": "NULL",
+      "value": "121",
+      "index": 14
+    },
+    {
+      "nameKey": "STAT_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "8125047",
+      "index": 1
+    },
+    {
+      "nameKey": "STAT_SHIP_GALACTIC_POWER_ACQUIRED_NAME",
+      "versionKey": "NULL",
+      "value": "3202330",
+      "index": 3
+    },
+    {
+      "nameKey": "STAT_SEASON_PROMOTIONS_EARNED_NAME",
+      "versionKey": "NULL",
+      "value": "0",
+      "index": 13
+    },
+    {
+      "nameKey": "STAT_TOTAL_GUILD_CONTRIBUTION_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "59270",
+      "index": 11
+    },
+    {
       "nameKey": "STAT_PVP_SHIP_BATTLES_WIN_NAME",
       "versionKey": "NULL",
       "value": "79",
       "index": 5
+    },
+    {
+      "nameKey": "STAT_GUILD_RAID_WON_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "20",
+      "index": 10
+    },
+    {
+      "nameKey": "STAT_PVE_HARD_BATTLES_WIN_NAME_TU07_2",
+      "versionKey": "NULL",
+      "value": "8716",
+      "index": 8
+    },
+    {
+      "nameKey": "STAT_SEASON_TERRITORIES_DEFEATED_NAME",
+      "versionKey": "NULL",
+      "value": "121",
+      "index": 19
+    },
+    {
+      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
+      "versionKey": "NULL",
+      "value": "46",
+      "index": 15
     },
     {
       "nameKey": "STAT_SEASON_MOST_LEAGUE_SCORE_NAME",
@@ -104991,28 +105027,22 @@
       "index": 20
     },
     {
-      "nameKey": "STAT_ERA_ARENA_BATTLES_WIN_NAME",
-      "versionKey": "NULL",
-      "value": "76",
-      "index": 4
-    },
-    {
-      "nameKey": "STAT_TOTAL_GUILD_EXCHANGE_DONATIONS_TU07_2",
-      "versionKey": "NULL",
-      "value": "9",
-      "index": 12
-    },
-    {
       "nameKey": "STAT_PVP_BATTLES_WIN_LEGACY_NAME",
       "versionKey": "NULL",
       "value": "94",
       "index": 106
     },
     {
-      "nameKey": "STAT_SEASON_SUCCESSFUL_DEFENDS_NAME",
+      "nameKey": "STAT_PVE_BATTLES_WIN_NAME_TU15",
       "versionKey": "NULL",
-      "value": "46",
-      "index": 15
+      "value": "16249",
+      "index": 7
+    },
+    {
+      "nameKey": "STAT_SEASON_FULL_CLEAR_ROUND_WINS_NAME",
+      "versionKey": "NULL",
+      "value": "19",
+      "index": 17
     }
   ],
   "pvpProfile": [
@@ -105154,7 +105184,7 @@
     },
     {
       "tab": 4,
-      "rank": 20,
+      "rank": 25,
       "squad": {
         "cell": [
           {
@@ -105410,6 +105440,9 @@
       "id": "PLAYERPORTRAIT_501STCREST"
     },
     {
+      "id": "PLAYERPORTRAIT_MILLENNIUMFALCONLEGENDARY"
+    },
+    {
       "id": "PLAYERPORTRAIT_CADBANE"
     },
     {
@@ -105592,7 +105625,7 @@
       "joinTime": "1798581647000",
       "endTime": "1800914400000",
       "remove": false,
-      "rank": 12814
+      "rank": 4925
     }
   ],
   "datacron": [
@@ -105961,7 +105994,7 @@
         }
       ],
       "unitBaseId": "MOROFF",
-      "eraLevel": 90,
+      "eraLevel": 91,
       "appliedOverchargePoints": 0
     }
   ],
@@ -106066,15 +106099,15 @@
       "statGroupStatus": [
         {
           "id": "offense_percent_speed_stat_group_01",
-          "level": 4
+          "level": 0
         },
         {
           "id": "crit_damage_percent_speed_stat_group_01",
-          "level": 4
+          "level": 0
         },
         {
           "id": "tenacity_speed_stat_group_01",
-          "level": 0
+          "level": 8
         },
         {
           "id": "max_health_percent_speed_stat_group_01",
@@ -106405,14 +106438,14 @@
   },
   "guildTypeId": "NORMAL",
   "localTimeZoneOffsetMinutes": 600,
-  "lastActivityTime": "1798790844000",
+  "lastActivityTime": "1798843977000",
   "selectedPlayerPortrait": {
     "id": "PLAYERPORTRAIT_CANTINAKEEPER"
   },
   "lifetimeSeasonScore": "0",
   "playerRating": {
     "playerSkillRating": {
-      "skillRating": 2243
+      "skillRating": 2285
     },
     "playerRankStatus": {
       "leagueId": "BRONZIUM",
@@ -106420,14 +106453,14 @@
     }
   },
   "nucleusId": "1000703366225",
-  "loanedUnitEraLevel": 83,
+  "loanedUnitEraLevel": 84,
   "eraArenaProfile": {
-    "previousDayRank": 33,
+    "previousDayRank": 21,
     "previousDaySquad": {
       "cell": [
         {
           "crewBattleStat": [],
-          "unitId": "tovoCsjNQ3CwHmLx6UTIeA",
+          "unitId": "mwhqD_XeQDW7xL7XeefFig",
           "unitDefId": "SAWGERRERA:LOANED",
           "cellIndex": 0,
           "unitBattleStat": {
@@ -106439,6 +106472,10 @@
               {
                 "equipmentId": "063",
                 "slot": 1
+              },
+              {
+                "equipmentId": "125",
+                "slot": 2
               }
             ],
             "skill": [
@@ -106465,7 +106502,7 @@
             "statGroupStatus": [
               {
                 "id": "offense_percent_speed_stat_group_01",
-                "level": 5
+                "level": 7
               },
               {
                 "id": "tenacity_speed_stat_group_01",
@@ -106481,7 +106518,7 @@
               },
               {
                 "id": "potency_speed_stat_group_01",
-                "level": 10
+                "level": 9
               }
             ],
             "actionCountMin": 1,
@@ -106591,14 +106628,14 @@
             "level": 75,
             "tier": 9,
             "unitDefId": "SAWGERRERA:LOANED",
-            "unitId": "tovoCsjNQ3CwHmLx6UTIeA",
+            "unitId": "mwhqD_XeQDW7xL7XeefFig",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 82
+            "eraLevel": 83
           },
           "messageReticle": "",
           "progressItem": true,
@@ -106829,7 +106866,7 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "8cYOBBMSS3u8eZnxf9zU4w",
+          "unitId": "2b2Wwkk4Tca8DQplFs6DmQ",
           "unitDefId": "ADMIRALRADDUS:LOANED",
           "cellIndex": 2,
           "unitBattleStat": {
@@ -106841,6 +106878,10 @@
               {
                 "equipmentId": "071",
                 "slot": 1
+              },
+              {
+                "equipmentId": "096",
+                "slot": 2
               }
             ],
             "skill": [
@@ -106879,7 +106920,7 @@
               },
               {
                 "id": "max_health_percent_speed_stat_group_01",
-                "level": 13
+                "level": 12
               },
               {
                 "id": "crit_damage_negate_percent_speed_stat_group_01",
@@ -106887,7 +106928,7 @@
               },
               {
                 "id": "potency_speed_stat_group_01",
-                "level": 4
+                "level": 6
               }
             ],
             "actionCountMin": 1,
@@ -107011,14 +107052,14 @@
             "level": 75,
             "tier": 9,
             "unitDefId": "ADMIRALRADDUS:LOANED",
-            "unitId": "8cYOBBMSS3u8eZnxf9zU4w",
+            "unitId": "2b2Wwkk4Tca8DQplFs6DmQ",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 82
+            "eraLevel": 83
           },
           "messageReticle": "",
           "progressItem": true,
@@ -107051,12 +107092,16 @@
               {
                 "equipmentId": "117",
                 "slot": 3
+              },
+              {
+                "equipmentId": "114",
+                "slot": 4
               }
             ],
             "skill": [
               {
                 "id": "specialskill_MOROFF01",
-                "tier": 4
+                "tier": 5
               },
               {
                 "id": "uniqueskill_MOROFF01",
@@ -107064,11 +107109,11 @@
               },
               {
                 "id": "basicskill_MOROFF",
-                "tier": 4
+                "tier": 5
               },
               {
                 "id": "specialskill_MOROFF02",
-                "tier": 4
+                "tier": 5
               }
             ],
             "statMod": [],
@@ -107089,7 +107134,7 @@
               },
               {
                 "id": "max_health_percent_speed_stat_group_01",
-                "level": 12
+                "level": 13
               },
               {
                 "id": "crit_damage_negate_percent_speed_stat_group_01",
@@ -107225,7 +107270,7 @@
                 }
               ]
             },
-            "level": 79,
+            "level": 83,
             "tier": 9,
             "unitDefId": "MOROFF:FIVE_STAR",
             "unitId": "GD3DmM79TpymlhD_6Ht1UQ",
@@ -107235,7 +107280,7 @@
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 86
+            "eraLevel": 90
           },
           "messageReticle": "",
           "progressItem": true,
@@ -107248,7 +107293,7 @@
         },
         {
           "crewBattleStat": [],
-          "unitId": "m194nPt2Rguwa8Va9F6KcA",
+          "unitId": "gSLRqO6DTHKbz7J3nX7ZsA",
           "unitDefId": "CHIRRUTIMWE:LOANED",
           "cellIndex": 4,
           "unitBattleStat": {
@@ -107260,6 +107305,10 @@
               {
                 "equipmentId": "111",
                 "slot": 1
+              },
+              {
+                "equipmentId": "112",
+                "slot": 2
               }
             ],
             "skill": [
@@ -107290,7 +107339,7 @@
             "statGroupStatus": [
               {
                 "id": "offense_percent_speed_stat_group_01",
-                "level": 11
+                "level": 12
               },
               {
                 "id": "crit_damage_percent_speed_stat_group_01",
@@ -107420,14 +107469,14 @@
             "level": 75,
             "tier": 9,
             "unitDefId": "CHIRRUTIMWE:LOANED",
-            "unitId": "m194nPt2Rguwa8Va9F6KcA",
+            "unitId": "gSLRqO6DTHKbz7J3nX7ZsA",
             "unitRelicTier": 1,
             "overrideAllStatsMultiplier": 0,
             "skipStatsOverwrite": false,
             "enableLeaderAbility": false,
             "threatLevelOverride": 4,
             "overrideAllStatsTable": "",
-            "eraLevel": 82
+            "eraLevel": 83
           },
           "messageReticle": "",
           "progressItem": true,
@@ -107443,11 +107492,11 @@
       "squadType": 1,
       "targetingSetId": "",
       "expireTime": "0",
-      "lastSaveTime": "1798790881823",
+      "lastSaveTime": "1798847027524",
       "supportInheritFromDefinitionId": "",
       "datacron": null
     }
   },
-  "overchargePoints": 290,
+  "overchargePoints": 295,
   "eraStatusId": "ERA11_ROGUEONE"
 }

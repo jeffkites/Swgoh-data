@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2027-01-01T08:08:01Z",
+  "refreshedAt": "2027-01-01T23:43:47Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 31,
-    "4": 20
+    "4": 25
   },
   "units": [
     {
@@ -298,7 +298,7 @@
       "mods": 6,
       "modLevels": [
         15,
-        12,
+        15,
         15,
         15,
         15,
@@ -320,7 +320,7 @@
       "id": "JAWASCAVENGER",
       "name": "Jawa Scavenger",
       "type": "Character",
-      "stars": 4,
+      "stars": 5,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -405,7 +405,7 @@
       "id": "NIGHTSISTERACOLYTE",
       "name": "Nightsister Acolyte",
       "type": "Character",
-      "stars": 6,
+      "stars": 7,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -753,7 +753,7 @@
       "id": "BADBATCHOMEGA",
       "name": "Omega",
       "type": "Character",
-      "stars": 4,
+      "stars": 5,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -841,7 +841,7 @@
         15,
         15,
         15,
-        12,
+        15,
         15,
         15
       ]
@@ -1993,10 +1993,10 @@
       "relic": 6,
       "mods": 6,
       "modLevels": [
-        12,
         15,
         15,
-        12,
+        15,
+        15,
         15,
         15
       ]
@@ -2048,7 +2048,7 @@
       "id": "CLONEWARSCHEWBACCA",
       "name": "Clone Wars Chewbacca",
       "type": "Character",
-      "stars": 4,
+      "stars": 5,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -2555,7 +2555,7 @@
         15,
         15,
         15,
-        12
+        15
       ]
     },
     {
@@ -2591,7 +2591,7 @@
       "id": "CORUSCANTUNDERWORLDPOLICE",
       "name": "Coruscant Underworld Police",
       "type": "Character",
-      "stars": 2,
+      "stars": 3,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -2613,7 +2613,7 @@
       "id": "ENFYSNEST",
       "name": "Enfys Nest",
       "type": "Character",
-      "stars": 4,
+      "stars": 5,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -2869,7 +2869,7 @@
       "id": "LOBOT",
       "name": "Lobot",
       "type": "Character",
-      "stars": 2,
+      "stars": 3,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -3150,7 +3150,7 @@
       "id": "JUHANI",
       "name": "Juhani",
       "type": "Character",
-      "stars": 2,
+      "stars": 4,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -3606,7 +3606,7 @@
       "id": "HOTHLEIA",
       "name": "Rebel Officer Leia Organa",
       "type": "Character",
-      "stars": 4,
+      "stars": 5,
       "level": 85,
       "gear": 11,
       "relic": null,
@@ -3860,7 +3860,7 @@
       "name": "Moroff",
       "type": "Character",
       "stars": 5,
-      "level": 83,
+      "level": 85,
       "gear": 9,
       "relic": null,
       "mods": 0,
@@ -3905,12 +3905,12 @@
       "relic": 6,
       "mods": 6,
       "modLevels": [
-        12,
         15,
         15,
         15,
         15,
-        12
+        15,
+        15
       ]
     },
     {
@@ -4348,7 +4348,7 @@
       "id": "JEDIKNIGHTGUARDIAN",
       "name": "Jedi Knight Guardian",
       "type": "Character",
-      "stars": 5,
+      "stars": 6,
       "level": 1,
       "gear": 1,
       "relic": null,
@@ -4477,9 +4477,9 @@
       "modLevels": [
         15,
         15,
-        12,
-        12,
-        12,
+        15,
+        15,
+        15,
         15
       ]
     }
