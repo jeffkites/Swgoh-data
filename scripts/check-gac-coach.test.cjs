@@ -42,3 +42,12 @@ test('refresh updates statuses without resetting history, never infers who attac
  s.away.zones[1].squads[0].status=3;const rows=C.reconcile(s,catalog,p);
  assert.ok(rows.find(r=>r.key===two.key).defeated);assert.deepEqual(p.assignments[two.key].primary,[]);assert.deepEqual([...C.spent(p)],['C']);
 });
+test('resolved code matches exact match and player ID, never a previous round or same-name impostor',()=>{
+ const base=snapshot();base.opponent={name:'Fixture',guild:'Fixture Guild',playerId:'synthetic-player-id',allyCode:null};
+ const saved={...base,opponent:{...base.opponent,allyCode:'123456789',allyCodeSource:'comlink-player-id'}};
+ assert.equal(C.resolvedOpponentCode(base,saved),'123456789');assert.equal(C.matchKey(base),C.matchKey(saved));
+ assert.equal(C.resolvedOpponentCode(base,{...saved,matchId:3,selectedMatchId:3}),null);
+ assert.equal(C.resolvedOpponentCode(base,{...saved,opponent:{...saved.opponent,playerId:'other'}}),null);
+ assert.equal(C.resolvedOpponentCode(base,{...saved,opponent:{...saved.opponent,guild:'Other Guild'}}),null);
+ assert.equal(C.resolvedOpponentCode(base,{...saved,opponent:{...saved.opponent,allyCode:'unverified'}}),null);
+});

@@ -206,6 +206,20 @@ try {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Coach overflows mobile viewport');
   await page.setViewportSize({width:1280,height:900});
   console.log('PASS: sparse live board, locked defense restriction, duplicate prevention, backup promotion and refresh continuity.');
+  // New opponent returned with an internal player ID but no ally code.
+  // The saved private summary resolves it without re-reading the game or replacing
+  // the immediate live board. All identities in this test are synthetic.
+  const identity='fixture-public-player-id';
+  const newSaved={...snapshot,matchId:2,selectedMatchId:2,round:2,sourceFetchedAt:new Date(now-1000).toISOString(),opponent:{name:'Resolved Fixture',guild:'Test Guild',playerId:identity,allyCode:'123456789',allyCodeSource:'comlink-player-id'}};
+  await page.unroute(routePattern);
+  await page.route(routePattern,route=>route.fulfill({json:newSaved,headers:{'Access-Control-Allow-Origin':'http://127.0.0.1:8000','Access-Control-Allow-Headers':'Authorization'}}));
+  await page.evaluate(({identity,now})=>window.GacScout.renderLive({data:{gacData:{tournamentEventId:'synthetic',currentMatchId:2,currentMatchEndTime:now+3600000,lastRosterSaveTime:now-5000,matchStatus:[{matchId:1,opponent:{name:'Historical'}},{matchId:2,currentRound:2,matchState:2,tournamentMapId:'4zone_3v3_test',opponent:{id:identity,name:'Resolved Fixture',guildName:'Test Guild'},homeStatus:{duelStatus:[]},awayStatus:{duelStatus:[]}}],playerStatus:{tournamentRoster:[{unitDefId:'GENERALHUX:SEVEN_STAR',tier:13,unitRelicTier:7}],unitStatus:[]}}}}),{identity,now});
+  await page.waitForFunction(()=>document.querySelector('#gac-opp-code').value==='123456789');
+  assert.match(await page.locator('#gac-code-status').innerText(),/verified automatically/);
+  assert.equal(await page.locator('#gac-opponent-name').innerText(),'Resolved Fixture');
+  assert.match(await page.locator('#gac-coach-status').innerText(),/0 observed defenses/,'The older summary must not replace live board');
+  console.log('PASS: exact opponent identity auto-fills from saved summary without replacing live board.');
+
   await page.screenshot({path:'dashboard-desktop.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
   await page.locator('[data-tab="squads-5v5"]').click();

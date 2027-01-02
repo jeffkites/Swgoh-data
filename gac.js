@@ -7,6 +7,8 @@
   let latest = null;
   let names = {};
   let currentOpponentName = '';
+  let currentOpponentKey = '';
+  let lookupGeneration = 0;
   let plan = null;
 
   const normalizeCode = value => String(value || '').replace(/\D/g, '');
@@ -23,7 +25,7 @@
     parent.append(el);
     return el;
   };
-  const savedCodeKey = name => 'gac-allycode:' + name.trim().toLowerCase();
+  const savedCodeKey = (name,guild) => 'gac-allycode:' + JSON.stringify([name.trim().toLowerCase(),String(guild||'').trim().toLowerCase()]);
   const notesKey = code => 'gac-scout-notes:' + code;
 
   function setLinks() {
@@ -78,8 +80,41 @@
     }
   }
 
+  function useResolvedCode(value, base) {
+    const code = GacCoach.resolvedOpponentCode(base,value);
+    if (!code || (codeIsValid($('gac-opp-code').value) && normalizeCode($('gac-opp-code').value)!==code)) return false;
+    $('gac-opp-code').value = code;
+    setLinks(); loadNotes();
+    $('gac-code-status').textContent = 'Opponent ally code verified automatically: ' + code;
+    return true;
+  }
+  async function readSavedSummary(token) {
+    const response=await fetch(API+'/api/private/gac-summary',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+    const result=await response.json();
+    if(!response.ok) throw Error(result.error||'HTTP '+response.status);
+    if(result.kind!=='gac') throw Error('Unexpected GAC summary format');
+    return result;
+  }
+  function waitForIdentity(base) {
+    const generation=++lookupGeneration;
+    if (!GacCoach.matchKey(base) || !base.opponent?.playerId || codeIsValid($('gac-opp-code').value) || !$('access-token').value) return;
+    $('gac-code-status').textContent='Looking up opponent identity; manual entry still works.';
+    let attempts=0;
+    const check=async()=>{
+      if(generation!==lookupGeneration || GacCoach.matchKey(latest)!==GacCoach.matchKey(base) || codeIsValid($('gac-opp-code').value)) return;
+      try{
+        const saved=await readSavedSummary($('access-token').value);
+        if(generation!==lookupGeneration || GacCoach.matchKey(latest)!==GacCoach.matchKey(base) || codeIsValid($('gac-opp-code').value))return;
+        if(useResolvedCode(saved,base))return;
+      }catch{} // keep the live board; the private compaction can be briefly unavailable
+      if(++attempts<12) setTimeout(check,15000);
+      else $('gac-code-status').textContent='Automatic lookup has not resolved yet. Load saved GAC later or enter the code manually.';
+    };
+    check();
+  }
   function renderSummary(value, fromLive = false) {
     if (latest && GacCoach.matchKey(latest) && Date.parse(value.sourceFetchedAt) < Date.parse(latest.sourceFetchedAt)) {
+      useResolvedCode(value,latest);
       $('gac-loading').textContent = 'Kept the newer board; refresh from game for the latest match.';
       return;
     }
@@ -92,16 +127,19 @@
       (fromLive ? ' · directly from the game' : ' · private GitHub summary');
     $('gac-guild').textContent = opponent.guild ? 'Guild: ' + opponent.guild : '';
     $('gac-end').textContent = value.matchEndsAt ? 'Match ends ' + humanDate(+value.matchEndsAt) : '';
-    if (opponent.name !== currentOpponentName) {
-      currentOpponentName = opponent.name || '';
-      const storedCode = currentOpponentName && localStorage.getItem(savedCodeKey(currentOpponentName));
-      const fromGame = normalizeCode(opponent.allyCode);
-      // Prefer an ally code supplied by the live game; avoid using the previous opponent's code.
-      $('gac-opp-code').value = codeIsValid(fromGame) ? fromGame :
-        (storedCode || (currentOpponentName === 'Arcane SubZer0' ? '681756884' : ''));
-      setLinks();
-      loadNotes();
+    const key=GacCoach.matchKey(value)||JSON.stringify([opponent.name,opponent.guild]);
+    if (key !== currentOpponentKey) {
+      ++lookupGeneration;
+      currentOpponentKey=key;
+      currentOpponentName=opponent.name||'';
+      const storedCode=currentOpponentName&&localStorage.getItem(savedCodeKey(currentOpponentName,opponent.guild));
+      const fromGame=normalizeCode(opponent.allyCode);
+      $('gac-opp-code').value=codeIsValid(fromGame)?fromGame:(storedCode||'');
+      setLinks();loadNotes();
     }
+    if(!codeIsValid($('gac-opp-code').value)) useResolvedCode(value,value);
+    if(fromLive) waitForIdentity(value);
+    else if(!codeIsValid($('gac-opp-code').value)&&value.opponent?.playerId) waitForIdentity(value);
     renderZones('gac-enemy-zones', value.away?.zones, 'enemy');
     renderZones('gac-my-zones', value.home?.zones, 'home');
     renderCoach();
@@ -243,12 +281,7 @@
     button.disabled = true;
     status.textContent = 'Loading private GAC summary…';
     try {
-      const response = await fetch(API + '/api/private/gac-summary', {
-        headers: {Authorization: 'Bearer ' + token}, cache: 'no-store'
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
-      if (result.kind !== 'gac') throw new Error('Unexpected GAC summary format');
+      const result=await readSavedSummary(token);
       renderSummary(result);
     } catch (error) {
       status.textContent = 'Unable to load saved GAC: ' + error.message;
@@ -272,7 +305,7 @@
       $('gac-code-status').textContent = 'Load a matchup and enter a valid 9-digit ally code first.';
       return;
     }
-    localStorage.setItem(savedCodeKey(currentOpponentName), code);
+    localStorage.setItem(savedCodeKey(currentOpponentName,latest?.opponent?.guild), code);
     $('gac-code-status').textContent = 'Saved ally code for ' + currentOpponentName + ' on this device.';
   });
   $('gac-save-notes').addEventListener('click', () => {
