@@ -113,7 +113,7 @@
     check();
   }
   function renderSummary(value, fromLive = false) {
-    if (latest && GacCoach.matchKey(latest) && Date.parse(value.sourceFetchedAt) < Date.parse(latest.sourceFetchedAt)) {
+    if (!fromLive && latest && GacCoach.matchKey(latest) && Date.parse(value.sourceFetchedAt) < Date.parse(latest.sourceFetchedAt)) {
       useResolvedCode(value,latest);
       $('gac-loading').textContent = 'Kept the newer board; refresh from game for the latest match.';
       return;
