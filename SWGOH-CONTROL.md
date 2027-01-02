@@ -2,6 +2,10 @@
 
 Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH character database across Codex, Google Antigravity, and Claude.
 
+## M10 — Personal GAC coach (2 January 2027)
+
+Claim: Dot / `feature/personal-gac-coach`, based on `8b950d2`. Read-only GAC Scout extension using exact current match, locked roster, deployed units, observed defenses, manual primary/backup and results; synthetic tests and existing dashboard checks. Scope `gac.js`, `gac-coach.js`, `index.html`, GAC tests, dashboard CI and docs only. Owner approved publishing this milestone after checks on 2 January; no combat-engine, Worker, account action or stat calculator changes.
+
 ## M8 — Opponent scouting (6 December 2026)
 
 Claim: ChatGPT / feature/opponent-scouting. Separate public Comlink snapshot, compact API route, CI and documentation; only parameterize account validation in the existing normalizer, no stat arithmetic changes. Do not overwrite personal snapshots or M6 changes. Owner requested integration and push. Implementation: separate refresh workflow and API, account guard parameterization, tests, OpenAPI, request for 845941874. PR checks passed; static publication verified; dynamic smoke pending. Guild lookup requires seed ally code; raw skill tiers and manual opening-order bonuses only.

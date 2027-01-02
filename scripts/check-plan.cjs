@@ -36,8 +36,8 @@ for (const id of ['NINTHSISTER','EIGHTHBROTHER','SECONDSISTER','SEVENTHSISTER','
 assert.ok((byId.get('VADER')?.relic ?? -1) >= 7, 'Vader Executor relic gate should remain complete');
 assert.ok((byId.get('BOBAFETT')?.relic ?? -1) >= 8, 'Boba Executor relic gate should now be complete');
 assert.ok((byId.get('ADMIRALPIETT')?.relic ?? -1) >= 8, 'Piett Executor relic gate should now be complete');
-assert.equal(byId.get('GENERALSKYWALKER')?.stars,5,'GAS should progress from journey target to unlocked build project');
-assert.equal(byId.get('GENERALSKYWALKER')?.gear,8,'GAS saved gear should be represented accurately');
+assert.ok((byId.get('GENERALSKYWALKER')?.stars ?? 0) >= 5,'GAS should remain unlocked as progression advances');
+assert.ok((byId.get('GENERALSKYWALKER')?.gear ?? 0) >= 8,'GAS should retain progress beyond the earlier G8 snapshot; exact gear is verified against raw data above');
 for (const id of ['HANSOLO','KRRSANTAN','BOUSHH','UNDERCOVERLANDO','FENNECSHAND','GREEDO','AURRA_SING','GAMORREANGUARD','JAWA','HUMANTHUG','URORRURRR'])
   assert.ok((byId.get(id)?.relic ?? -1) >= 8, id + ' R8 bundle upgrade should be retained');
 assert.equal(byId.get('OUTRIDER')?.stars,7,'Outrider should satisfy the Jabba gate');

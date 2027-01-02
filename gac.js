@@ -7,6 +7,7 @@
   let latest = null;
   let names = {};
   let currentOpponentName = '';
+  let plan = null;
 
   const normalizeCode = value => String(value || '').replace(/\D/g, '');
   const codeIsValid = value => /^[0-9]{9}$/.test(normalizeCode(value));
@@ -56,21 +57,21 @@
       const match = String(zone.id || '').match(/phase0?(\d+)_conflict0?(\d+)/);
       const area = match ? 'Row ' + Number(match[1]) + ' · zone ' + Number(match[2]) : 'Zone ' + (index + 1);
       const squads = zone.squads || [];
-      const remaining = squads.filter(s => s.status !== 3);
+      const remaining = squads.filter(s => Number(s.status) !== 3 && (s.units || []).some(u => u.id));
       add(box, 'h4', area + ' · ' + remaining.length + ' remaining');
       const score = Number(zone.score || 0);
       add(box, 'div', 'Score ' + score + (zone.attemptCompleted ? ' · attempts completed' : ''), 'muted');
       if (!squads.length) {
-        add(box, 'p', 'No squads reported', 'muted');
+        add(box, 'p', 'No squads reported (may be unrevealed)', 'muted');
         continue;
       }
-      for (const squad of squads) {
+      for (const squad of squads.filter(s => (s.units || []).some(u => u.id))) {
         const p = add(box, 'p', '', 'gac-squad-line');
         const lead = squad.units?.[0];
         add(p, 'strong', lead ? unitName(lead.id) : 'Unknown leader');
         const remainingNames = (squad.units || []).slice(1).map(unitLabel);
         if (remainingNames.length) add(p, 'span', ' · ' + remainingNames.join(', '));
-        if (squad.status === 3) add(p, 'span', ' · defeated', 'muted');
+        if (Number(squad.status) === 3) add(p, 'span', ' · defeated', 'muted');
         if (squad.successfulDefends) add(p, 'span', ' · ' + squad.successfulDefends + ' holds', 'gac-hold');
         if (squad.datacronId) add(p, 'span', ' · datacron', 'muted');
       }
@@ -78,6 +79,10 @@
   }
 
   function renderSummary(value, fromLive = false) {
+    if (latest && GacCoach.matchKey(latest) && Date.parse(value.sourceFetchedAt) < Date.parse(latest.sourceFetchedAt)) {
+      $('gac-loading').textContent = 'Kept the newer board; refresh from game for the latest match.';
+      return;
+    }
     latest = value;
     const opponent = value.opponent || {};
     $('gac-opponent-name').textContent = opponent.name || 'Opponent unknown';
@@ -99,39 +104,128 @@
     }
     renderZones('gac-enemy-zones', value.away?.zones, 'enemy');
     renderZones('gac-my-zones', value.home?.zones, 'home');
-    $('gac-loading').textContent = 'Showing saved data. A new round may not expose enemy placements until attack opens.';
+    renderCoach();
+    $('gac-loading').textContent = fromLive ? 'Showing live game data; unrevealed zones are not attack targets.' : 'Showing saved data. A new round may not expose enemy placements until attack opens.';
   }
 
-  function compactLive(data) {
-    const root = data?.data?.gacData || data?.gacData;
-    if (!root) return null;
-    const match = root.matchStatus?.[0] || {};
-    const baseId = id => String(id || '').split(':')[0];
-    const teams = raw => (raw?.duelStatus || []).map(zone => ({
-      id: zone.zoneStatus?.zoneId, score: zone.zoneStatus?.score,
-      attemptCompleted: zone.zoneAttemptCompleted,
-      squads: (zone.warSquad || []).map(squad => ({
-        status: squad.squadStatus, successfulDefends: squad.successfulDefends,
-        datacronId: squad.squad?.datacron?.id,
-        units: (squad.squad?.cell || []).map(cell => ({
-          id: baseId(cell.unitDefId || cell.unitBaseId),
-          gear: cell.unitBattleStat?.tier || 1,
-          relic: Math.max(0, Number(cell.unitBattleStat?.unitRelicTier || 2) - 2)
-        }))
-      }))
-    }));
-    return {
-      sourceFetchedAt: new Date().toISOString(), phase: match.matchState,
-      round: match.currentRound, matchEndsAt: Number(root.currentMatchEndTime),
-      opponent: { name: match.opponent?.name, guild: match.opponent?.guildName, allyCode: match.opponent?.allyCode },
-      home: {zones: teams(match.homeStatus)}, away: {zones: teams(match.awayStatus)}
-    };
-  }
+  const compactLive = data => GacCoach.compactLive(data);
 
   function renderLive(data) {
     const summary = compactLive(data);
     if (summary) renderSummary(summary, true);
   }
+
+  const coachMessage = text => { $('gac-coach-message').textContent = text; };
+  const teamNames = ids => (ids || []).map(unitName).join(' / ') || 'Not set';
+  const makeOption = (select, value, label) => {const el = document.createElement('option'); el.value=value; el.textContent=label; select.append(el); return el;};
+  const zoneLabel = id => { const m=String(id).match(/phase0?(\d+)_conflict0?(\d+)/); return m ? 'Row '+Number(m[1])+' · zone '+Number(m[2]) : String(id); };
+  function renderCoach() {
+    const panel = $('gac-coach-targets');
+    panel.replaceChildren();
+    const gate = GacCoach.planGate(latest);
+    const key = GacCoach.matchKey(latest);
+    if (key && (!plan || plan.key !== key)) {plan = GacCoach.newPlan(key); coachMessage('New match: previous session plan cleared.');}
+    const rows = GacCoach.targetRows(latest,names);
+    if (plan && key === plan.key) GacCoach.reconcile(latest,names,plan);
+    const pending = rows.filter(r=>!r.defeated && r.confirmed && !(plan && GacCoach.hasReportedWin(plan,r.key)));
+    const blocked=GacCoach.reservedDefense(latest), used=GacCoach.spent(plan);
+    const locked=latest?.roster || [];
+    const count=rows.filter(r=>r.defeated).length;
+    $('gac-coach-status').textContent = rows.length+' observed defenses · '+count+' game-confirmed defeated · '+pending.length+' remaining to plan. '+(gate || (locked.length+' locked units · '+blocked.size+' deployed/reserved · '+used.size+' manually spent. Unknown or empty slots excluded.'));
+    $('gac-coach-copy').disabled = !plan || key!==plan.key;
+    $('gac-coach-extra').hidden = !!gate || !plan;
+    if (gate || !plan) return;
+    const spentSelect=$('gac-coach-spent-select');spentSelect.replaceChildren();
+    makeOption(spentSelect,'','Choose a locked roster unit');
+    for(const u of locked.slice().sort((a,b)=>unitName(a.id).localeCompare(unitName(b.id)))) if(!blocked.has(u.id)&&!used.has(u.id)) makeOption(spentSelect,u.id,unitName(u.id));
+    $('gac-coach-spent-list').textContent = 'Manually spent: '+teamNames([...used]);
+    for(const row of rows) {
+      const card=add(panel,'article','','gac-coach-card');
+      add(card,'h4',zoneLabel(row.zone)+' · '+teamNames(row.ids));
+      add(card,'p',row.defeated?'Game-confirmed defeated':GacCoach.hasReportedWin(plan,row.key)?'Win reported by you; refresh to confirm':row.accessible?'Accessible now': 'Observed; not currently reported accessible', 'muted');
+      if(row.defeated||GacCoach.hasReportedWin(plan,row.key)||!row.confirmed||!row.type) continue;
+      const assignment=plan.assignments[row.key]||{primary:[],backup:[]};
+      for(const kind of ['primary','backup']) {
+        const detail=add(card,'details',''), label=kind==='primary'?'Primary':'Backup';
+        add(detail,'summary',label+': '+teamNames(assignment[kind]));
+        if(assignment[kind].length) {
+          const error=GacCoach.validate(latest,names,plan,row,kind,assignment[kind]);
+          if(error) add(detail,'p',error,'gac-coach-warning');
+        }
+        const slots=add(detail,'div','','gac-coach-slots');
+        const selects=[];
+        const max=row.type===2?8:GacCoach.format(latest);
+        const roster=locked.filter(u=>names[u.id]?.combatType===row.type).sort((a,b)=>unitName(a.id).localeCompare(unitName(b.id)));
+        for(let index=0;index<max;index++) {
+          const wrap=add(slots,'label',row.type===2?(index===0?'Capital ship':(index<=3?'Starting ship '+index:'Reinforcement '+(index-3))):'Slot '+(index+1));
+          const select=add(wrap,'select',''); select.setAttribute('aria-label',label+' slot '+(index+1)); selects.push(select);
+          makeOption(select,'','— empty —');
+          for(const u of roster) {
+            if(row.type===2 && GacCoach.isCapital(names,u.id)!==(index===0)) continue;
+            if(blocked.has(u.id)||used.has(u.id)) {
+              if(assignment[kind].includes(u.id)) makeOption(select,u.id,unitName(u.id)+' · unavailable');
+              continue;
+            }
+            const stat=u.stats?.[5];
+            makeOption(select,u.id,unitLabel(u)+(stat!=null?' · '+stat+' speed':''));
+          }
+          select.value=assignment[kind][index]||'';
+        }
+        if(row.type===1 && typeof squadPlans!=='undefined') {
+          const presetLabel=add(detail,'label','Saved squad (starting point, not a counter estimate)');
+          const preset=add(presetLabel,'select','');
+          makeOption(preset,'','Choose curated squad');
+          const presets=squadPlans[GacCoach.format(latest)+'v'+GacCoach.format(latest)]||[];
+          presets.forEach((p,i)=>makeOption(preset,String(i),p.name));
+          preset.addEventListener('change',()=>{
+            if(preset.value==='') return;
+            const ids=presets[Number(preset.value)].members;
+            const error=GacCoach.validate(latest,names,plan,row,kind,ids);
+            if(error){coachMessage(error); return;}
+            selects.forEach((select,i)=>select.value=ids[i]||'');
+          });
+        }
+        const controls=add(detail,'div','','controls');
+        const button=add(controls,'button','Save '+label.toLowerCase());button.type='button';
+        button.addEventListener('click',()=>{
+          const picked=selects.map(x=>x.value);
+          // Keep lead / capital first and preserve fleet start/bench positions.
+          if(picked.indexOf('')>=0 && picked.slice(picked.indexOf('')).some(Boolean)){coachMessage('Fill the lineup in order without gaps.');return;}
+          const problem=GacCoach.assign(latest,names,plan,row,kind,picked.filter(Boolean));
+          coachMessage(problem||label+' saved: '+teamNames(picked.filter(Boolean))); if(!problem) renderCoach();
+        });
+        const clear=add(controls,'button','Clear '+label.toLowerCase());clear.type='button';
+        clear.addEventListener('click',()=>{const error=GacCoach.assign(latest,names,plan,row,kind,[]);coachMessage(error||label+' cleared.');if(!error)renderCoach();});
+      }
+      const note=add(card,'label','Target priority / notes');
+      const input=add(note,'input','');input.type='text';input.maxLength=400;input.value=plan.notes[row.key]||'';
+      input.addEventListener('input',()=>{plan.notes[row.key]=input.value;});
+      const controls=add(card,'div','','controls');
+      for (const outcome of ['won','lost']) {
+        const b=add(controls,'button','Record '+outcome);b.type='button';b.disabled=!row.accessible || !assignment.primary.length;
+        b.addEventListener('click',()=>{const error=GacCoach.record(latest,names,plan,row,outcome);coachMessage(error||'Recorded '+outcome+'. Used lineup marked spent; '+(outcome==='lost'?'backup becomes primary.':'refresh to confirm.'));if(!error)renderCoach();});
+      }
+    }
+  }
+  $('gac-coach-mark-spent').addEventListener('click',()=>{
+    const id=$('gac-coach-spent-select').value;
+    if(!id||!plan||GacCoach.planGate(latest)) return;
+    plan.extraSpent.push(id); coachMessage(unitName(id)+' marked spent; review any reserved lineup containing this unit.');renderCoach();
+  });
+  $('gac-coach-copy').addEventListener('click',async()=>{
+    if(!plan||GacCoach.matchKey(latest)!==plan.key)return;
+    const rows=GacCoach.targetRows(latest,names);
+    const output=['GAC coach · '+(latest.opponent?.name||'Unknown')+' · round '+latest.round,'Snapshot '+latest.sourceFetchedAt+' · locked '+humanDate(latest.lockedRosterAt),'Observed only; user-recorded outcomes are not game-confirmed. '+GacCoach.planGate(latest)];
+    for(const row of rows) {
+      const a=plan.assignments[row.key]||{};
+      output.push(zoneLabel(row.zone)+': '+teamNames(row.ids)+(row.defeated?' [game defeated]':row.accessible?' [accessible]':' [not reported accessible]')+'\nPrimary: '+teamNames(a.primary)+' | Backup: '+teamNames(a.backup)+'\nTarget priority: '+(plan.notes[row.key]||'Not set'));
+      for(const kind of ['primary','backup']) if(a[kind]?.length){const error=GacCoach.validate(latest,names,plan,row,kind,a[kind]);if(error)output.push(kind+' warning: '+error);}
+    }
+    output.push('Attempt history (entered by you): '+(plan.attempts.map(a=>teamNames(a.ids)+' vs '+teamNames(a.enemy)+' — '+a.result).join('\n')||'None'));
+    output.push('Spent: '+teamNames([...GacCoach.spent(plan)]));
+    const text=output.join('\n\n'); const box=$('gac-coach-export');
+    try{await navigator.clipboard.writeText(text);box.hidden=true;coachMessage('Coach plan and results copied.');}catch{box.value=text;box.hidden=false;box.focus();box.select();coachMessage('Copy the selected plan and results.');}
+  });
 
   function loadNotes() {
     const code = normalizeCode($('gac-opp-code').value);

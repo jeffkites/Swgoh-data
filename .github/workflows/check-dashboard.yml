@@ -2,12 +2,16 @@ name: Test SWGOH dashboard
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths: [index.html, app.js, gac.js, gac-coach.js, scripts/check-gac-coach.test.cjs, scripts/check-dashboard.mjs, scripts/check-plan.cjs, .github/workflows/check-dashboard.yml]
   push:
     branches: [main]
     paths:
       - "index.html"
       - "app.js"
       - "gac.js"
+      - "gac-coach.js"
+      - "scripts/check-gac-coach.test.cjs"
       - "worker/index.js"
       - "scripts/check-private-data.mjs"
       - "squads.js"
@@ -31,6 +35,8 @@ jobs:
         run: |
           node --check app.js
           node --check gac.js
+          node --check gac-coach.js
+          node --test scripts/check-gac-coach.test.cjs
           node --check worker/index.js
           node scripts/check-private-data.mjs
           node --check squads.js

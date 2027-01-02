@@ -161,6 +161,51 @@ try {
   assert.ok((await page.locator('#gac-notes-status').innerText()).includes('saved on this device'));
   assert.deepEqual(errors, []);
   console.log('PASS: GAC scouting summary, opponent links, predicted/observed separation and notes.');
+  // Fresh synthetic match: sparse board, locked roster and manual reservations.
+  const now=Date.now();
+  const lockedIds=['SUPREMELEADERKYLOREN','GENERALHUX','KYLORENUNMASKED','GREATMOTHERS','MORGANELSBETH','NIGHTSISTERSPIRIT','EMPERORPALPATINE','MARAJADE','VADER'];
+  const squad=(ids,status=1)=>({status,units:ids.map(id=>({id,gear:13,relic:5}))});
+  const zone=(id,squads,state=3)=>({id,state,capacity:3,squads});
+  const snapshot={kind:'gac',allyCode:'843153117',sourceFetchedAt:new Date(now).toISOString(),event:'synthetic',matchId:1,selectedMatchId:1,matchSelection:'exact',mapId:'4zone_3v3_test',round:1,phase:2,matchEndsAt:now+3600000,lockedRosterAt:now-5000,
+    opponent:{name:'Sparse Board',allyCode:'999999999'},home:{available:true,zones:[zone('home',[squad(['VADER'])])]},away:{available:true,zones:[
+      zone('4zone_phase01_conflict01_duel01',[squad(['DARTHTRAYA','DARTHNIHILUS','DARTHSION']),squad([])]),
+      zone('4zone_phase01_conflict02_duel01',[squad(['GLREY','EPIXFINN','REYJEDITRAINING'])]),
+      zone('4zone_phase02_conflict02_duel01',[],1)]},
+    roster:lockedIds.map(id=>({id,relic:5,gear:13,deployedZone:id==='VADER'?'home':null}))};
+  const routePattern='https://swgoh-data.mrfaberzen.workers.dev/api/private/gac-summary';
+  await page.unroute(routePattern);
+  await page.route(routePattern,route=>route.fulfill({json:snapshot,headers:{'Access-Control-Allow-Origin':'http://127.0.0.1:8000','Access-Control-Allow-Headers':'Authorization'}}));
+  await page.locator('#gac-load').click();
+  await page.waitForFunction(()=>document.querySelector('#gac-coach-targets').children.length===2);
+  assert.match(await page.locator('#gac-coach-status').innerText(),/2 observed defenses/);
+  const first=()=>page.locator('#gac-coach-targets article').first();
+  await first().locator('details').first().locator('summary').click();
+  assert.equal(await first().locator('select[aria-label="Primary slot 1"] option[value="VADER"]').count(),0);
+  await first().locator('select[aria-label="Primary slot 1"]').selectOption('SUPREMELEADERKYLOREN');
+  await first().locator('select[aria-label="Primary slot 2"]').selectOption('GENERALHUX');
+  await first().getByRole('button',{name:'Save primary'}).click();
+  assert.match(await first().locator('summary').first().innerText(),/Supreme Leader Kylo Ren/);
+  const second=()=>page.locator('#gac-coach-targets article').nth(1);
+  await second().locator('details').first().locator('summary').click();
+  await second().locator('select[aria-label="Primary slot 1"]').selectOption('GENERALHUX');
+  await second().getByRole('button',{name:'Save primary'}).click();
+  assert.match(await page.locator('#gac-coach-message').innerText(),/already reserved/);
+  await first().locator('details').nth(1).locator('summary').click();
+  await first().locator('select[aria-label="Backup slot 1"]').selectOption('GREATMOTHERS');
+  await first().getByRole('button',{name:'Save backup'}).click();
+  await first().getByRole('button',{name:'Record lost'}).click();
+  assert.match(await first().locator('summary').first().innerText(),/Great Mothers/);
+  assert.match(await page.locator('#gac-coach-status').innerText(),/2 manually spent/);
+  // Reload same match, ensure plan and manually spent units survive.
+  snapshot.sourceFetchedAt=new Date(now+1000).toISOString();
+  await page.locator('#gac-load').click();
+  await page.waitForFunction(()=>document.querySelector('#gac-loading').textContent.includes('Showing saved data'));
+  assert.match(await first().locator('summary').first().innerText(),/Great Mothers/);
+  assert.match(await page.locator('#gac-coach-status').innerText(),/2 manually spent/);
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Coach overflows mobile viewport');
+  await page.setViewportSize({width:1280,height:900});
+  console.log('PASS: sparse live board, locked defense restriction, duplicate prevention, backup promotion and refresh continuity.');
   await page.screenshot({path:'dashboard-desktop.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
   await page.locator('[data-tab="squads-5v5"]').click();

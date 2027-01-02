@@ -59,6 +59,12 @@ Open [GAC Scout](https://jeffkites.github.io/Swgoh-data/#gac-scout) for a secure
 
 The tab distinguishes **confirmed GAC defenders** from third-party predictions. Enemy zones may remain empty during a new round or before attack phase. SWGOH Tools does not publish a verified, supported GAC Scout data API, so this implementation **does not automatically import** its historical reports or Planner output; those tools open through links instead. Avoid putting access tokens, secrets, or other private data in scouting notes. The summary endpoint enforces the existing dashboard access token and private GitHub token server-side; credentials are never written to public files.
 
+### Personal GAC Coach (2 January 2027)
+
+In GAC Scout, use **Refresh GAC from game** or **Load saved GAC**. The coach requires the exact current match ID, attack phase, timestamp, locked roster, and reported opponent/home placements. It lists actual observed defenses, excluding empty or unrevealed slots, and distinguishes cleared targets, accessible targets and targets whose access is not confirmed. Curated squads are starting points, not counter recommendations; choose exact locked characters or ships manually. Defense-deployed, manually spent and already reserved units cannot be assigned again. Backup lineups must be separate; a manual loss marks the primary spent and promotes the backup. A manual win waits for the next game refresh to confirm the target. Record other spent units explicitly; the source does not reliably report every attacker's identity.
+
+Plans and results are session-local and survive same-match refreshes but not a page reload. Copy the coach plan & results to retain it or send it for advice. No private snapshot or access key is saved in browser storage, no game writes, no automatic win-rate estimates, and no experimental engine integration. Future milestones can add a user-controlled history and independently validated matchup suggestions.
+
 ## Refresh from the game
 
 1. Press **Refresh from game**. No browser password/token is needed for the public roster.
