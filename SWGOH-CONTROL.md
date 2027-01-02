@@ -4,7 +4,7 @@ Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH
 
 ## M10 — Personal GAC coach (2 January 2027)
 
-Claim: Dot / `feature/personal-gac-coach`, based on `8b950d2`. Read-only GAC Scout extension using exact current match, locked roster, deployed units, observed defenses, manual primary/backup and results; synthetic tests and existing dashboard checks. Scope `gac.js`, `gac-coach.js`, `index.html`, GAC tests, dashboard CI and docs only. Owner approved publishing this milestone after checks on 2 January; no combat-engine, Worker, account action or stat calculator changes.
+Completed first read-only coach milestone, owner-approved publication: [PR #8](https://github.com/jeffkites/Swgoh-data/pull/8), merged as `29ab41d` after [dashboard CI](https://github.com/jeffkites/Swgoh-data/actions/runs/53290530376) passed, including synthetic sparse-board and desktop/mobile tests. Local five coach tests, 16 stat/mechanics tests, squad/plan/privacy checks and diff check passed. The old GAS fixed-G8 assertion now permits genuine progression while verifying exact gear against raw data. The first Pages run was superseded by a roster refresh; verify the newest Pages deployment. No Worker, combat-engine, calculator, private snapshot or account-action changes. Coach uses exact match ID, timestamp and locked roster, excludes empty/unrevealed slots, validates reservations and manual results, promotes backup on loss and copies a session-local plan. No fabricated win rates. Next: persist a user-controlled personal result history/export-import and reconcile game-side spent attacker evidence where available; keep coach independent from experimental simulation.
 
 ## M8 — Opponent scouting (6 December 2026)
 
