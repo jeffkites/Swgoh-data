@@ -34,14 +34,23 @@
       kind:'gac', sourceFetchedAt:fetchedAt, event:g.tournamentEventId, matchId:g.currentMatchId,
       selectedMatchId:m?.matchId ?? null, matchSelection:m ? 'exact' : 'unavailable',
       mapId:m?.tournamentMapId ?? null, phase:num(m?.matchState), round:num(m?.currentRound),
-      matchEndsAt:num(g.currentMatchEndTime), opponent:{name:m?.opponent?.name,guild:m?.opponent?.guildName,allyCode:m?.opponent?.allyCode},
+      matchEndsAt:num(g.currentMatchEndTime), opponent:{name:m?.opponent?.name,guild:m?.opponent?.guildName,playerId:m?.opponent?.id||null,allyCode:m?.opponent?.allyCode},
       home:side(m?.homeStatus), away:side(m?.awayStatus), lockedRosterAt:num(g.lastRosterSaveTime),
       roster:arr(g.playerStatus?.tournamentRoster).map(u => ({id:base(u.unitDefId), gear:num(u.tier), relic:relic(u.unitRelicTier), level:num(u.level), stats:stats(u), deployedZone:occupants.get(u.unitId) || null}))
     };
   }
   function matchKey(s) {
     return s?.matchSelection === 'exact' && s.event && s.matchId != null && s.selectedMatchId != null &&
-      String(s.matchId) === String(s.selectedMatchId) ? JSON.stringify([s.event,s.matchId,s.round,s.opponent?.allyCode || s.opponent?.name || '']) : null;
+      String(s.matchId) === String(s.selectedMatchId) ? JSON.stringify([s.event,String(s.matchId),String(s.round??'')]) : null;
+  }
+  function resolvedOpponentCode(base,saved) {
+    if (!matchKey(base) || matchKey(base)!==matchKey(saved)) return null;
+    const a=base.opponent||{}, b=saved.opponent||{};
+    if (a.playerId && b.playerId && a.playerId!==b.playerId) return null;
+    if (a.name!==b.name || a.guild!==b.guild) return null;
+    if (b.allyCodeSource==='comlink-player-id' && (!a.playerId || a.playerId!==b.playerId)) return null;
+    if (b.allyCodeSource && !['game','comlink-player-id'].includes(b.allyCodeSource)) return null;
+    return /^[0-9]{9}$/.test(String(b.allyCode??'')) ? String(b.allyCode) : null;
   }
   function format(s) {
     const m = String(s?.mapId || '').match(/(?:^|_)(3v3|5v5)(?:_|$)/i);
@@ -138,5 +147,5 @@
     }
     return rows;
   }
-  return {compactLive,matchKey,format,targetRows,planGate,reservedDefense,newPlan,spent,hasReportedWin,validate,assign,record,reconcile,isCapital};
+  return {compactLive,matchKey,resolvedOpponentCode,format,targetRows,planGate,reservedDefense,newPlan,spent,hasReportedWin,validate,assign,record,reconcile,isCapital};
 });
