@@ -4,7 +4,7 @@ Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH
 
 ## M10.2 — Setup-phase defense planning (2 January 2027)
 
-Claim: Dot / `feature/gac-setup-phase`. Display saved own presets separately from confirmed placements during setup. Add explicitly roster-based opponent defense candidates based on exact public player ID, format and curated complete squad templates; no historical rates or inferred zones. Scope GAC UI, pure planning code, tests and existing private compaction projection, no Worker, game write, stat calculator or experimental engine changes.
+Completed setup-phase display and roster candidate forecast: [PR #10](https://github.com/jeffkites/Swgoh-data/pull/10) merged as `d00b9ed` following [dashboard CI](https://github.com/jeffkites/Swgoh-data/actions/runs/53293919069) success. Eight coach tests, 16 stat/mechanics tests, plan/squad/privacy checks and desktop/mobile browser checks passed. Matching saved defense preset is separate from placed squads and included in copy output; the private compaction job verifies and projects a compact public opponent roster once per match; first live run succeeded. Curated complete format-compatible templates ranked by reported roster investment are explicitly possible squads, not historic behavior, confirmed defenses, zones or counter rates. Attack planner still only accepts confirmed targets. No Worker, game write, calculator or combat-engine changes. Next: a genuine personal coach that recommends defense/offense allocation and target priority against confirmed teams using verified matchup evidence, and personal outcome history; avoid claiming historical scouting until an authorized source exists.
 
 ## M10.1 — Automatic opponent identity (2 January 2027)
 
