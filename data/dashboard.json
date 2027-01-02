@@ -2,11 +2,11 @@
   "name": "Faberzen",
   "allyCode": "843153117",
   "guild": "The Secondhand Scoundrels",
-  "refreshedAt": "2027-01-01T23:43:47Z",
+  "refreshedAt": "2027-01-02T11:26:03Z",
   "source": "SWGoH Comlink",
   "arena": {
     "2": 31,
-    "4": 25
+    "4": 35
   },
   "units": [
     {
@@ -3861,7 +3861,7 @@
       "type": "Character",
       "stars": 5,
       "level": 85,
-      "gear": 9,
+      "gear": 10,
       "relic": null,
       "mods": 0,
       "modLevels": []
