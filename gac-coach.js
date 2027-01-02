@@ -36,6 +36,7 @@
       mapId:m?.tournamentMapId ?? null, phase:num(m?.matchState), round:num(m?.currentRound),
       matchEndsAt:num(g.currentMatchEndTime), opponent:{name:m?.opponent?.name,guild:m?.opponent?.guildName,playerId:m?.opponent?.id||null,allyCode:m?.opponent?.allyCode},
       home:side(m?.homeStatus), away:side(m?.awayStatus), lockedRosterAt:num(g.lastRosterSaveTime),
+      defensePresets:arr(g.territoryDefense).map(d=>({type:d.savedSquadConfigId,zones:arr(d.zoneDefense).map(z=>({number:z.savedSquadZoneNumber,allowed:z.squadsAllowed,teams:arr(z.defensiveSquad).map(t=>({units:arr(t.defensiveSquadUnit).map(u=>base(u.unitBaseId)).filter(Boolean),datacronId:t.datacronId||null}))}))})),
       roster:arr(g.playerStatus?.tournamentRoster).map(u => ({id:base(u.unitDefId), gear:num(u.tier), relic:relic(u.unitRelicTier), level:num(u.level), stats:stats(u), deployedZone:occupants.get(u.unitId) || null}))
     };
   }
@@ -55,6 +56,96 @@
   function format(s) {
     const m = String(s?.mapId || '').match(/(?:^|_)(3v3|5v5)(?:_|$)/i);
     return m ? Number(m[1][0]) : null;
+  }
+  function savedDefense(s) {
+    const n=format(s);
+    if(!n)return [];
+    return arr(arr(s?.defensePresets).find(d=>String(d.type).toLowerCase()===n+'v'+n)?.zones).map(z=>({
+      number:num(z.number),allowed:num(z.allowed),teams:arr(z.teams).filter(t=>arr(t.units).filter(Boolean).length)
+    }));
+  }
+  function verifiedScout(base,saved,now=Date.now()) {
+    if(!matchKey(base)||matchKey(base)!==matchKey(saved))return null;
+    const a=base.opponent||{},b=saved.opponent||{},d=b.scout;
+    if(!a.playerId||a.playerId!==b.playerId||a.name!==b.name||a.guild!==b.guild||!d||
+       d.source!=='comlink-public-roster'||d.playerId!==a.playerId||d.event!==base.event||String(d.matchId)!==String(base.matchId)||
+       !Array.isArray(d.units)||!d.units.length||!Number.isFinite(Date.parse(d.fetchedAt))||now-Date.parse(d.fetchedAt)>86400000)return null;
+    return d;
+  }
+  // Hand-curated synergy shells. These are possible teams, not a model of a player's
+  // historical placement choices, datacrons, current lock or matchup win rate.
+  const shells=[
+    ['SLKR','SUPREMELEADERKYLOREN GENERALHUX KYLORENUNMASKED','FOSITHTROOPER FIRSTORDERTROOPER'],
+    ['JMK','JEDIMASTERKENOBI COMMANDERAHSOKA GENERALKENOBI','AHSOKATANO PADMEAMIDALA'],
+    ['Leia','GLLEIA CAPTAINDROGAN R2D2_LEGENDARY','OLDBENKENOBI BAZEMALBUS'],
+    ['Jabba','JABBATHEHUTT BOUSHH KRRSANTAN','UNDERCOVERLANDO EMBO'],
+    ['Rey','GLREY REYJEDITRAINING EPIXFINN','EPIXPOE BB8'],
+    ['Lord Vader','LORDVADER MAULS7 ROYALGUARD','VADER GRANDADMIRALTHRAWN'],
+    ['Ahsoka','GLAHSOKATANO EZRAEXILE GENERALSYNDULLA','SABINEWRENS3 HUYANG'],
+    ['Baylan','BAYLANSKOLL SHINHATI MARROK',''],
+    ['Queen Amidala','QUEENAMIDALA PADAWANOBIWAN MASTERQUIGON','SHAAKTI MACEWINDU'],
+    ['Malgus','DARTHMALGUS DARTHREVAN DARTHMALAK','BASTILASHANDARK SITHMARAUDER'],
+    ['Traya','DARTHTRAYA DARTHNIHILUS DARTHSION','SAVAGEOPRESS DARTHTALON'],
+    ['Traya / Savage','DARTHTRAYA SAVAGEOPRESS DARTHNIHILUS','DARTHSION DARTHTALON'],
+    ['Great Mothers','GREATMOTHERS MORGANELSBETH NIGHTSISTERSPIRIT','NIGHTTROOPER DEATHTROOPERPERIDEA'],
+    ['Reva','THIRDSISTER GRANDINQUISITOR SEVENTHSISTER','FIFTHBROTHER EIGHTHBROTHER'],
+    ['Grand Inquisitor','GRANDINQUISITOR SEVENTHSISTER NINTHSISTER','FIFTHBROTHER EIGHTHBROTHER'],
+    ['Grievous','GRIEVOUS B1BATTLEDROIDV2 B2SUPERBATTLEDROID','MAGNAGUARD DROIDEKA'],
+    ['Iden','IDENVERSIOEMPIRE DEATHTROOPER RANGETROOPER','STORMTROOPER SNOWTROOPER'],
+    ['Enoch','CAPTAINENOCH NIGHTTROOPER DEATHTROOPERPERIDEA','SCOUTTROOPER_V3 TIEFIGHTERPILOT'],
+    ['Dark Trooper Gideon','MOFFGIDEONS3 DARKTROOPER SCOUTTROOPER_V3','STORMTROOPER DEATHTROOPER'],
+    ['Raddus','ADMIRALRADDUS JYNERSO CASSIANANDOR','K2SO BAZEMALBUS'],
+    ['Talzin','MOTHERTALZIN DAKA NIGHTSISTERZOMBIE','ASAJVENTRESS MERRIN'],
+    ['Mon Mothma','MONMOTHMA KYLEKATARN CAPTAINDROGAN','PAO HOTHREBELSCOUT'],
+    ['GAS','GENERALSKYWALKER CT5555 CT7567','CT210408 ARCTROOPER501ST'],
+    ['Palpatine','EMPERORPALPATINE MARAJADE VADER','GRANDADMIRALTHRAWN ROYALGUARD'],
+    ['Geonosians','GEONOSIANBROODALPHA GEONOSIANSPY SUNFAC','POGGLETHELESSER GEONOSIANSOLDIER'],
+    ['Bossk','BOSSK GREEFKARGA THEMANDALORIAN','BOBAFETT DENGAR'],
+    ['Phoenix','HERASYNDULLAS3 CAPTAINREX CHOPPERS3','SABINEWRENS3 KANANJARRUSS3'],
+    ['CLS','COMMANDERLUKESKYWALKER HANSOLO CHEWBACCALEGENDARY','C3POCHEWBACCA C3POLEGENDARY'],
+    ['Padme','PADMEAMIDALA GENERALKENOBI ANAKINKNIGHT','AHSOKATANO C3POLEGENDARY'],
+    ['Qui-Gon','QUIGONJINN ANAKINKNIGHT AHSOKATANO','MACEWINDU PLOKOON'],
+    ['Kelleran','KELLERANBEQ MASTERQUIGON PADAWANOBIWAN','MACEWINDU PLOKOON'],
+    ['Jedi Revan','JEDIKNIGHTREVAN JOLEEBINDO GRANDMASTERYODA','BASTILASHAN HERMITYODA'],
+    ['Finn / Zorii','FINN ZORIIBLISS_V2 EPIXFINN','EPIXPOE RESISTANCETROOPER'],
+    ['JTR','REYJEDITRAINING BB8 EPIXFINN','R2D2_LEGENDARY RESISTANCETROOPER'],
+    ['Veers','VEERS ADMIRALPIETT DARKTROOPER','MOFFGIDEONS1 RANGETROOPER'],
+    ['Bastila','BASTILASHAN GRANDMASTERYODA JOLEEBINDO','EZRABRIDGERS3 OLDBENKENOBI'],
+    ['KRU','KYLORENUNMASKED GENERALHUX KYLOREN','FOSITHTROOPER FIRSTORDERTROOPER'],
+    ['Ewoks','CHIEFCHIRPA WICKET EWOKELDER','LOGRAY PAPLOO'],
+    ['Cere','CEREJUNDA FULCRUMAHSOKA CALKESTIS','TARONMALICOS KYLORENUNMASKED'],
+    ['Dash','DASHRENDAR L3_37 YOUNGCHEWBACCA','YOUNGHAN YOUNGLANDO'],
+    ['BAM','THEMANDALORIANBESKARARMOR KUIIL IG11','CARADUNE L3_37'],
+    ['Darth Revan','DARTHREVAN BASTILASHANDARK DARTHMALAK','SITHMARAUDER HK47'],
+  ];
+  const fleets=[
+    ['Executor','CAPITALEXECUTOR HOUNDSTOOTH RAZORCREST XANADUBLOOD'],
+    ['Executor / Punishing One','CAPITALEXECUTOR HOUNDSTOOTH RAZORCREST PUNISHINGONE'],
+    ['Home One','CAPITALMONCALAMARICRUISER RAVENSCLAW GHOST UWINGROGUEONE'],
+    ['Home One (classic)','CAPITALMONCALAMARICRUISER GHOST PHANTOM2 MILLENNIUMFALCON'],
+    ['Negotiator','CAPITALNEGOTIATOR JEDISTARFIGHTERANAKIN YWINGCLONEWARS UMBARANSTARFIGHTER'],
+    ['Profundity','CAPITALPROFUNDITY OUTRIDER MILLENNIUMFALCON YWINGREBEL'],
+    ['Malevolence','CAPITALMALEVOLENCE HYENABOMBER VULTUREDROID GEONOSIANSTARFIGHTER1'],
+    ['Finalizer','CAPITALFINALIZER TIESILENCER COMMANDSHUTTLE TIEFIGHTERFIRSTORDER'],
+    ['Chimaera','CAPITALCHIMAERA TIEADVANCED TIEBOMBERIMPERIAL TIEDEFENDER'],
+    ['Executrix','CAPITALSTARDESTROYER TIEADVANCED TIEBOMBERIMPERIAL TIEFIGHTERIMPERIAL']
+  ];
+  function scoutCandidates(s,catalog,scout=verifiedScout(s,s)) {
+    const n=format(s);if(!scout||!n)return [];
+    const owned=new Map(arr(scout.units).map(u=>[u.id,u]));
+    const strength=u=>Number(u.relic||0)+Number(u.gear||0)/10+Number(u.stars||0)/20;
+    const make=(label,ids,type)=>{
+      const units=ids.map(id=>owned.get(id));
+      if(new Set(ids).size!==ids.length||units.some((u,i)=>!u||catalogType(catalog,ids[i])!==type||Number(u.level)<80||Number(u.stars)<3||(type===1&&Number(u.gear)<10)))return null;
+      return {label,ids,type,units,score:Math.min(...units.map(strength))*10+units.map(strength).reduce((a,b)=>a+b,0)/units.length};
+    };
+    const candidates=shells.map(([label,three,extra])=>{const ids=(n===3?three:three+' '+extra).trim().split(/ +/);return ids.length===n?make(label,ids,1):null}).filter(Boolean).sort((a,b)=>b.score-a.score||a.label.localeCompare(b.label));
+    const used=new Set(),selected=[];
+    // Prefer a non-overlapping candidate pool; no forced zone placement or assumed GL usage.
+    for(const c of candidates)if(!c.ids.some(id=>used.has(id))&&selected.length<10){selected.push(c);c.ids.forEach(id=>used.add(id));}
+    const capitalSeen=new Set();
+    const shipCandidates=fleets.map(([label,ids])=>make(label,ids.split(' '),2)).filter(Boolean).sort((a,b)=>b.score-a.score||a.label.localeCompare(b.label)).filter(x=>{if(capitalSeen.has(x.ids[0]))return false;capitalSeen.add(x.ids[0]);return true}).slice(0,3);
+    return [...selected,...shipCandidates];
   }
   function targetRows(s, catalog = {}) {
     const result = [], seen = new Set();
@@ -147,5 +238,5 @@
     }
     return rows;
   }
-  return {compactLive,matchKey,resolvedOpponentCode,format,targetRows,planGate,reservedDefense,newPlan,spent,hasReportedWin,validate,assign,record,reconcile,isCapital};
+  return {compactLive,matchKey,resolvedOpponentCode,format,savedDefense,verifiedScout,scoutCandidates,targetRows,planGate,reservedDefense,newPlan,spent,hasReportedWin,validate,assign,record,reconcile,isCapital};
 });

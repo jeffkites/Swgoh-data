@@ -50,7 +50,7 @@
     container.replaceChildren();
     if (!Array.isArray(zones) || !zones.length) {
       add(container, 'p', side === 'enemy'
-        ? 'No opponent zones were included in this snapshot. Predictions are not confirmed defenders.'
+        ? 'Opponent defense is hidden or not reported. Forecast candidates are shown separately below.'
         : 'No defence zones in this snapshot.', 'muted');
       return;
     }
@@ -60,7 +60,7 @@
       const area = match ? 'Row ' + Number(match[1]) + ' · zone ' + Number(match[2]) : 'Zone ' + (index + 1);
       const squads = zone.squads || [];
       const remaining = squads.filter(s => Number(s.status) !== 3 && (s.units || []).some(u => u.id));
-      add(box, 'h4', area + ' · ' + remaining.length + ' remaining');
+      add(box, 'h4', area + ' · ' + (side==='home'&&Number(latest?.phase)===1 ? squads.filter(s=>(s.units||[]).some(u=>u.id)).length+' reported / '+(zone.capacity??'?')+' slots' : remaining.length+' remaining'));
       const score = Number(zone.score || 0);
       add(box, 'div', 'Score ' + score + (zone.attemptCompleted ? ' · attempts completed' : ''), 'muted');
       if (!squads.length) {
@@ -95,34 +95,50 @@
     if(result.kind!=='gac') throw Error('Unexpected GAC summary format');
     return result;
   }
+  function applyScout(saved,base) {
+    const scout=GacCoach.verifiedScout(base,saved);
+    if(!scout||!latest||GacCoach.matchKey(latest)!==GacCoach.matchKey(base))return false;
+    latest.opponent={...latest.opponent,scout}; renderForecast();return true;
+  }
   function waitForIdentity(base) {
     const generation=++lookupGeneration;
-    if (!GacCoach.matchKey(base) || !base.opponent?.playerId || codeIsValid($('gac-opp-code').value) || !$('access-token').value) return;
-    $('gac-code-status').textContent='Looking up opponent identity; manual entry still works.';
+    const needCode=()=>!codeIsValid($('gac-opp-code').value);
+    const needScout=()=>!GacCoach.verifiedScout(latest,latest);
+    if(!GacCoach.matchKey(base)||!base.opponent?.playerId||(!needCode()&&!needScout())||!$('access-token').value)return;
+    if(needCode())$('gac-code-status').textContent='Looking up opponent identity; manual entry still works.';
     let attempts=0;
+    const active=()=>generation===lookupGeneration&&GacCoach.matchKey(latest)===GacCoach.matchKey(base)&&$('access-token').value&&(needCode()||needScout());
     const check=async()=>{
-      if(generation!==lookupGeneration || GacCoach.matchKey(latest)!==GacCoach.matchKey(base) || codeIsValid($('gac-opp-code').value)) return;
+      if(!active())return;
       try{
         const saved=await readSavedSummary($('access-token').value);
-        if(generation!==lookupGeneration || GacCoach.matchKey(latest)!==GacCoach.matchKey(base) || codeIsValid($('gac-opp-code').value))return;
-        if(useResolvedCode(saved,base))return;
-      }catch{} // keep the live board; the private compaction can be briefly unavailable
-      if(++attempts<12) setTimeout(check,15000);
-      else $('gac-code-status').textContent='Automatic lookup has not resolved yet. Load saved GAC later or enter the code manually.';
+        if(!active())return;
+        if(needCode())useResolvedCode(saved,base);
+        if(needScout())applyScout(saved,base);
+      }catch{} // keep the live board
+      if(!active())return;
+      if(++attempts<12)setTimeout(check,15000);
+      else {
+        if(needCode())$('gac-code-status').textContent='Automatic lookup has not resolved yet. Load saved GAC later or enter the code manually.';
+        if(needScout())$('gac-forecast').textContent='Verified opponent public roster not available yet. Load saved GAC later or use the historical scouting links.';
+      }
     };
     check();
   }
   function renderSummary(value, fromLive = false) {
     if (!fromLive && latest && GacCoach.matchKey(latest) && Date.parse(value.sourceFetchedAt) < Date.parse(latest.sourceFetchedAt)) {
-      useResolvedCode(value,latest);
+      if(!codeIsValid($('gac-opp-code').value))useResolvedCode(value,latest);
+      applyScout(value,latest);
       $('gac-loading').textContent = 'Kept the newer board; refresh from game for the latest match.';
       return;
     }
+    const previous=latest;
     latest = value;
+    if(previous&&!GacCoach.verifiedScout(latest,latest)){const cached=GacCoach.verifiedScout(latest,previous);if(cached)latest.opponent={...latest.opponent,scout:cached};}
     const opponent = value.opponent || {};
     $('gac-opponent-name').textContent = opponent.name || 'Opponent unknown';
     $('gac-round').textContent = 'Round ' + (value.round ?? '?') +
-      ' · ' + (value.phase === 2 ? 'Attack' : value.phase === 5 ? 'Round transition / review' : 'Phase ' + (value.phase ?? '?'));
+      ' · ' + (Number(value.phase) === 1 ? 'Defense setup' : value.phase === 2 ? 'Attack' : value.phase === 5 ? 'Round transition / review' : 'Phase ' + (value.phase ?? '?'));
     $('gac-freshness').textContent = 'GAC data fetched ' + humanDate(value.sourceFetchedAt) +
       (fromLive ? ' · directly from the game' : ' · private GitHub summary');
     $('gac-guild').textContent = opponent.guild ? 'Guild: ' + opponent.guild : '';
@@ -138,11 +154,10 @@
       setLinks();loadNotes();
     }
     if(!codeIsValid($('gac-opp-code').value)) useResolvedCode(value,value);
-    if(fromLive) waitForIdentity(value);
-    else if(!codeIsValid($('gac-opp-code').value)&&value.opponent?.playerId) waitForIdentity(value);
+    waitForIdentity(latest);
     renderZones('gac-enemy-zones', value.away?.zones, 'enemy');
     renderZones('gac-my-zones', value.home?.zones, 'home');
-    renderCoach();
+    renderPresets(); renderForecast(); renderCoach();
     $('gac-loading').textContent = fromLive ? 'Showing live game data; unrevealed zones are not attack targets.' : 'Showing saved data. A new round may not expose enemy placements until attack opens.';
   }
 
@@ -157,6 +172,37 @@
   const teamNames = ids => (ids || []).map(unitName).join(' / ') || 'Not set';
   const makeOption = (select, value, label) => {const el = document.createElement('option'); el.value=value; el.textContent=label; select.append(el); return el;};
   const zoneLabel = id => { const m=String(id).match(/phase0?(\d+)_conflict0?(\d+)/); return m ? 'Row '+Number(m[1])+' · zone '+Number(m[2]) : String(id); };
+  const presetZoneLabel = n => ['Front Top','Front Bottom','Fleet','Back'][n] || 'Saved zone '+String(n);
+  function renderPresets(){
+    const el=$('gac-my-presets');el.replaceChildren();
+    const zones=GacCoach.savedDefense(latest);
+    if(!zones.length){add(el,'p','No saved preset for this format was returned.','muted');return;}
+    add(el,'p','Saved '+GacCoach.format(latest)+'v'+GacCoach.format(latest)+' preset · not proof of placement. Confirm in the game.','muted');
+    const roster=new Map((latest.roster||[]).map(u=>[u.id,u]));
+    for(const z of zones){
+      const box=add(el,'article','','gac-zone');add(box,'h4',presetZoneLabel(z.number)+' · '+z.teams.length+'/'+(z.allowed??'?')+' saved');
+      for(const t of z.teams){
+        const line=add(box,'p','','gac-squad-line');add(line,'strong',unitName(t.units[0]));
+        const details=t.units.slice(1).map(id=>roster.has(id)?unitLabel(roster.get(id)):unitName(id));
+        if(details.length)add(line,'span',' · '+details.join(' / '));
+        if(t.datacronId)add(line,'span',' · saved datacron','muted');
+      }
+      if(!z.teams.length)add(box,'p','No saved squad in this zone.','muted');
+    }
+  }
+  function renderForecast(){
+    const el=$('gac-forecast');el.replaceChildren();
+    const scout=GacCoach.verifiedScout(latest,latest);
+    if(!scout){add(el,'p','Waiting for a verified public roster. Opponent placements are hidden during setup. Use the scouting/history links for past defenses.','muted');return;}
+    add(el,'p','Public opponent roster · '+humanDate(scout.fetchedAt)+'. Possible synergy squads, ranked by roster investment, not historic placement frequency. No zone or win rate inferred.','muted');
+    const candidates=GacCoach.scoutCandidates(latest,names,scout);
+    if(!candidates.length){add(el,'p','No complete curated candidate matched the reported roster. Do not assume this means no defenses.','muted');return;}
+    for(const c of candidates){
+      const box=add(el,'article','','gac-zone');add(box,'h4',c.label+(c.type===2?' · possible fleet core':' · possible squad'));
+      add(box,'p',c.units.map(u=>c.type===2?unitName(u.id)+' '+(u.stars??'?')+'★':unitLabel(u)).join(' / '),'gac-squad-line');
+    }
+    add(el,'p','Confirmed attack targets remain separate. Check previous defense history before assuming any of these will be placed.','muted');
+  }
   function renderCoach() {
     const panel = $('gac-coach-targets');
     panel.replaceChildren();
@@ -331,8 +377,10 @@
       'GAC snapshot ' + humanDate(latest.sourceFetchedAt),
       'Opponent: ' + (latest.opponent?.name || 'Unknown') + (codeIsValid(code) ? ' · ally code ' + code : ''),
       'Round ' + (latest.round ?? '?') + ' phase ' + (latest.phase ?? '?'),
-      'Opponent zones (observed):\n' + describe('', latest.away?.zones),
-      'My defence:\n' + describe('', latest.home?.zones),
+      'Opponent zones (observed):\n' + (describe('', latest.away?.zones)||'Hidden / unavailable'),
+      'My confirmed placements:\n' + (describe('', latest.home?.zones)||'Not reported'),
+      'My saved defense preset (not confirmed):\n' + (GacCoach.savedDefense(latest).map(z=>presetZoneLabel(z.number)+': '+z.teams.map(t=>teamNames(t.units)).join('; ')).join('\n')||'Not reported'),
+      'Opponent forecast (roster candidates only; not historic or confirmed):\n' + (GacCoach.scoutCandidates(latest,names).map(c=>c.label+': '+teamNames(c.ids)).join('\n')||'No verified candidates'),
       'External scouting notes (unverified):\n' + $('gac-scout-notes').value
     ].join('\n\n');
     try {

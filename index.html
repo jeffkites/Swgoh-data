@@ -101,7 +101,7 @@ header>div.header-actions{display:flex;flex-direction:column;align-items:stretch
 <p id="gac-freshness" class="muted gac-stamp"></p>
 <div class="gac-code-row"><label for="gac-opp-code"><strong>Opponent Ally Code</strong></label><div class="controls"><input id="gac-opp-code" type="text" inputmode="numeric" pattern="[0-9- ]{9,11}" maxlength="11" autocomplete="off" placeholder="9-digit code" aria-label="Opponent Ally Code"><button type="button" id="gac-save-code">Save for opponent</button></div><p id="gac-code-status" class="muted" role="status"></p></div>
 <div class="gac-links"><a class="button" id="gac-link-scout" href="https://swgohtools.com/gac-scout" target="_blank" rel="noopener noreferrer">Scout past defences</a><a class="button" id="gac-link-planner" href="https://swgohtools.com/gac-planner" target="_blank" rel="noopener noreferrer">Open battle planner</a><a class="button" id="gac-link-history" href="https://swgoh.gg/" target="_blank" rel="noopener noreferrer">SWGOH.GG history</a></div>
-<div class="gac-board-grid"><div><h3>Enemy defence · confirmed</h3><div id="gac-enemy-zones"><p class="muted">Load GAC to see the board.</p></div></div><div><h3>My defence</h3><div id="gac-my-zones"><p class="muted">Load GAC to see placements and holds.</p></div></div></div>
+<div class="gac-board-grid"><div><h3>Enemy defence · confirmed</h3><div id="gac-enemy-zones"><p class="muted">Load GAC to see the board.</p></div><h3>Opponent defence forecast · unconfirmed</h3><div id="gac-forecast"><p class="muted">Load GAC for roster-based candidate squads.</p></div></div><div><h3>My defence · confirmed placements</h3><div id="gac-my-zones"><p class="muted">Load GAC to see placements and holds.</p></div><h3>My saved defense preset</h3><div id="gac-my-presets"><p class="muted">Load GAC to view saved squads by zone.</p></div></div></div>
 <section id="gac-coach-panel" aria-labelledby="gac-coach-title"><div class="plan-heading"><div><div class="eyebrow">Personal attack planner</div><h3 id="gac-coach-title">GAC Coach</h3><p class="muted">Use observed defenders only. Assign actual locked units, reserve backups, record attempts and copy the plan for coaching. No predicted win rates or game actions. Plans stay in memory for this page session; copy before closing.</p></div></div>
 <p id="gac-coach-status" role="status" aria-live="polite">Load the current match first.</p><div id="gac-coach-targets"></div>
 <details id="gac-coach-extra" hidden class="gac-coach-card"><summary>Record units already spent elsewhere</summary><p class="muted">Only manually mark units you actually used; the game snapshot does not identify every attacker.</p><label for="gac-coach-spent-select">Spent unit</label><select id="gac-coach-spent-select"></select><button id="gac-coach-mark-spent" type="button">Mark spent</button><p id="gac-coach-spent-list"></p></details>
@@ -140,5 +140,5 @@ header>div.header-actions{display:flex;flex-direction:column;align-items:stretch
 </main>
 <script src="squads.js" defer></script>
 <script src="app.js?v=20261121-gac-scout" defer></script>
-<script src="gac-coach.js?v=20270102-identity" defer></script>
-<script src="gac.js?v=20270102-identity" defer></script></body></html>
+<script src="gac-coach.js?v=20270102-setup" defer></script>
+<script src="gac.js?v=20270102-setup" defer></script></body></html>

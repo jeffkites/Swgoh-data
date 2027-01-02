@@ -51,3 +51,19 @@ test('resolved code matches exact match and player ID, never a previous round or
  assert.equal(C.resolvedOpponentCode(base,{...saved,opponent:{...saved.opponent,guild:'Other Guild'}}),null);
  assert.equal(C.resolvedOpponentCode(base,{...saved,opponent:{...saved.opponent,allyCode:'unverified'}}),null);
 });
+test('setup saved preset is format-specific and never counts as confirmed enemy target',()=>{
+ const s=snapshot();s.phase=1;s.away={available:false,zones:[]};
+ s.defensePresets=[{type:'5v5',zones:[{number:0,teams:[{units:['A','B','C','D','E']}]}]},{type:'3v3',zones:[{number:0,allowed:2,teams:[{units:['A','B','C']},{units:[]}]}]}];
+ assert.equal(C.savedDefense(s).length,1);assert.equal(C.savedDefense(s)[0].teams.length,1);assert.deepEqual(C.savedDefense(s)[0].teams[0].units,['A','B','C']);
+ assert.equal(C.targetRows(s,catalog).length,0);
+});
+test('scout roster requires exact current player identity and returns complete non-overlapping candidates only',()=>{
+ const s=snapshot();s.opponent={playerId:'fixture-id',name:'Fixture',guild:'Fixture guild'};
+ const ids=['GRIEVOUS','B1BATTLEDROIDV2','B2SUPERBATTLEDROID','PADMEAMIDALA','GENERALKENOBI','ANAKINKNIGHT','AHSOKATANO'];
+ const names=Object.fromEntries(ids.map(id=>[id,{combatType:1}]));
+ s.opponent.scout={source:'comlink-public-roster',playerId:'fixture-id',event:s.event,matchId:s.matchId,fetchedAt:new Date().toISOString(),units:ids.map(id=>({id,stars:7,level:85,gear:13,relic:5}))};
+ const rows=C.scoutCandidates(s,names);assert.ok(rows.some(x=>x.label==='Grievous'));assert.ok(rows.some(x=>x.label==='Padme'));assert.equal(new Set(rows.flatMap(x=>x.ids)).size,rows.flatMap(x=>x.ids).length);
+ assert.equal(C.verifiedScout(s,{...s,matchId:3,selectedMatchId:3}),null);
+ assert.equal(C.verifiedScout(s,{...s,opponent:{...s.opponent,playerId:'other'}}),null);
+ s.opponent.scout.units=s.opponent.scout.units.filter(u=>u.id!=='B2SUPERBATTLEDROID');assert.ok(!C.scoutCandidates(s,names).some(x=>x.label==='Grievous'));
+});
