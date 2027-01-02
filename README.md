@@ -65,6 +65,9 @@ In GAC Scout, use **Refresh GAC from game** or **Load saved GAC**. The coach req
 
 Plans and results are session-local and survive same-match refreshes but not a page reload. Copy the coach plan & results to retain it or send it for advice. No private snapshot or access key is saved in browser storage, no game writes, no automatic win-rate estimates, and no experimental engine integration. Future milestones can add a user-controlled history and independently validated matchup suggestions.
 
+### Defense setup view
+During setup the live game can report empty home placements and hide the opponent board. The matching saved 3v3/5v5 defense preset is displayed and copied separately (not a confirmed placement). A verified public opponent roster, supplied by the private summary workflow, yields a non-overlapping shortlist of possible character teams plus alternative fleet cores using complete curated synergy templates, roster investment and mode. These are not historical defenses, actual locked enemy stats, zones or estimated win rates. Use the history links and saved scouting notes to assess past placements; the attack planner still accepts only confirmed targets. If no complete shell or no verified roster is available, the page says so rather than making up squads.
+
 ## Refresh from the game
 
 1. Press **Refresh from game**. No browser password/token is needed for the public roster.

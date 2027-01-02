@@ -2,6 +2,10 @@
 
 Updated 28 November 2026 (Sydney). Use this file to coordinate work on the SWGOH character database across Codex, Google Antigravity, and Claude.
 
+## M10.2 — Setup-phase defense planning (2 January 2027)
+
+Claim: Dot / `feature/gac-setup-phase`. Display saved own presets separately from confirmed placements during setup. Add explicitly roster-based opponent defense candidates based on exact public player ID, format and curated complete squad templates; no historical rates or inferred zones. Scope GAC UI, pure planning code, tests and existing private compaction projection, no Worker, game write, stat calculator or experimental engine changes.
+
 ## M10.1 — Automatic opponent identity (2 January 2027)
 
 Completed owner-requested identity lookup: [PR #9](https://github.com/jeffkites/Swgoh-data/pull/9) merged at `7bc22f3`; [dashboard CI](https://github.com/jeffkites/Swgoh-data/actions/runs/53292633710) passed after fixing direct-live precedence over saved timestamp clock skew. The separate private repository's tested compaction now resolves the current match's public player ID via Comlink; the first live run confirmed the exact account and populated the private summary. The GAC Scout checks the authenticated saved summary for a verified identity, bounds polling, retains the live board and manual entry, and keeps the match key stable when an ally code arrives. No raw identity or private data was added to public files. No Worker, stat calculator, game action or combat-engine changes. Next: personal outcome history and validated counter guidance.

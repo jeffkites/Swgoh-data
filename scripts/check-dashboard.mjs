@@ -210,14 +210,22 @@ try {
   // The saved private summary resolves it without re-reading the game or replacing
   // the immediate live board. All identities in this test are synthetic.
   const identity='fixture-public-player-id';
-  const newSaved={...snapshot,matchId:2,selectedMatchId:2,round:2,sourceFetchedAt:new Date(now-1000).toISOString(),opponent:{name:'Resolved Fixture',guild:'Test Guild',playerId:identity,allyCode:'123456789',allyCodeSource:'comlink-player-id'}};
+  const newSaved={...snapshot,matchId:2,selectedMatchId:2,round:2,phase:1,sourceFetchedAt:new Date(now-1000).toISOString(),opponent:{name:'Resolved Fixture',guild:'Test Guild',playerId:identity,allyCode:'123456789',allyCodeSource:'comlink-player-id',
+    scout:{source:'comlink-public-roster',playerId:identity,event:'synthetic',matchId:2,fetchedAt:new Date(now).toISOString(),units:['GRIEVOUS','B1BATTLEDROIDV2','B2SUPERBATTLEDROID'].map(id=>({id,stars:7,level:85,gear:13,relic:5}))}}};
   await page.unroute(routePattern);
   await page.route(routePattern,route=>route.fulfill({json:newSaved,headers:{'Access-Control-Allow-Origin':'http://127.0.0.1:8000','Access-Control-Allow-Headers':'Authorization'}}));
-  await page.evaluate(({identity,now})=>window.GacScout.renderLive({data:{gacData:{tournamentEventId:'synthetic',currentMatchId:2,currentMatchEndTime:now+3600000,lastRosterSaveTime:now-5000,matchStatus:[{matchId:1,opponent:{name:'Historical'}},{matchId:2,currentRound:2,matchState:2,tournamentMapId:'4zone_3v3_test',opponent:{id:identity,name:'Resolved Fixture',guildName:'Test Guild'},homeStatus:{duelStatus:[]},awayStatus:{duelStatus:[]}}],playerStatus:{tournamentRoster:[{unitDefId:'GENERALHUX:SEVEN_STAR',tier:13,unitRelicTier:7}],unitStatus:[]}}}}),{identity,now});
+  await page.evaluate(({identity,now})=>window.GacScout.renderLive({data:{gacData:{tournamentEventId:'synthetic',currentMatchId:2,currentMatchEndTime:now+3600000,lastRosterSaveTime:now-5000,matchStatus:[{matchId:1,opponent:{name:'Historical'}},{matchId:2,currentRound:2,matchState:1,tournamentMapId:'4zone_3v3_test',opponent:{id:identity,name:'Resolved Fixture',guildName:'Test Guild'},homeStatus:{duelStatus:[]},awayStatus:{duelStatus:[]}}],territoryDefense:[{savedSquadConfigId:'3v3',zoneDefense:[{savedSquadZoneNumber:0,squadsAllowed:2,defensiveSquad:[{defensiveSquadUnit:[{unitBaseId:'SUPREMELEADERKYLOREN'},{unitBaseId:'GENERALHUX'},{unitBaseId:'KYLORENUNMASKED'}]}]}]}],playerStatus:{tournamentRoster:[{unitDefId:'GENERALHUX:SEVEN_STAR',tier:13,unitRelicTier:7}],unitStatus:[]}}}}),{identity,now});
   await page.waitForFunction(()=>document.querySelector('#gac-opp-code').value==='123456789');
   assert.match(await page.locator('#gac-code-status').innerText(),/verified automatically/);
   assert.equal(await page.locator('#gac-opponent-name').innerText(),'Resolved Fixture');
   assert.match(await page.locator('#gac-coach-status').innerText(),/0 observed defenses/,'The older summary must not replace live board');
+  assert.match(await page.locator('#gac-my-presets').innerText(),/Supreme Leader Kylo Ren/);
+  assert.match(await page.locator('#gac-my-presets').innerText(),/not proof of placement/);
+  await page.waitForFunction(()=>document.querySelector('#gac-forecast').textContent.includes('Grievous'));
+  assert.match(await page.locator('#gac-forecast').innerText(),/possible squad/);
+  assert.match(await page.locator('#gac-forecast').innerText(),/not historic placement frequency/);
+  assert.equal(await page.locator('#gac-coach-targets article').count(),0,'Never convert forecast into an observed attack target');
+
   console.log('PASS: exact opponent identity auto-fills from saved summary without replacing live board.');
 
   await page.screenshot({path:'dashboard-desktop.png',fullPage:true});
